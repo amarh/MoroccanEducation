@@ -91,6 +91,8 @@ const charts = [
 
 export const longRunExports = charts.map(({ sheet, file }) => [sheet, file]);
 export const longRunRange = 'A1:Q38';
+export const comparisonExport = ['Enrollment comparison', 'enrollment-all-levels.png'];
+export const comparisonRange = 'A1:Q49';
 
 const firstYear = 1912;
 const lastYear = 2025;
@@ -152,15 +154,119 @@ function mergedText(sheet, row, message, style) {
   range.format = { ...style, verticalAlignment: 'center' };
 }
 
+function addScatterSeries(sheet, chart, index, { label, points }, color, symbol, size) {
+  const column = 18 + index * 2;
+  write(sheet, 2, column, [['Year', label]]);
+  write(sheet, 3, column, points.map(({ year, value }) => [year, value]));
+  const source = offset => {
+    const range = sheet.getRangeByIndexes(2, column + offset - 1, points.length, 1);
+    const address = range.address.split('!').at(-1).replace(/([A-Z]+)(\d+)/g, (_, col, row) => `$${col}$${row}`);
+    return `'${sheet.name}'!${address}`;
+  };
+  const item = chart.series.add(label);
+  item.xValuesSource = source(0);
+  item.formula = source(1);
+  item.fill = color;
+  chart.applySeriesStyle(index, { marker: { symbol, size, fill: color } });
+}
+
+function writePointSources(sheet, traces, noteRow) {
+  const pointRows = traces.flatMap(({ label, points }) => points.map(point => [
+    point.year, point.period, point.value, label, point.dataset, point.indicators, point.sources,
+  ]));
+  pointRows.sort((a, b) => a[0] - b[0]);
+  const headings = ['Plot year', 'Source period', 'Students', 'Chart series', 'Dataset ID', 'Reported indicator(s)', 'Source ID(s)'];
+  mergedText(sheet, noteRow, 'Chart observations and source IDs are listed to the right, starting at AR40.',
+    { font: { name: font, size: 11, color: '#425766' }, rowHeight: 22 });
+  for (const [index, width] of [14, 16, 13, 38, 39, 51, 29].entries()) {
+    sheet.getCell(0, 43 + index).format.columnWidth = width;
+  }
+  write(sheet, 40, 44, [headings, ...pointRows]);
+  sheet.getRange('AR40:AX40').format = { fill: '#E6F1EF', font: { name: font, bold: true, color: '#173443' }, rowHeight: 22 };
+  sheet.getRange(`AT41:AT${40 + pointRows.length}`).setNumberFormat('#,##0');
+  return pointRows;
+}
+
+function createChartSheet(workbook, name) {
+  const sheet = workbook.worksheets.add(name);
+  sheet.showGridLines = false;
+  sheet.tabColor = '#00695F';
+  sheet.getRange('A:A').format.columnWidth = 2;
+  sheet.getRange('B:P').format.columnWidth = 12;
+  sheet.getRange('Q:Q').format.columnWidth = 2;
+  return sheet;
+}
+
+function addComparisonChart(workbook, datasets) {
+  const name = comparisonExport[0];
+  const sheet = createChartSheet(workbook, name);
+  const seriesFor = level => charts.find(({ sheet }) => sheet === `Long run - ${level}`).series;
+  const primary = seriesFor('Primary');
+  const definitions = [
+    ['Early schools (level unspecified)', '#64747C', 'square', seriesFor('Early schools').slice(0, 1)],
+    ['Primary (selected networks)', '#548F82', 'triangle', primary.slice(0, 6)],
+    ['Primary', '#006050', 'circle', primary.slice(6)],
+    ['Secondary (combined through 1978)', '#7C695A', 'diamond', seriesFor('Secondary total').slice(0, 5)
+      .map(([label, ...inputs]) => [label, ...inputs.map(input => ({ ...input, through: Math.min(input.through ?? 1978, 1978) }))])],
+    ['Lower secondary', '#265B9D', 'circle', seriesFor('Lower secondary')],
+    ['Upper secondary', '#AE481B', 'square', seriesFor('Upper secondary')],
+    ['University total', '#71438C', 'diamond', seriesFor('University')],
+    ['Licence diploma', '#596D19', 'triangle', [['Licence diploma', select('modern-licence', 0)]]],
+    ['Master', '#147F9C', 'diamond', [['Master cycle', select('modern-postgraduate-cycles', 0)]]],
+    ['Doctorate', '#A82D64', 'circle', seriesFor('Doctorate')],
+  ];
+  const traces = definitions.map(([label, color, symbol, inputs]) => ({
+    label, color, symbol,
+    points: inputs.flatMap(([scope, ...selections]) => selectedPoints(scope, selections, datasets))
+      .sort((a, b) => a.year - b.year),
+  }));
+  const text = { font: { name: font, size: 10, color: '#425766' }, rowHeight: 18 };
+  mergedText(sheet, 2, 'Morocco enrollment by education level, 1912–2025',
+    { font: { name: font, size: 19, bold: true, color: '#173443' }, rowHeight: 29 });
+  mergedText(sheet, 3, 'Students enrolled · Logarithmic scale (each step is 10×) · School years appear at their ending year.', text);
+  mergedText(sheet, 4, 'The early points cover selected schools. The primary chart series from 1958 combines public and later all-sector records.', text);
+  mergedText(sheet, 5, 'University totals overlap with degree counts. School cycle boundaries changed in 1990–91, when grade 6 moved to primary.', text);
+
+  const chart = sheet.charts.add('scatter', {});
+  chart.setPosition('B7', 'Q35');
+  chart.displayBlanksAs = 'gap';
+  chart.hasLegend = true;
+  chart.legend = { position: 'top', textStyle: { typeface: font, fontSize: 10 } };
+  const axisText = { typeface: font, fontSize: 10 };
+  chart.xAxis = { min: 1910, max: 2030, majorUnit: 10, numberFormatCode: '0', numberFormatSourceLinked: false,
+    majorGridlines: { fill: '#EFF2F3', width: 1 }, minorGridlines: null, textStyle: axisText };
+  chart.yAxis = { logBase: 10, min: 1000, max: 10000000, numberFormatCode: '#,##0', numberFormatSourceLinked: false,
+    majorGridlines: { fill: '#DFE7E7', width: 1 }, textStyle: axisText };
+  traces.forEach((trace, index) => {
+    assert.ok(trace.points.every(({ value }) => value >= 1000 && value <= 10000000), trace.label);
+    addScatterSeries(sheet, chart, index, trace, trace.color, trace.symbol, index === 1 ? 4 : 5);
+  });
+
+  mergedText(sheet, 36, 'Data gaps by level • years with no plotted count',
+    { fill: '#E6F1EF', font: { name: font, size: 11, bold: true, color: '#173443' }, rowHeight: 23 });
+  const coverage = [
+    ['Primary (any plotted scope)', [1, 2]], ['Secondary (combined through 1978)', [3], 1978],
+    ['Lower secondary', [4]], ['Upper secondary', [5]], ['University total', [6]],
+    ['Licence diploma', [7]], ['Master', [8]], ['Doctorate', [9]],
+  ];
+  const gapRows = coverage.map(([label, indices, endYear = lastYear]) => {
+    const reported = new Set(indices.flatMap(index => traces[index].points.map(({ year }) => year)));
+    const years = Array.from({ length: endYear - firstYear + 1 }, (_, index) => firstYear + index);
+    return `${label}  |  ${formatGaps(years.filter(year => !reported.has(year)))}`;
+  });
+  gapRows.forEach((message, index) => mergedText(sheet, 37 + index, message,
+    { ...text, fill: index % 2 === 0 ? '#F1F5F5' : '#FFFFFF' }));
+  mergedText(sheet, 46, 'Combined secondary is shown through 1978. The later plots distinguish lower and upper secondary.', text);
+  mergedText(sheet, 47, 'The 1912–13 bulletin points cover schools of unspecified level and sit outside the level coverage rows.', text);
+  const pointRows = writePointSources(sheet, traces, 50);
+  return { name, pointRows, chartSeries: traces.length, gapRows };
+}
+
 export function addLongRunCharts(workbook, sourceDatasets) {
   const datasets = new Map(sourceDatasets.map(dataset => [dataset.id, dataset]));
-  return charts.map(({ sheet: name, title, notes, series, endYear = lastYear }) => {
-    const sheet = workbook.worksheets.add(name);
-    sheet.showGridLines = false;
-    sheet.tabColor = '#00695F';
-    sheet.getRange('A:A').format.columnWidth = 2;
-    sheet.getRange('B:P').format.columnWidth = 12;
-    sheet.getRange('Q:Q').format.columnWidth = 2;
+  const comparison = addComparisonChart(workbook, datasets);
+  const longRuns = charts.map(({ sheet: name, title, notes, series, endYear = lastYear }) => {
+    const sheet = createChartSheet(workbook, name);
     const traces = series.map(([label, ...selections]) => ({ label, points: selectedPoints(label, selections, datasets) }));
     const reported = new Set(traces.flatMap(({ points }) => points.map(point => point.year)));
     assert.ok(Math.max(...reported) <= endYear, name);
@@ -186,35 +292,13 @@ export function addLongRunCharts(workbook, sourceDatasets) {
       majorGridlines: { fill: '#DFE7E7', width: 1 }, textStyle: axisText };
 
     const gapTrace = { label: 'No plotted count', points: gaps.map(year => ({ year, value: 0 })) };
-    [...traces, gapTrace].forEach(({ label, points }, index) => {
-      const column = 18 + index * 2;
-      write(sheet, 2, column, [['Year', label]]);
-      write(sheet, 3, column, points.map(({ year, value }) => [year, value]));
-      const source = offset => {
-        const range = sheet.getRangeByIndexes(2, column + offset - 1, points.length, 1);
-        const address = range.address.split('!').at(-1).replace(/([A-Z]+)(\d+)/g, (_, col, row) => `$${col}$${row}`);
-        return `'${name}'!${address}`;
-      };
-      const item = chart.series.add(label);
-      item.xValuesSource = source(0);
-      item.formula = source(1);
+    [...traces, gapTrace].forEach((trace, index) => {
       const isGap = index === traces.length;
-      const color = isGap ? '#9AA6AB' : palette[index];
-      item.fill = color;
-      chart.applySeriesStyle(index, { marker: { symbol: isGap ? 'circle' : symbols[index], size: isGap ? 3 : 5, fill: color } });
+      addScatterSeries(sheet, chart, index, trace, isGap ? '#9AA6AB' : palette[index], isGap ? 'circle' : symbols[index], isGap ? 3 : 5);
     });
 
-    const pointRows = traces.flatMap(({ label, points }) => points.map(point => [point.year, point.period, point.value, label, point.dataset, point.indicators, point.sources]));
-    pointRows.sort((a, b) => a[0] - b[0]);
-    const headings = ['Plot year', 'Source period', 'Students', 'Chart series', 'Dataset ID', 'Reported indicator(s)', 'Source ID(s)'];
-    mergedText(sheet, 40, 'Chart observations and source IDs are listed to the right, starting at AR40.',
-      { font: { name: font, size: 11, color: '#425766' }, rowHeight: 22 });
-    for (const [index, width] of [14, 16, 13, 38, 39, 51, 29].entries()) {
-      sheet.getCell(0, 43 + index).format.columnWidth = width;
-    }
-    write(sheet, 40, 44, [headings, ...pointRows]);
-    sheet.getRange('AR40:AX40').format = { fill: '#E6F1EF', font: { name: font, bold: true, color: '#173443' }, rowHeight: 22 };
-    sheet.getRange(`AT41:AT${40 + pointRows.length}`).setNumberFormat('#,##0');
+    const pointRows = writePointSources(sheet, traces, 40);
     return { name, pointRows, chartSeries: traces.length + 1 };
   });
+  return [comparison, ...longRuns];
 }
