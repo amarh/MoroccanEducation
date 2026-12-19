@@ -4,12 +4,13 @@ import { fileURLToPath } from 'node:url';
 import { FileBlob, SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
-const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, sources, timeline] = await Promise.all([
+const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, sources, timeline] = await Promise.all([
   readJson('data/raw/observations.json'), readJson('data/raw/protectorate-enrollment.json'),
   readJson('data/raw/independence-enrollment.json'), readJson('data/raw/enrollment-1980-2000.json'),
+  readJson('data/raw/enrollment-2000-2025.json'),
   readJson('data/sources.json'), readJson('context/timeline.json'),
 ]);
-const datasets = [initialDatasets[0], ...protectorateDatasets, ...independenceDatasets, ...reformDatasets, ...initialDatasets.slice(1)];
+const datasets = [initialDatasets[0], ...protectorateDatasets, ...independenceDatasets, ...reformDatasets, ...modernDatasets, ...initialDatasets.slice(1)];
 const workbook = Workbook.create({ defaultFont: 'Helvetica Neue' });
 const font = 'Helvetica Neue';
 const ink = '#173443';
@@ -132,7 +133,7 @@ for (const dataset of datasets) {
   const [min, max, majorUnit] = yearAxis ?? [1970, 2010, 10];
   chart.xAxis = isYear
     ? { min, max, majorUnit, numberFormatCode: '0', numberFormatSourceLinked: false, majorGridlines: null, minorGridlines: null, textStyle: axisText }
-    : { axisType: 'textAxis', majorGridlines: null, minorGridlines: null, textStyle: axisText };
+    : { axisType: 'textAxis', majorGridlines: null, minorGridlines: null, textStyle: axisText, ...(rows.length > 18 ? { tickLabelInterval: 3 } : {}) };
   chart.yAxis = {
     min: 0, numberFormatCode: unit === '%' ? '0"%"' : '#,##0', numberFormatSourceLinked: false,
     majorGridlines: { fill: '#E3E9E8', width: 1 }, textStyle: axisText,
@@ -179,7 +180,7 @@ for (const { tab, rows, series } of datasets) {
 }
 assert.equal(reopened.worksheets.getItem('Observations').getUsedRange(true).values.length, records.length + 1);
 if (process.env.MOROCCAN_EDUCATION_PREVIEW) {
-  for (const name of ['Public schools 1980s', 'Schools 1991–2000', 'University 1993–2000', 'Doctoral tracks 1998–2001']) {
+  for (const name of ['Schools 2000–25', 'Universities 2000–25', 'Doctorate 2000–18', 'Master and doctorate 2018–25']) {
     const preview = await reopened.render({ sheetName: name, range: 'A1:N24', scale: 1, format: 'png' });
     await fs.writeFile(`${process.env.MOROCCAN_EDUCATION_PREVIEW}/${name}.png`, new Uint8Array(await preview.arrayBuffer()));
   }

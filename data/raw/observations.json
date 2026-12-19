@@ -30,10 +30,11 @@
     "rows": [["2024–25", 3643510, 1943201, 1184552], ["2025–26", 3600014, 2078516, 1326003]]
   },
   {
-    "id": "university", "tab": "Public universities", "title": "Enrollment in public universities", "unit": "Students", "source": "MES2024-TREND",
+    "id": "university", "tab": "Public universities", "title": "Enrollment in public universities", "unit": "Students",
+    "source": ["MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2025-CYCLES"],
     "note": "The ministry counts first-time entrants after the baccalauréat within the total enrollment shown here.",
     "series": [["Total enrolled", "Effectif global"], ["First-time entrants", "Nouveaux inscrits"]],
-    "rows": [["2015–16", 750130, 213449], ["2016–17", 781505, 202613], ["2017–18", 820430, 210488], ["2018–19", 876005, 240152], ["2019–20", 921944, 257782], ["2020–21", 989899, 275204], ["2021–22", 1061256, 290638], ["2022–23", 1095668, 295108], ["2023–24", 1106225, 297887]]
+    "rows": [["2015–16", 750130, 213449], ["2016–17", 781505, 202613], ["2017–18", 820430, 210488], ["2018–19", 876005, 240152], ["2019–20", 921944, 257782], ["2020–21", 989899, 275204], ["2021–22", 1061256, 290638], ["2022–23", 1095668, 295108], ["2023–24", 1106225, 297887], ["2024–25", 1102364, 299253]]
   },
   {
     "id": "university_graduates", "tab": "University graduates", "title": "Master and Doctorat cycle graduates in public universities", "unit": "Graduates", "source": "MES2024-CYCLES",

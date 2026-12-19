@@ -14,6 +14,8 @@ The [1956–1980 enrollment extracts](data/raw/independence-enrollment.json) cov
 
 The [1980–2000 enrollment extracts](data/raw/enrollment-1980-2000.json) add school and university series and two doctoral snapshots. The [1980–2000 source notes](context/enrollment-1980-2000.md) explain the grade 6 transfer and the distinctions between university, third-cycle and doctoral counts.
 
+The [2000–2025 enrollment extracts](data/raw/enrollment-2000-2025.json) add annual school and public university totals, selected higher education totals, and Licence, Master and doctoral enrollment. The [2000–2025 source notes](context/enrollment-2000-2025.md) record revisions, coverage and remaining gaps.
+
 ## Comparing periods
 
 Use the source’s institution type, geographic coverage, reporting period and population when comparing observations. School years are shown by their starting and ending years. Preserve counts, net enrollment rates, gross enrollment ratios and graduate counts as distinct measures. Gross ratios can exceed 100%. A missing observation stays blank. When the coverage changes, document the break and start a new comparable segment.

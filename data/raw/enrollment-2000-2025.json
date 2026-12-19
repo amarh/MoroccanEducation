@@ -1,0 +1,102 @@
+[
+  {
+    "id": "modern-schools-annual",
+    "tab": "Schools 2000–25",
+    "title": "Public and private school enrollment, 2000–25",
+    "unit": "Pupils",
+    "note": "National enrollment counts by school cycle. The row sources identify the statistical editions used for each school year.",
+    "series": [["Primary", "Enseignement primaire"], ["Lower secondary", "Enseignement secondaire collégial"], ["Upper secondary", "Enseignement secondaire qualifiant"]],
+    "rows": [
+      ["2000–01", 3842000, 1043343, 483720], ["2001–02", 4029112, 1095621, 515132], ["2002–03", 4101157, 1119580, 559497],
+      ["2003–04", 4070182, 1161390, 603397], ["2004–05", 4022600, 1231752, 633409], ["2005–06", 3943831, 1317149, 656796],
+      ["2006–07", 3939177, 1404175, 681369], ["2007–08", 3878640, 1438102, 713633], ["2008–09", 3863838, 1447354, 784935],
+      ["2009–10", 3945201, 1433089, 861516], ["2010–11", 4001313, 1456849, 921527], ["2011–12", 4016934, 1488659, 960503],
+      ["2012–13", 4021052, 1571227, 983515], ["2013–14", 4030142, 1618105, 981122], ["2014–15", 4039392, 1627381, 975294],
+      ["2015–16", 4101743, 1645241, 979921], ["2016–17", 4210676, 1681124, 1011847], ["2017–18", 4322623, 1694501, 1014231],
+      ["2018–19", 4432229, 1737240, 1018477], ["2019–20", 4535919, 1790973, 1038734], ["2020–21", 4552752, 1781117, 1168360],
+      ["2021–22", 4675486, 1983743, 1160639], ["2022–23", 4683013, 2062051, 1186777], ["2023–24", 4606526, 2153931, 1243349],
+      ["2024–25", 4512748, 2197582, 1345684]
+    ],
+    "source": [
+      "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS",
+      "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS",
+      "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "CSE-ATLAS-SCHOOLS", "HCP2021-SCHOOLS", "HCP2026-SCHOOLS",
+      "HCP2021-SCHOOLS", "HCP2021-SCHOOLS", "HCP2021-SCHOOLS", "HCP2021-SCHOOLS", "HCP2022-MAROC",
+      "HCP2022-MAROC", "HCP2024-MAROC", "HCP2024-MAROC", "HCP2026-SCHOOLS", "HCP2026-SCHOOLS"
+    ]
+  },
+  {
+    "id": "modern-university-annual",
+    "tab": "Universities 2000–25",
+    "title": "Public university enrollment, 2000–25",
+    "unit": "Students",
+    "note": "Total enrollment in public universities and their affiliated schools. Broader higher education counts have a separate worksheet.",
+    "series": [["Public universities", "Effectif global des étudiants de l’enseignement supérieur universitaire"]],
+    "rows": [
+      ["2000–01", 261629], ["2001–02", 266621], ["2002–03", 280599], ["2003–04", 277632], ["2004–05", 293866],
+      ["2005–06", 301638], ["2006–07", 272578], ["2007–08", 292776], ["2008–09", 293642], ["2009–10", 308005],
+      ["2010–11", 360574], ["2011–12", 447801], ["2012–13", 541375], ["2013–14", 607145], ["2014–15", 677391],
+      ["2015–16", 750130], ["2016–17", 781505], ["2017–18", 820430], ["2018–19", 876005], ["2019–20", 921944],
+      ["2020–21", 989899], ["2021–22", 1061256], ["2022–23", 1095668], ["2023–24", 1106225], ["2024–25", 1102364]
+    ],
+    "source": [
+      "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY",
+      "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY", "CSE-ATLAS-UNIVERSITY",
+      "CSE-ATLAS-UNIVERSITY", "CNRST2021-UNIVERSITY", "CNRST2021-UNIVERSITY", "CNRST2021-UNIVERSITY", "CNRST2021-UNIVERSITY",
+      "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND",
+      "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "MES2024-TREND", "HCP2026-MAROC"
+    ]
+  },
+  {
+    "id": "modern-higher-benchmarks",
+    "tab": "Higher education 2004–25",
+    "title": "Total higher education enrollment, selected years",
+    "unit": "Students",
+    "note": "HCP’s higher education totals across sectors. Points show school-year end dates. The Sources sheet links to the original table.",
+    "series": [["Higher education", "Supérieur – Total"]],
+    "rows": [[2005, 325956], [2010, 365276], [2015, 742404], [2020, 1018659], [2024, 1241032], [2025, 1250212]],
+    "source": "HCP2026-SCHOOLS",
+    "yearAxis": [2005, 2025, 5]
+  },
+  {
+    "id": "modern-doctorate-historical",
+    "tab": "Doctorate 2000–18",
+    "title": "Published doctoral enrollment, 2000–18",
+    "unit": "Students",
+    "note": "Source year labels are shown as school-year ends. Several early years are missing. Historical totals include medical fields and legacy tracks as reported.",
+    "series": [["Doctoral enrollment", "Effectif des inscrits en doctorat"]],
+    "rows": [
+      [2001, 9645], [2006, 11604], [2007, 12567], [2008, 13204], [2009, 15097], [2010, 18848], [2011, 22196], [2012, 22736],
+      [2013, 19585], [2014, 20908], [2015, 25705], [2016, 28492], [2017, 32180], [2018, 34313]
+    ],
+    "source": [
+      "CSE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE",
+      "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE",
+      "ACADEMIE2019-DOCTORATE", "ACADEMIE2019-DOCTORATE", "MES2021-DOCTORATE", "MES2021-DOCTORATE"
+    ],
+    "yearAxis": [2000, 2020, 5]
+  },
+  {
+    "id": "modern-postgraduate-cycles",
+    "tab": "Master and doctorate 2018–25",
+    "title": "Master and doctorate enrollment in public universities",
+    "unit": "Students",
+    "note": "All enrolled students in the Master and Doctorat cycles, as classified in the ministry’s university statistics.",
+    "series": [["Master cycle", "Cycle Master"], ["Doctorat cycle", "Cycle Doctorat"]],
+    "rows": [
+      ["2018–19", 44606, 36481], ["2019–20", 49718, 36850], ["2020–21", 49188, 37948], ["2021–22", 52380, 40418],
+      ["2022–23", 54336, 45214], ["2023–24", 54680, 43970], ["2024–25", 62043, 47743]
+    ],
+    "source": ["MES2023-CYCLES", "MES2023-CYCLES", "MES2023-CYCLES", "MES2023-CYCLES", "MES2023-CYCLES", "MES2024-ENROLL", "MES2025-CYCLES"]
+  },
+  {
+    "id": "modern-licence",
+    "tab": "Licence diploma 2023–25",
+    "title": "Enrollment in the published Licence category",
+    "unit": "Students",
+    "note": "The single Licence column includes the variants listed in the source. The ministry tabulates some licence diplomas separately.",
+    "series": [["Licence diploma category", "LICENCE"]],
+    "rows": [["2023–24", 844732], ["2024–25", 824813]],
+    "source": ["MES2024-DIPLOMAS", "MES2025-DIPLOMAS"]
+  }
+]
