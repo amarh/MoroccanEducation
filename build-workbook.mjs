@@ -4,9 +4,11 @@ import { fileURLToPath } from 'node:url';
 import { FileBlob, SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
-const [datasets, sources, timeline] = await Promise.all([
-  readJson('data/raw/observations.json'), readJson('data/sources.json'), readJson('context/timeline.json'),
+const [initialDatasets, protectorateDatasets, sources, timeline] = await Promise.all([
+  readJson('data/raw/observations.json'), readJson('data/raw/protectorate-enrollment.json'),
+  readJson('data/sources.json'), readJson('context/timeline.json'),
 ]);
+const datasets = [initialDatasets[0], ...protectorateDatasets, ...initialDatasets.slice(1)];
 const workbook = Workbook.create({ defaultFont: 'Helvetica Neue' });
 const font = 'Helvetica Neue';
 const ink = '#173443';
@@ -47,12 +49,14 @@ function header(sheet, row, column, labels) {
 columns(overview, [2, 32, 27, 30, 28, 25]);
 title(overview, 'Education in Morocco since 1912', 'F');
 overview.tabColor = teal;
-write(overview, 5, 2, [['First release of the historical data collection']]);
+write(overview, 5, 2, [['Protectorate enrollment records, 1912–1956']]);
 overview.getRange('B5').format.font = { bold: true, color: teal, size: 12 };
 header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'Measure', 'Observations']);
-write(overview, 8, 2, datasets.map(({ tab, rows, unit, series }) => [tab, rows[0][0], rows.at(-1)[0], unit, rows.length * series.length]));
-write(overview, 18, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.']]);
-overview.getRange('B18:B20').format.rowHeight = 19;
+write(overview, 8, 2, datasets.map(({ tab, rows, unit }) => [tab, rows[0][0], rows.at(-1)[0], unit,
+  rows.flatMap(row => row.slice(1)).filter(value => value !== null).length]));
+const overviewNotes = datasets.length + 9;
+write(overview, overviewNotes, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.']]);
+overview.getRange(`B${overviewNotes}:B${overviewNotes + 2}`).format.rowHeight = 19;
 
 columns(history, [2, 12, 38, 94, 24]);
 title(history, 'Education milestones since 1912', 'E');
@@ -64,9 +68,10 @@ history.getRange(`B6:E${5 + timeline.length}`).format.rowHeight = 36;
 const records = [];
 const keys = new Set();
 for (const dataset of datasets) {
-  const { id, title: heading, unit, note, series, rows, source } = dataset;
+  const { id, title: heading, unit, note, series, rows, source, yearAxis } = dataset;
   const sheet = sheets.get(id);
-  const isYear = typeof rows[0][0] === 'number';
+  const numericPeriods = typeof rows[0][0] === 'number';
+  const isYear = numericPeriods || Boolean(yearAxis);
   const start = 8;
   const end = start + rows.length - 1;
   const lastColumn = String.fromCharCode(66 + series.length);
@@ -87,6 +92,9 @@ for (const dataset of datasets) {
     });
   });
   columns(sheet, [2, 16, 23, 36, 22, 4, 13, 13, 13, 13, 13, 13, 13]);
+  if (rows.length === 1 && series.length > 3) {
+    series.forEach(([label], index) => { sheet.getCell(0, index + 2).format.columnWidth = Math.max(17, Math.min(34, label.length + 2)); });
+  }
   title(sheet, heading, 'M');
   const sheetSources = new Set([...sourceIds, ...series.flatMap(entry => entry.slice(2))]);
   write(sheet, 5, 2, [[note], [`Sources: ${[...sheetSources].join(', ')}. See the Sources worksheet.`]]);
@@ -95,15 +103,34 @@ for (const dataset of datasets) {
   write(sheet, start, 2, rows);
   sheet.getRange(`C${start}:${lastColumn}${end}`).setNumberFormat(unit === '%' ? '0.0"%"' : '#,##0');
   if (rows.length < 2) continue;
-  const chart = sheet.charts.add(isYear ? 'scatter' : 'line', sheet.getRange(`B7:${lastColumn}${end}`));
+  const axisColumn = yearAxis && !numericPeriods ? 'P' : 'B';
+  if (axisColumn === 'P') {
+    header(sheet, 7, 16, ['Start year']);
+    sheet.getRange(`P${start}:P${end}`).formulas = rows.map((_, index) => [`=VALUE(LEFT(B${start + index},4))`]);
+  }
+  const chart = sheet.charts.add(isYear ? 'scatter' : 'line', axisColumn === 'P' ? {} : sheet.getRange(`B7:${lastColumn}${end}`));
+  if (axisColumn === 'P') {
+    const chartSource = (column, first, last) => `'${sheet.name}'!$${column}$${first}:$${column}$${last}`;
+    series.forEach(([label], index) => {
+      const isReported = row => row[index + 1] !== null;
+      const first = start + rows.findIndex(isReported);
+      const last = start + rows.findLastIndex(isReported);
+      assert.ok(first >= start && last >= first, id);
+      const item = chart.series.add(label);
+      item.formula = chartSource(String.fromCharCode(67 + index), first, last);
+      item.xValuesSource = chartSource(axisColumn, first, last);
+    });
+  }
+  chart.displayBlanksAs = 'gap';
   chart.title = `${heading} (${unit === '%' ? '%' : unit.toLowerCase()})`;
   chart.setPosition('G7', 'N24');
   chart.hasLegend = series.length > 1;
   chart.apply({ titleTextStyle: { fontSize: 12, typeface: font } });
   chart.legend = { position: 'top', textStyle: { typeface: font } };
   const axisText = { typeface: font, fontSize: 10 };
+  const [min, max, majorUnit] = yearAxis ?? [1970, 2010, 10];
   chart.xAxis = isYear
-    ? { min: 1970, max: 2010, majorUnit: 10, numberFormatCode: '0', numberFormatSourceLinked: false, majorGridlines: null, minorGridlines: null, textStyle: axisText }
+    ? { min, max, majorUnit, numberFormatCode: '0', numberFormatSourceLinked: false, majorGridlines: null, minorGridlines: null, textStyle: axisText }
     : { axisType: 'textAxis', majorGridlines: null, minorGridlines: null, textStyle: axisText };
   chart.yAxis = {
     min: 0, numberFormatCode: unit === '%' ? '0"%"' : '#,##0', numberFormatSourceLinked: false,
@@ -151,7 +178,7 @@ for (const { tab, rows, series } of datasets) {
 }
 assert.equal(reopened.worksheets.getItem('Observations').getUsedRange(true).values.length, records.length + 1);
 if (process.env.MOROCCAN_EDUCATION_PREVIEW) {
-  for (const name of ['Enrollment rates', 'University graduates']) {
+  for (const name of ['French zone public schools', 'Spanish schools primary', 'Moroccan schools north']) {
     const preview = await reopened.render({ sheetName: name, range: 'A1:N24', scale: 1, format: 'png' });
     await fs.writeFile(`${process.env.MOROCCAN_EDUCATION_PREVIEW}/${name}.png`, new Uint8Array(await preview.arrayBuffer()));
   }

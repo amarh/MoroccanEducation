@@ -1,0 +1,99 @@
+[
+  {
+    "id": "protectorate_1916", "tab": "French zone 1916", "title": "Primary schools reported in the French zone in 1916", "unit": "Pupils", "source": "REVUE1917",
+    "note": "Tangier and secondary schools are excluded. The three printed categories sum to 14,218, while the article gives 14,206 as the total.",
+    "series": [["French schools", "Écoles françaises"], ["Muslim schools", "Écoles musulmanes"], ["Jewish schools", "Écoles israélites"]],
+    "rows": [[1916, 6392, 3005, 4821]]
+  },
+  {
+    "id": "protectorate_tangier_1916", "tab": "Tangier 1916", "title": "Enrollment in schools reported in Tangier in 1916", "unit": "Pupils", "source": "REVUE1917",
+    "note": "The first three counts cover schools run or subsidized by France. The Spanish schools were reported separately.",
+    "series": [["French schools", "Écoles françaises"], ["Muslim schools", "Écoles musulmanes"], ["Jewish schools", "Écoles israélites"], ["Spanish schools", "Écoles espagnoles de Tanger"]],
+    "rows": [[1916, 993, 194, 1130, 1059]]
+  },
+  {
+    "id": "protectorate_lyautey", "tab": "French zone 1920–25", "title": "School enrollment reported for 1920–25 in the French zone", "unit": "Pupils", "source": "RIVET-REPRINT",
+    "note": "The historical study prints these counts in its discussion of schooling for Muslim Moroccans. It gives no cycle breakdown for this series.",
+    "series": [["Pupils reported", "Évolution des effectifs scolaires entre 1920 et 1925"]],
+    "rows": [["1920", 2887], ["1921", 3544], ["1922", 4932], ["1923", 5100], ["1924", 5633], ["1925", 5985]]
+  },
+  {
+    "id": "protectorate_girls", "tab": "French zone girls", "title": "Muslim girls in schools reported by the French zone", "unit": "Pupils", "source": "BESM-GIRLS",
+    "yearAxis": [1910, 1955, 5],
+    "note": "Selected years from the education directorate. The 1914 figure covers Rabat, Casablanca and Oujda. Later counts reflect a wider school network.",
+    "series": [["Muslim girls", "Fréquentation des écoles de fillettes musulmanes"]],
+    "rows": [[1914, 82], [1927, 1203], [1930, 2252], [1941, 5398], [1946, 11840], [1947, 15081], [1948, 16795], [1949, 19348], [1950, 24250], [1951, 28370]]
+  },
+  {
+    "id": "protectorate_public", "tab": "French zone public schools", "title": "Public primary and secondary enrollment in the French zone", "unit": "Pupils", "source": "BESM-PUBLIC",
+    "yearAxis": [1938, 1952, 2],
+    "note": "Pupil groups follow the statistical service’s categories. The chart uses the start of each school year and shows the four published observations.",
+    "series": [["Non-Moroccan", "Non Marocains"], ["Moroccan Muslim", "Marocains musulmans"], ["Moroccan Jewish", "Marocains israélites"]],
+    "rows": [["1939–40", 41130, 25304, 19508], ["1949–50", 57765, 98614, 26458], ["1950–51", 62844, 117523, 31362], ["1951–52", 67722, 137170, 32967]]
+  },
+  {
+    "id": "protectorate_french_primary", "tab": "French zone primary", "title": "Public elementary and primary enrollment in the French zone", "unit": "Pupils", "source": "UN-FRANCE-MAROC",
+    "note": "The source groups enrollment by school type. Pupils of different backgrounds could attend the same type of school.",
+    "series": [["European schools", "Effectifs des écoles européennes"], ["Muslim schools", "Effectifs des écoles musulmanes"], ["Jewish schools", "Effectifs des écoles israélites"]],
+    "rows": [["1948", 41742, 85458, 23504], ["1949", 45180, 99706, 23037], ["1950", 49297, 118414, 27617]]
+  },
+  {
+    "id": "protectorate_french_secondary", "tab": "French zone secondary", "title": "Public secondary enrollment in the French zone", "unit": "Pupils", "source": "UN-FRANCE-MAROC",
+    "note": "School types follow the yearbook summary reproduced by the UN. Technical education has its own category in that table.",
+    "series": [["European schools", "Effectifs des écoles européennes"], ["Muslim schools", "Effectifs des écoles musulmanes"]],
+    "rows": [["1948", 10163, 995], ["1949", 10359, 1449], ["1950", 11033, 1912]]
+  },
+  {
+    "id": "protectorate_french_end", "tab": "French zone 1954–55", "title": "Enrollment by school category at the end of the French protectorate", "unit": "Pupils", "source": "BESM-SCHOOL-HEALTH",
+    "note": "The school health service’s eight enrollment categories sum to the printed total of 360,048.",
+    "series": [["Muslim primary", "Enseignement primaire musulman"], ["European primary", "Enseignement primaire européen"], ["Muslim secondary", "Enseignement secondaire musulman"], ["European secondary", "Enseignement secondaire européen"], ["Technical, second degree", "Enseignement technique 2ème degré"], ["Franco-Jewish schools", "Écoles franco-israélites"], ["Alliance Israélite Universelle", "Écoles de l’Alliance Israélite Universelle"], ["Private Muslim schools", "Écoles privées musulmanes"]],
+    "rows": [["1954–55", 210012, 65466, 5642, 17015, 6156, 3531, 31609, 20617]]
+  },
+  {
+    "id": "protectorate_rural_1955", "tab": "French zone 1955–56", "title": "Public Muslim primary enrollment at the November 1955 census", "unit": "Pupils", "source": "BESM-RURAL-1955",
+    "note": "The ministry directory covers the southern zone. Its urban count covers ten principal cities. These figures describe the areas listed.",
+    "series": [["Rural schools", "Scolarisation rurale"], ["Ten principal cities", "Scolarisation urbaine"]],
+    "rows": [["1955–56", 104279, 61559]]
+  },
+  {
+    "id": "protectorate_spanish_primary", "tab": "Spanish schools primary", "title": "Enrollment in Spanish public primary schools", "unit": "Pupils",
+    "source": ["INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1952-SPANISH", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY", "INE1956-PRIMARY"],
+    "yearAxis": [1930, 1955, 5],
+    "note": "Tangier enters the official count in 1940–41 and leaves in 1945–46. The chart plots each school year at its starting year.",
+    "series": [["Excluding Tangier", "Enseñanza española oficial, alumnos matriculados"], ["Including Tangier", "Enseñanza española oficial, alumnos matriculados"]],
+    "rows": [["1930–31", 4232, null], ["1931–32", 4257, null], ["1932–33", 4301, null], ["1933–34", 4443, null], ["1934–35", 4774, null], ["1935–36", 4866, null], ["1936–37", 5113, null], ["1937–38", 5278, null], ["1938–39", 6042, null], ["1939–40", 5980, null], ["1940–41", null, 6876], ["1941–42", null, 7411], ["1942–43", null, 8015], ["1943–44", null, 9305], ["1944–45", null, 7457], ["1945–46", 6234, null], ["1946–47", 7573, null], ["1947–48", 7657, null], ["1948–49", 8328, null], ["1949–50", 7206, null], ["1950–51", 7148, null], ["1951–52", 7755, null], ["1952–53", 8060, null], ["1953–54", 7953, null], ["1954–55", 7843, null]]
+  },
+  {
+    "id": "protectorate_spanish_moroccan", "tab": "Moroccan schools north", "title": "Muslim primary schools in the Spanish zone", "unit": "Pupils",
+    "source": ["INE1951-MOROCCAN", "INE1952-MOROCCAN", "INE1952-MOROCCAN", "INE1952-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN", "INE1956-MOROCCAN"],
+    "yearAxis": [1938, 1956, 2],
+    "note": "The chart uses the school year’s start. The private series begins in 1943–44. Qur’anic schools appear on a separate sheet.",
+    "series": [["Public", "Escuelas musulmanas de enseñanza primaria, enseñanza oficial"], ["Private", "Escuelas musulmanas de enseñanza primaria, enseñanza privada"]],
+    "rows": [["1939–40", 3044, null], ["1940–41", 3544, null], ["1941–42", 4104, null], ["1942–43", 3663, null], ["1943–44", 4268, 102], ["1944–45", 4070, 155], ["1945–46", 3864, 149], ["1946–47", 5371, 875], ["1947–48", 5726, 1019], ["1948–49", 6463, 1196], ["1949–50", 6310, 1386], ["1950–51", 6922, 1642], ["1951–52", 7387, 1484], ["1952–53", 8599, 1800], ["1953–54", 10124, 2279], ["1954–55", 13206, 2212]]
+  },
+  {
+    "id": "protectorate_spanish_private", "tab": "Spanish private primary", "title": "Enrollment in Spanish private primary schools", "unit": "Pupils", "source": "INE1956-PRIMARY",
+    "note": "The INE table reports pupils enrolled in Spanish private primary schools in the northern zone.",
+    "series": [["Private primary", "Enseñanza española privada, alumnos matriculados"]],
+    "rows": [["1945–46", 2294], ["1946–47", 2290], ["1947–48", 2519], ["1948–49", 2126], ["1949–50", 2551], ["1950–51", 2585], ["1951–52", 2605], ["1952–53", 2637], ["1953–54", 2663], ["1954–55", 2868]]
+  },
+  {
+    "id": "protectorate_spanish_religious", "tab": "Northern Quranic schools", "title": "Enrollment in Qur’anic schools in the Spanish zone", "unit": "Pupils", "source": "INE1956-MOROCCAN",
+    "note": "These are the counts printed under religious education on the primary education page. The yearbook also lists other levels of religious study.",
+    "series": [["Qur’anic schools", "Enseñanza religiosa musulmana, escuelas coránicas"]],
+    "rows": [["1944–45", 35062], ["1945–46", 33824], ["1946–47", 32619], ["1947–48", 35681], ["1948–49", 40005], ["1949–50", 41106], ["1950–51", 41995], ["1951–52", 64218], ["1952–53", 67240], ["1953–54", 66698], ["1954–55", 64284]]
+  },
+  {
+    "id": "protectorate_spanish_secondary", "tab": "Spanish schools secondary", "title": "Enrollment in Spanish secondary schools in the northern zone", "unit": "Pupils", "source": "INE1956-SECONDARY",
+    "note": "Enrollment totals in the yearbook’s Spanish secondary stream include pupils of several backgrounds.",
+    "series": [["Public centers", "Enseñanza media española, centros oficiales"], ["Private schools", "Enseñanza media española, colegios privados"]],
+    "rows": [["1951–52", 343, 1222], ["1952–53", 425, 1285], ["1953–54", 484, 1583], ["1954–55", 606, 1579]]
+  },
+  {
+    "id": "protectorate_spanish_higher", "tab": "Northern higher institutes", "title": "Enrollment at two higher institutes in the Spanish zone", "unit": "Students", "source": "INE1956-HIGHER",
+    "yearAxis": [1944, 1956, 2],
+    "note": "The INE lists these institutes under Enseñanza superior. The chart uses each school year’s start. Blank years are as published.",
+    "series": [["Muslim religious institute", "Instituto Superior Religioso Musulmán"], ["Maimónides Institute", "Instituto Israelita Maimónides"]],
+    "rows": [["1945–46", 18, null], ["1946–47", 30, null], ["1947–48", 20, 16], ["1948–49", 18, 18], ["1949–50", 19, 20], ["1950–51", 19, 22], ["1951–52", 46, 19], ["1952–53", 17, 21], ["1953–54", 43, 22], ["1954–55", 106, 19]]
+  }
+]

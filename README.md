@@ -2,11 +2,13 @@
 
 This project tracks how Morocco’s education system, access to schooling and educational outcomes have changed from primary school through the university doctorate. It combines a chronology of institutional changes with quantitative series from archives and statistical publications.
 
-## First release
+## Data and workbook
 
 - [Excel workbook](outputs/initial/MoroccanEducation.xlsx) contains editable charts, the underlying observations, a source register and a short chronology.
 - [Transcribed data](data/raw/observations.json) retain the reported periods and source categories. [Observations CSV](data/observations.csv) provides one record per series, period and indicator. [Source register](data/sources.json) gives publication links, table locations and coverage notes.
 - [Chronology](context/timeline.json) records selected milestones since 1912. The workbook presents these alongside the data.
+
+The [protectorate enrollment extracts](data/raw/protectorate-enrollment.json) add archival counts for the French and Spanish zones and a separate 1916 snapshot for Tangier. See the [protectorate source notes](context/protectorate-enrollment.md) for table references and breaks in coverage.
 
 ## Comparing periods
 
@@ -16,7 +18,7 @@ Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-P
 
 ## Research priorities
 
-1. Transcribe the 1912–1930 appendix and later protectorate yearbooks. Seek separate coverage of the Spanish-administered areas, Tangier, traditional institutions and school networks such as the Alliance Israélite Universelle.
+1. Transcribe the 1912–1930 appendix and more protectorate yearbooks. Extend coverage of Tangier, traditional education and school networks such as the Alliance Israélite Universelle.
 2. Build post-independence school series from the HCP yearbooks and ministry tables. Prioritize enrollment, completion, transitions and the baccalauréat, with sex, geography and sector where available.
 3. Extend the higher education series by qualification, including licence and short-cycle programmes. Track doctoral entrants, enrollment and graduates separately, and preserve the reported university sector.
 4. Review overlapping observations before combining sources. Keep documented differences visible and add charts when comparable observations span multiple years.
