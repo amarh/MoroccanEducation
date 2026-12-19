@@ -12,6 +12,8 @@ The [protectorate enrollment extracts](data/raw/protectorate-enrollment.json) ad
 
 The [1956–1980 enrollment extracts](data/raw/independence-enrollment.json) cover primary, secondary, higher education, universities and doctoral programs. The [post-independence source notes](context/independence-enrollment.md) explain differences in sector, level and institutional coverage.
 
+The [1980–2000 enrollment extracts](data/raw/enrollment-1980-2000.json) add school and university series and two doctoral snapshots. The [1980–2000 source notes](context/enrollment-1980-2000.md) explain the grade 6 transfer and the distinctions between university, third-cycle and doctoral counts.
+
 ## Comparing periods
 
 Use the source’s institution type, geographic coverage, reporting period and population when comparing observations. School years are shown by their starting and ending years. Preserve counts, net enrollment rates, gross enrollment ratios and graduate counts as distinct measures. Gross ratios can exceed 100%. A missing observation stays blank. When the coverage changes, document the break and start a new comparable segment.

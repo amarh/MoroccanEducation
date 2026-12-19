@@ -1,0 +1,142 @@
+[
+  {
+    "id": "reform-public-schools-1980s",
+    "tab": "Public schools 1980s",
+    "title": "Public school enrollment, 1980–90",
+    "unit": "Students",
+    "note": "Grade 6 was counted in upper basic through 1989–90. The annex prints individual pupil counts despite its thousands heading.",
+    "series": [["Primary (grades 1–5)", "Primary (Grades 1–5) – Total"], ["Upper basic (grades 6–9)", "Upper Basic (Grades 6–9) – Total"], ["Upper secondary (10–12)", "Secondary (Grades 10–12) – Total"]],
+    "rows": [
+      ["1980–81", 2104050, 535650, 218489], ["1981–82", 2237825, 575514, 247540],
+      ["1982–83", 2377568, 624751, 277483], ["1983–84", 2405735, 668825, 301286],
+      ["1984–85", 2200328, 729715, 299807], ["1985–86", 2202937, 802836, 310178],
+      ["1986–87", 2149427, 888460, 313617], ["1987–88", 2102556, 971925, 307542],
+      ["1988–89", 2051515, 1001330, 289420], ["1989–90", 2085105, 1042152, 294847]
+    ],
+    "source": "WB1991-SCHOOLS"
+  },
+  {
+    "id": "reform-primary-sector-1980s",
+    "tab": "Primary sectors 1980–85",
+    "title": "Primary enrollment by sector, 1980–85",
+    "unit": "Students",
+    "note": "The 1985 yearbook reports public and private primary enrollment. See the source notes for coverage and overlapping public counts.",
+    "series": [["Public", "Public"], ["Private", "Privé"], ["Both sectors", "Ensemble"]],
+    "rows": [
+      ["1980–81", 2106102, 66187, 2172289], ["1981–82", 2240560, 69136, 2309696],
+      ["1982–83", 2377568, 72016, 2449584], ["1983–84", 2405735, 68705, 2474440], ["1984–85", 2200328, 78406, 2278734]
+    ],
+    "source": "HCP1985-PRIMARY"
+  },
+  {
+    "id": "reform-secondary-sector-1980s",
+    "tab": "Secondary sectors 1980–85",
+    "title": "Secondary enrollment by sector, 1980–85",
+    "unit": "Students",
+    "note": "The yearbook counts both secondary cycles together under the school structure in use before the grade 6 transfer.",
+    "series": [["Public", "Public"], ["Private", "Privé"], ["Both sectors", "Ensemble"]],
+    "rows": [
+      ["1980–81", 754139, 42971, 797110], ["1981–82", 823054, 59267, 882321],
+      ["1982–83", 902234, 65916, 968150], ["1983–84", 970111, 75845, 1045956], ["1984–85", 1029522, 90166, 1119688]
+    ],
+    "source": "HCP1985-SECONDARY"
+  },
+  {
+    "id": "reform-public-schools-1990s",
+    "tab": "Public schools 1990s",
+    "title": "Public school enrollment, 1990–2000",
+    "unit": "Thousands of students",
+    "note": "The Ministry of Finance reports these counts in thousands. From 1990–91 primary includes grade 6 and lower secondary starts at grade 7.",
+    "series": [["Primary (grades 1–6)", "Population scolarisée en premier cycle fondamental public"], ["Lower secondary (grades 7–9)", "Population scolarisée en deuxième cycle fondamental public"], ["Upper secondary (10–12)", "Population scolarisée en secondaire public"]],
+    "rows": [
+      ["1990–91", 2395, 776, 315], ["1991–92", 2485, 790, 334], ["1992–93", 2628, 821, 348],
+      ["1993–94", 2769, 863, 363], ["1994–95", 2896, 902, 364], ["1995–96", 2983, 930, 368],
+      ["1996–97", 3034, 946, 382], ["1997–98", 3119, 926, 399], ["1998–99", 3317, 937, 414], ["1999–2000", 3498, 979, 440]
+    ],
+    "source": "DEPF2011-SCHOOLS"
+  },
+  {
+    "id": "reform-all-schools-1990s",
+    "tab": "Schools 1991–2000",
+    "title": "Public and private school enrollment, 1991–2000",
+    "unit": "Students",
+    "note": "National Ministry of Education totals for each cycle. Primary covers grades 1–6 and collégial covers grades 7–9.",
+    "series": [["Primary", "Enseignement primaire – Total"], ["Lower secondary", "Enseignement collégial – Total"], ["Upper secondary", "Enseignement secondaire – Total"]],
+    "rows": [
+      ["1991–92", 2578566, 806970, 361948], ["1992–93", 2727833, 832571, 375163], ["1993–94", 2873883, 874221, 390665],
+      ["1994–95", 3006631, 907568, 391043], ["1995–96", 3101555, 937037, 398174], ["1996–97", 3160907, 953559, 412655],
+      ["1997–98", 3254354, 935463, 429366], ["1998–99", 3461940, 946440, 443272], ["1999–2000", 3669605, 992225, 471557]
+    ],
+    "source": "MEN2004-SCHOOLS"
+  },
+  {
+    "id": "reform-university-1980s",
+    "tab": "University 1980–88",
+    "title": "University enrollment, 1980–88",
+    "unit": "Students",
+    "note": "The planning division’s table reports university enrollment across all cycles and the number of women within that total.",
+    "series": [["All students", "Total étudiants"], ["Women", "Dont Femmes"]],
+    "rows": [
+      ["1980–81", 86731, 21663], ["1981–82", 96953, 25304], ["1982–83", 83211, 23989], ["1983–84", 105658, 32949],
+      ["1984–85", 126481, 41073], ["1985–86", 143023, 47952], ["1986–87", 149273, 50785], ["1987–88", 169223, 57869]
+    ],
+    "source": "AAN1988-UNIVERSITY"
+  },
+  {
+    "id": "reform-university-1988-93",
+    "tab": "University 1988–93",
+    "title": "University and higher education enrollment, 1988–93",
+    "unit": "Students",
+    "note": "The domestic higher education total includes universities, institutes and higher schools, and teacher-training institutions.",
+    "series": [["University", "Inscrits aux universités"], ["Domestic higher education", "Étudiants au Maroc"]],
+    "rows": [["1988–89", 187611, 205873], ["1989–90", 198054, 215991], ["1990–91", 206725, 225001], ["1991–92", 216870, 239099], ["1992–93", 230081, 254873]],
+    "source": "UNIDO-UNIVERSITY"
+  },
+  {
+    "id": "reform-higher-1990s",
+    "tab": "University 1993–2000",
+    "title": "University and higher education enrollment, 1993–2000",
+    "unit": "Students",
+    "note": "The ministry’s summary table includes university enrollment and the broader total for public and private higher education.",
+    "series": [["University", "Universitaire"], ["All higher education", "Total Enseignement Supérieur"]],
+    "rows": [
+      ["1993–94", 234946, 266827], ["1994–95", 242053, 277133], ["1995–96", 245950, 283259], ["1996–97", 250763, 290986],
+      ["1997–98", 242929, 284166], ["1998–99", 249253, 293334], ["1999–2000", 250111, 295121]
+    ],
+    "source": "MEN2004-HIGHER"
+  },
+  {
+    "id": "reform-third-cycle-1980s",
+    "tab": "Third cycle 1980–88",
+    "title": "University third-cycle enrollment, 1980–88",
+    "unit": "Students",
+    "note": "Historical third-cycle counts from the university statistical tables. The source gives the whole cycle as one figure per year.",
+    "series": [["Third cycle", "Dont étudiants 3e cycle"]],
+    "rows": [
+      ["1980–81", 11065], ["1981–82", 9629], ["1982–83", 5017], ["1983–84", 6021],
+      ["1984–85", 6561], ["1985–86", 8168], ["1986–87", 9700], ["1987–88", 11739]
+    ],
+    "source": "AAN1988-UNIVERSITY"
+  },
+  {
+    "id": "reform-third-cycle-1990s",
+    "tab": "Third cycle 1993–2000",
+    "title": "University third-cycle enrollment, 1993–2000",
+    "unit": "Students",
+    "note": "University third-cycle totals use the ministry table’s school-year labels. The category includes doctoral and other postgraduate study.",
+    "series": [["Third cycle", "3ème cycle – Total"]],
+    "rows": [["1993–94", 16430], ["1994–95", 16676], ["1995–96", 17866], ["1996–97", 20022], ["1997–98", 13025], ["1998–99", 15050], ["1999–2000", 14333]],
+    "source": "MEN2004-THIRD-CYCLE"
+  },
+  {
+    "id": "reform-doctoral-tracks",
+    "tab": "Doctoral tracks 1998–2001",
+    "title": "Enrollment in Morocco’s two doctoral tracks",
+    "unit": "Students",
+    "note": "Two snapshots of doctoral enrollment by diploma. Includes 2000–01 as a boundary year. The x-axis shows the school-year start.",
+    "series": [["Doctorat (new system)", "Doctorat"], ["Doctorat d’État", "Doctorat d’État"]],
+    "rows": [["1998–99", 3790, 3978], ["2000–01", 5211, 3931]],
+    "source": "BOUOIYOUR2003-DOCTORATE",
+    "yearAxis": [1998, 2000, 1]
+  }
+]
