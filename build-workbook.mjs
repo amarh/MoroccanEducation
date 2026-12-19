@@ -4,11 +4,12 @@ import { fileURLToPath } from 'node:url';
 import { FileBlob, SpreadsheetFile, Workbook } from '@oai/artifact-tool';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
-const [initialDatasets, protectorateDatasets, sources, timeline] = await Promise.all([
+const [initialDatasets, protectorateDatasets, independenceDatasets, sources, timeline] = await Promise.all([
   readJson('data/raw/observations.json'), readJson('data/raw/protectorate-enrollment.json'),
+  readJson('data/raw/independence-enrollment.json'),
   readJson('data/sources.json'), readJson('context/timeline.json'),
 ]);
-const datasets = [initialDatasets[0], ...protectorateDatasets, ...initialDatasets.slice(1)];
+const datasets = [initialDatasets[0], ...protectorateDatasets, ...independenceDatasets, ...initialDatasets.slice(1)];
 const workbook = Workbook.create({ defaultFont: 'Helvetica Neue' });
 const font = 'Helvetica Neue';
 const ink = '#173443';
@@ -49,7 +50,7 @@ function header(sheet, row, column, labels) {
 columns(overview, [2, 32, 27, 30, 28, 25]);
 title(overview, 'Education in Morocco since 1912', 'F');
 overview.tabColor = teal;
-write(overview, 5, 2, [['Protectorate enrollment records, 1912–1956']]);
+write(overview, 5, 2, [['Enrollment records from the Protectorate and after independence']]);
 overview.getRange('B5').format.font = { bold: true, color: teal, size: 12 };
 header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'Measure', 'Observations']);
 write(overview, 8, 2, datasets.map(({ tab, rows, unit }) => [tab, rows[0][0], rows.at(-1)[0], unit,
@@ -178,7 +179,7 @@ for (const { tab, rows, series } of datasets) {
 }
 assert.equal(reopened.worksheets.getItem('Observations').getUsedRange(true).values.length, records.length + 1);
 if (process.env.MOROCCAN_EDUCATION_PREVIEW) {
-  for (const name of ['French zone public schools', 'Spanish schools primary', 'Moroccan schools north']) {
+  for (const name of ['Early public schools', 'Primary after 1973', 'Higher education 1970–80', 'Doctorate 1978–80']) {
     const preview = await reopened.render({ sheetName: name, range: 'A1:N24', scale: 1, format: 'png' });
     await fs.writeFile(`${process.env.MOROCCAN_EDUCATION_PREVIEW}/${name}.png`, new Uint8Array(await preview.arrayBuffer()));
   }

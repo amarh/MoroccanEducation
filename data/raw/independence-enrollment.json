@@ -1,0 +1,137 @@
+[
+  {
+    "id": "independence-school-census",
+    "tab": "School census 1956–57",
+    "title": "Education ministry census at independence",
+    "unit": "Students",
+    "note": "November counts by ministry service. The former Northern zone was reported separately in 1956 and included by service in 1957.",
+    "series": [["Muslim general primary", "Primaire Musulman – Enseignement général"], ["Muslim secondary", "Secondaire Musulman"], ["Islamic higher education", "Supérieur Islamique"]],
+    "rows": [["1956–57", 307631, 13374, 7353], ["1957–58", 481368, 23204, 11368]],
+    "source": "BESM-INDEPENDENCE",
+    "yearAxis": [1956, 1957, 1]
+  },
+  {
+    "id": "independence-early-public-school",
+    "tab": "Early public schools",
+    "title": "Public primary and secondary enrollment",
+    "unit": "Students",
+    "note": "Ministry of Education counts. Secondary includes technical schools and primary teacher training. Blank cells indicate unavailable counts.",
+    "series": [["Public primary", "Primary – Enrolment"], ["Public secondary", "Secondary – Enrolment"]],
+    "rows": [
+      ["1957–58", 514676, 28180], ["1958–59", 577129, 42353], ["1959–60", 650883, null],
+      ["1960–61", 702065, null], ["1961–62", 857816, 73345], ["1962–63", 929313, 96316],
+      ["1963–64", 1008206, 115133], ["1964–65", 1022460, 146575], ["1965–66", 1124000, 181000]
+    ],
+    "source": "WB1967-SCHOOLS",
+    "yearAxis": [1957, 1965, 2]
+  },
+  {
+    "id": "independence-yearbook-school",
+    "tab": "Yearbook schools 1962–73",
+    "title": "Yearbook primary and secondary totals",
+    "unit": "Students",
+    "note": "Public and private totals as published. See Sources for omissions and the treatment of teacher training. The x-axis shows school-year starts.",
+    "series": [["Primary", "Enseignement primaire – Grand total"], ["Secondary", "Enseignement secondaire – Grand total"]],
+    "rows": [
+      ["1962–63", 1017268, 113636], ["1963–64", 1075300, 139758], ["1964–65", 1096798, 172483],
+      ["1965–66", 1115745, 210931], ["1966–67", 1080048, 241730], ["1970–71", 1175277, 298880],
+      ["1971–72", 1231936, 313424], ["1972–73", 1275857, null]
+    ],
+    "source": ["HCP1962-SCHOOL", "HCP1963-SCHOOL", "HCP1964-SCHOOL", "HCP1965-SCHOOL", "HCP1966-SCHOOL", "HCP1970-SCHOOL", "HCP1971-SCHOOL", "HCP1972-PRIMARY"],
+    "yearAxis": [1962, 1972, 2]
+  },
+  {
+    "id": "independence-yearbook-higher",
+    "tab": "Yearbook higher 1962–67",
+    "title": "Higher education in the 1960s yearbooks",
+    "unit": "Students",
+    "note": "Grand totals from the public and private summary tables, using the yearbooks’ contemporary higher education category.",
+    "series": [["Higher education", "Enseignement supérieur – Grand total"]],
+    "rows": [["1962–63", 5456], ["1963–64", 8441], ["1964–65", 10136], ["1965–66", 8996], ["1966–67", 7734]],
+    "source": ["HCP1962-SCHOOL", "HCP1963-SCHOOL", "HCP1964-SCHOOL", "HCP1965-SCHOOL", "HCP1966-SCHOOL"]
+  },
+  {
+    "id": "independence-primary-1973-80",
+    "tab": "Primary after 1973",
+    "title": "Primary enrollment, 1973–80",
+    "unit": "Students",
+    "note": "The yearbook’s retrospective series for public and private primary schools. Total includes both sectors.",
+    "series": [["Public", "Public – Ensemble"], ["Private", "Privé – Ensemble"], ["Total", "Total – Ensemble"]],
+    "rows": [
+      ["1973–74", 1283726, 54205, 1337931], ["1974–75", 1363878, 50115, 1413993],
+      ["1975–76", 1475006, 72641, 1547647], ["1976–77", 1603872, 63901, 1667773],
+      ["1977–78", 1730169, 63603, 1793772], ["1978–79", 1857395, 67792, 1925187],
+      ["1979–80", 1984672, 67190, 2051862]
+    ],
+    "source": "HCP1980-PRIMARY"
+  },
+  {
+    "id": "independence-secondary-1977-80",
+    "tab": "Secondary by sector",
+    "title": "Secondary enrollment by sector, 1977–80",
+    "unit": "Students",
+    "note": "Public counts include modern and original streams. The yearbook tables exclude regional teacher-training institutions from public totals.",
+    "series": [["Public", "Public – Effectifs, total"], ["Private", "Privé – Effectifs"], ["Total", "Effectifs totaux"]],
+    "rows": [["1977–78", 538559, 43638, 582197], ["1978–79", 605076, 45720, 650796], ["1979–80", 678095, 48500, 726595]],
+    "source": ["HCP1977-SECONDARY", "HCP1978-SECONDARY", "HCP1980-SECONDARY"]
+  },
+  {
+    "id": "independence-secondary-cycles",
+    "tab": "Secondary by cycle",
+    "title": "Public secondary enrollment by cycle",
+    "unit": "Students",
+    "note": "Published cycle counts. In 1978–79 the two cycle counts sum to 700 more than the source’s separately printed public total.",
+    "series": [["First cycle", "Total – Cycle, First"], ["Second cycle", "Total – Cycle, Second"]],
+    "rows": [["1978–79", 452959, 152817], ["1979–80", 494912, 183183]],
+    "source": "WB1983-SECONDARY"
+  },
+  {
+    "id": "independence-university-benchmarks",
+    "tab": "University benchmarks",
+    "title": "Enrollment at university institutions",
+    "unit": "Students",
+    "note": "University benchmarks from a ministry series. Includes 1955–56 and 1980–81 as boundary school years. The x-axis shows school-year starts.",
+    "series": [["University students", "Établissements universitaires – Nombre d’étudiants"]],
+    "rows": [["1955–56", 1687], ["1960–61", 5117], ["1970–71", 14808], ["1980–81", 86844]],
+    "source": "IRD-UNIVERSITY",
+    "yearAxis": [1955, 1980, 5]
+  },
+  {
+    "id": "independence-higher-1970-80",
+    "tab": "Higher education 1970–80",
+    "title": "Higher education enrollment, 1970–80",
+    "unit": "Students",
+    "note": "Totals printed in the ministry’s Le Maroc Universitaire chart. The HCP yearbook and the university benchmark series report separate totals.",
+    "series": [["Higher education", "Effectifs des étudiants de l’enseignement supérieur – Total"]],
+    "rows": [
+      ["1970–71", 14835], ["1971–72", 15725], ["1972–73", 18801], ["1973–74", 20885], ["1974–75", 26788],
+      ["1975–76", 35081], ["1976–77", 45085], ["1977–78", 53400], ["1978–79", 62296], ["1979–80", 74465]
+    ],
+    "source": "WB1983-HIGHER"
+  },
+  {
+    "id": "independence-university-1979-80",
+    "tab": "University census 1979–80",
+    "title": "University and higher-school enrollment, 1979–80",
+    "unit": "Students",
+    "note": "Yearbook snapshot by institution. The printed overall total includes six universities and the higher-school category.",
+    "series": [
+      ["Mohammed V", "Université Med. V – M + F, Total"], ["Hassan II", "Université Hassan II – M + F, Total"],
+      ["Sidi Mohammed Ben Abdellah", "Université Med. B. Abdellah – M + F, Total"], ["Cadi Ayyad", "Université Cadi Iyad – M + F, Total"],
+      ["Mohammed I", "Université Med. 1er – M + F, Total"], ["Al Quaraouiyine", "Université Quaraouiyine – M + F, Total"],
+      ["Higher schools", "École supérieure – M + F, Total"], ["All listed institutions", "Ensemble – M + F, Total"]
+    ],
+    "rows": [["1979–80", 33430, 14936, 13261, 5130, 2849, 3474, 7265, 80345]],
+    "source": "HCP1980-HIGHER"
+  },
+  {
+    "id": "independence-doctorate",
+    "tab": "Doctorate 1978–80",
+    "title": "Doctoral enrollment, 1978–80",
+    "unit": "Students",
+    "note": "Registrations in the six units listed in the historical doctoral table. These counts measure enrollment.",
+    "series": [["Doctoral registrations", "Enrollments in Doctoral Programs – Total"]],
+    "rows": [["1978–79", 6547], ["1979–80", 8936]],
+    "source": "WB1983-DOCTORATE"
+  }
+]

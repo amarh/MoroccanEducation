@@ -10,6 +10,8 @@ This project tracks how Morocco’s education system, access to schooling and ed
 
 The [protectorate enrollment extracts](data/raw/protectorate-enrollment.json) add archival counts for the French and Spanish zones and a separate 1916 snapshot for Tangier. See the [protectorate source notes](context/protectorate-enrollment.md) for table references and breaks in coverage.
 
+The [1956–1980 enrollment extracts](data/raw/independence-enrollment.json) cover primary, secondary, higher education, universities and doctoral programs. The [post-independence source notes](context/independence-enrollment.md) explain differences in sector, level and institutional coverage.
+
 ## Comparing periods
 
 Use the source’s institution type, geographic coverage, reporting period and population when comparing observations. School years are shown by their starting and ending years. Preserve counts, net enrollment rates, gross enrollment ratios and graduate counts as distinct measures. Gross ratios can exceed 100%. A missing observation stays blank. When the coverage changes, document the break and start a new comparable segment.
@@ -19,7 +21,7 @@ Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-P
 ## Research priorities
 
 1. Transcribe the 1912–1930 appendix and more protectorate yearbooks. Extend coverage of Tangier, traditional education and school networks such as the Alliance Israélite Universelle.
-2. Build post-independence school series from the HCP yearbooks and ministry tables. Prioritize enrollment, completion, transitions and the baccalauréat, with sex, geography and sector where available.
+2. Fill gaps in post-independence school series from the HCP yearbooks and ministry tables. Extend coverage to completion, transitions and the baccalauréat, with sex, geography and sector where available.
 3. Extend the higher education series by qualification, including licence and short-cycle programmes. Track doctoral entrants, enrollment and graduates separately, and preserve the reported university sector.
 4. Review overlapping observations before combining sources. Keep documented differences visible and add charts when comparable observations span multiple years.
 
