@@ -16,6 +16,14 @@ The [1980–2000 enrollment extracts](data/raw/enrollment-1980-2000.json) add sc
 
 The [2000–2025 enrollment extracts](data/raw/enrollment-2000-2025.json) add annual school and public university totals, selected higher education totals, and Licence, Master and doctoral enrollment. The [2000–2025 source notes](context/enrollment-2000-2025.md) record revisions, coverage and remaining gaps.
 
+## Enrollment graphs, 2000–2025
+
+- [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
+- [Public university enrollment](outputs/charts/2000-2025/public-university-enrollment.png) and [first-time entrants](outputs/charts/2000-2025/public-university-enrollment-and-entrants.png)
+- [Higher education across sectors, selected years](outputs/charts/2000-2025/higher-education-benchmarks.png)
+- [Historical doctoral enrollment](outputs/charts/2000-2025/historical-doctoral-enrollment.png) and [public-university Master’s and doctoral enrollment since 2018](outputs/charts/2000-2025/master-and-doctorate-enrollment.png)
+- [Enrollment in the Licence diploma category](outputs/charts/2000-2025/licence-diploma-enrollment.png)
+
 ## Comparing periods
 
 Use the source’s institution type, geographic coverage, reporting period and population when comparing observations. School years are shown by their starting and ending years. Preserve counts, net enrollment rates, gross enrollment ratios and graduate counts as distinct measures. Gross ratios can exceed 100%. A missing observation stays blank. When the coverage changes, document the break and start a new comparable segment.
@@ -32,3 +40,5 @@ Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-P
 ## Rebuild
 
 Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The builder reads the source data and chronology, writes the long-format CSV, and recreates the Excel workbook and its charts.
+
+Run `node export-enrollment-charts.mjs` to export the 2000–2025 enrollment graphs from the saved workbook as PNG files.
