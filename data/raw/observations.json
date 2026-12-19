@@ -1,0 +1,50 @@
+[
+  {
+    "id": "protectorate", "tab": "Protectorate records", "title": "Pupils in schools reported by the French protectorate", "unit": "Pupils", "source": "BO1914",
+    "note": "The Bulletin's pupil categories reflect the colonial administration. The figures cover the schools described in that report.",
+    "series": [["European pupils", "Élèves européens"], ["Pupils classified as Indigenous", "Indigènes"]],
+    "rows": [["Dec 1912", 753, 643], ["Dec 1913", 3614, 2091]]
+  },
+  {
+    "id": "education_access", "tab": "Enrollment rates", "title": "Secondary and tertiary gross enrollment", "unit": "%", "source": "AFDB2012",
+    "note": "Published benchmark years. Gross enrollment includes pupils outside the official age group. The horizontal axis shows elapsed years.",
+    "series": [["Secondary", "Secondaire (brut)"], ["Tertiary", "Supérieur (brut)"]],
+    "rows": [[1970, 12.6, 1.4], [1980, 26, 5.9], [1990, 35.5, 10.9], [2000, 40.4, 8.8], [2003, 47.6, 10.6], [2008, 55.8, 12.3]]
+  },
+  {
+    "id": "primary_access", "tab": "Primary enrollment rate", "title": "Primary net enrollment", "unit": "%", "source": "AFDB2012",
+    "note": "Net enrollment covers children of official primary school age enrolled in primary education. The horizontal axis shows elapsed years.",
+    "series": [["Primary", "Primaire (net)"]],
+    "rows": [[1970, 39.1], [1980, 61.6], [1990, 52.4], [2000, 84.5], [2003, 92], [2008, 89.5]]
+  },
+  {
+    "id": "school_total", "tab": "School enrollment", "title": "School enrollment by cycle, public and private", "unit": "Pupils", "source": "MEF2012",
+    "note": "National pupil counts for the primary, collégial and qualifiant cycles.",
+    "series": [["Primary", "Enseignement primaire"], ["Lower secondary", "Enseignement secondaire collégial"], ["Upper secondary", "Enseignement secondaire qualifiant"]],
+    "rows": [["2004–05", 4022600, 1231752, 633409], ["2005–06", 3943831, 1317149, 656796], ["2006–07", 3939154, 1396896, 681369], ["2007–08", 3878640, 1438102, 713633], ["2008–09", 3863838, 1447354, 784935], ["2009–10", 3945201, 1433089, 861516], ["2010–11", 4001313, 1456849, 921527]]
+  },
+  {
+    "id": "school_public", "tab": "Public school enrollment", "title": "Enrollment in public schools by cycle", "unit": "Pupils", "source": ["MEN2025", "MEN2026"],
+    "note": "Public school figures. The 2025–26 upper secondary value follows the table, which reconciles to the reported public total.",
+    "series": [["Primary", "Primaire"], ["Lower secondary", "Collégial"], ["Upper secondary", "Qualifiant"]],
+    "rows": [["2024–25", 3643510, 1943201, 1184552], ["2025–26", 3600014, 2078516, 1326003]]
+  },
+  {
+    "id": "university", "tab": "Public universities", "title": "Enrollment in public universities", "unit": "Students", "source": "MES2024-TREND",
+    "note": "The ministry counts first-time entrants after the baccalauréat within the total enrollment shown here.",
+    "series": [["Total enrolled", "Effectif global"], ["First-time entrants", "Nouveaux inscrits"]],
+    "rows": [["2015–16", 750130, 213449], ["2016–17", 781505, 202613], ["2017–18", 820430, 210488], ["2018–19", 876005, 240152], ["2019–20", 921944, 257782], ["2020–21", 989899, 275204], ["2021–22", 1061256, 290638], ["2022–23", 1095668, 295108], ["2023–24", 1106225, 297887]]
+  },
+  {
+    "id": "university_graduates", "tab": "University graduates", "title": "Master and Doctorat cycle graduates in public universities", "unit": "Graduates", "source": "MES2024-CYCLES",
+    "note": "Counts use the Master and Doctorat cycle columns of the ministry’s table.",
+    "series": [["Master cycle", "Master"], ["Doctorat cycle", "Doctorat"]],
+    "rows": [["2021–22", 16650, 4017], ["2022–23", 17284, 4334]]
+  },
+  {
+    "id": "university_cycles", "tab": "University cycles", "title": "Licence, Master and Doctorat enrollment in public universities", "unit": "Students", "source": "MES2024-ENROLL",
+    "note": "The Licence figure uses a single diploma category. Master and Doctorat figures use the ministry’s cycle definitions.",
+    "series": [["Licence category", "LICENCE", "MES2024-DIPLOMAS"], ["Master cycle", "Master"], ["Doctorat cycle", "Doctorat"]],
+    "rows": [["2023–24", 844732, 54680, 43970]]
+  }
+]

@@ -1,0 +1,159 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { FileBlob, SpreadsheetFile, Workbook } from '@oai/artifact-tool';
+
+const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
+const [datasets, sources, timeline] = await Promise.all([
+  readJson('data/raw/observations.json'), readJson('data/sources.json'), readJson('context/timeline.json'),
+]);
+const workbook = Workbook.create({ defaultFont: 'Helvetica Neue' });
+const font = 'Helvetica Neue';
+const ink = '#173443';
+const teal = '#00695F';
+const palette = [teal, '#BB503B', '#356F9D'];
+const fill = '#E6F1EF';
+const overview = workbook.worksheets.add('Overview');
+const history = workbook.worksheets.add('Timeline');
+const sheets = new Map(datasets.map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
+const observations = workbook.worksheets.add('Observations');
+const register = workbook.worksheets.add('Sources');
+
+function write(sheet, row, column, values) {
+  sheet.getRangeByIndexes(row - 1, column - 1, values.length, values[0].length).values = values;
+}
+
+function columns(sheet, widths) {
+  widths.forEach((width, index) => { sheet.getCell(0, index).format.columnWidth = width; });
+}
+
+function title(sheet, heading, right) {
+  sheet.showGridLines = false;
+  sheet.getRange('A1').format.columnWidth = 2;
+  write(sheet, 2, 1, [['x', heading]]);
+  write(sheet, 3, 2, [[sheet.name]]);
+  sheet.getRange('A2').format.font.color = '#94ABA6';
+  sheet.getRange('B2').format.font = { name: font, size: 14, bold: true, color: ink };
+  sheet.getRange('B2').format.rowHeight = 24;
+  sheet.getRange(`B2:${right}2`).format.borders = { bottom: { style: 'thin', color: '#A4C1BA' } };
+}
+
+function header(sheet, row, column, labels) {
+  write(sheet, row, column, [labels]);
+  const range = sheet.getRangeByIndexes(row - 1, column - 1, 1, labels.length);
+  range.format = { fill, font: { name: font, bold: true, color: ink, size: 10 }, rowHeight: 24, verticalAlignment: 'center' };
+}
+
+columns(overview, [2, 32, 27, 30, 28, 25]);
+title(overview, 'Education in Morocco since 1912', 'F');
+overview.tabColor = teal;
+write(overview, 5, 2, [['First release of the historical data collection']]);
+overview.getRange('B5').format.font = { bold: true, color: teal, size: 12 };
+header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'Measure', 'Observations']);
+write(overview, 8, 2, datasets.map(({ tab, rows, unit, series }) => [tab, rows[0][0], rows.at(-1)[0], unit, rows.length * series.length]));
+write(overview, 18, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.']]);
+overview.getRange('B18:B20').format.rowHeight = 19;
+
+columns(history, [2, 12, 38, 94, 24]);
+title(history, 'Education milestones since 1912', 'E');
+header(history, 5, 2, ['Year', 'Milestone', 'Context', 'Source ID']);
+write(history, 6, 2, timeline);
+history.getRange(`C6:D${5 + timeline.length}`).format.wrapText = true;
+history.getRange(`B6:E${5 + timeline.length}`).format.rowHeight = 36;
+
+const records = [];
+const keys = new Set();
+for (const dataset of datasets) {
+  const { id, title: heading, unit, note, series, rows, source } = dataset;
+  const sheet = sheets.get(id);
+  const isYear = typeof rows[0][0] === 'number';
+  const start = 8;
+  const end = start + rows.length - 1;
+  const lastColumn = String.fromCharCode(66 + series.length);
+  const sourceIds = Array.isArray(source) ? source : rows.map(() => source);
+  assert.equal(sourceIds.length, rows.length, id);
+  rows.forEach(([period, ...values], idx) => {
+    assert.equal(values.length, series.length, id);
+    assert.ok(sources[sourceIds[idx]], id);
+    values.forEach((value, col) => {
+      if (value === null) return;
+      const key = JSON.stringify([id, period, series[col][0]]);
+      assert.ok(!keys.has(key), key);
+      assert.ok(Number.isFinite(value) && value >= 0, key);
+      keys.add(key);
+      const [indicator, sourceLabel, sourceId = sourceIds[idx]] = series[col];
+      assert.ok(sources[sourceId], id);
+      records.push([id, period, indicator, sourceLabel, value, unit, sourceId]);
+    });
+  });
+  columns(sheet, [2, 16, 23, 36, 22, 4, 13, 13, 13, 13, 13, 13, 13]);
+  title(sheet, heading, 'M');
+  const sheetSources = new Set([...sourceIds, ...series.flatMap(entry => entry.slice(2))]);
+  write(sheet, 5, 2, [[note], [`Sources: ${[...sheetSources].join(', ')}. See the Sources worksheet.`]]);
+  sheet.getRange('B5:B6').format.font = { name: font, size: 10, italic: true, color: '#425766' };
+  header(sheet, 7, 2, ['Period', ...series.map(([label]) => label)]);
+  write(sheet, start, 2, rows);
+  sheet.getRange(`C${start}:${lastColumn}${end}`).setNumberFormat(unit === '%' ? '0.0"%"' : '#,##0');
+  if (rows.length < 2) continue;
+  const chart = sheet.charts.add(isYear ? 'scatter' : 'line', sheet.getRange(`B7:${lastColumn}${end}`));
+  chart.title = `${heading} (${unit === '%' ? '%' : unit.toLowerCase()})`;
+  chart.setPosition('G7', 'N24');
+  chart.hasLegend = series.length > 1;
+  chart.apply({ titleTextStyle: { fontSize: 12, typeface: font } });
+  chart.legend = { position: 'top', textStyle: { typeface: font } };
+  const axisText = { typeface: font, fontSize: 10 };
+  chart.xAxis = isYear
+    ? { min: 1970, max: 2010, majorUnit: 10, numberFormatCode: '0', numberFormatSourceLinked: false, majorGridlines: null, minorGridlines: null, textStyle: axisText }
+    : { axisType: 'textAxis', majorGridlines: null, minorGridlines: null, textStyle: axisText };
+  chart.yAxis = {
+    min: 0, numberFormatCode: unit === '%' ? '0"%"' : '#,##0', numberFormatSourceLinked: false,
+    majorGridlines: { fill: '#E3E9E8', width: 1 }, textStyle: axisText,
+  };
+  assert.equal(chart.series.items.length, series.length, id);
+  chart.series.items.forEach((item, index) => {
+    item.fill = palette[index];
+    item.line = { fill: palette[index], style: 'solid', width: 2 };
+    chart.applySeriesStyle(index, { marker: { symbol: index === 1 ? 'diamond' : 'circle', size: 5, fill: palette[index] } });
+    assert.ok(item.formula && (isYear ? item.xValuesSource : item.categoryFormula), id);
+  });
+}
+
+const fieldNames = ['Series ID', 'Period', 'Indicator', 'Source label', 'Value', 'Unit', 'Source ID'];
+columns(observations, [25, 16, 36, 42, 16, 15, 23]);
+header(observations, 1, 1, fieldNames);
+write(observations, 2, 1, records);
+observations.tables.add(`A1:G${records.length + 1}`, true, 'EducationObservations').showFilterButton = true;
+observations.freezePanes.freezeRows(1);
+
+columns(register, [2, 25, 63, 70, 82]);
+title(register, 'Source register', 'E');
+header(register, 5, 2, ['Source ID', 'Publication', 'URL', 'Coverage and locator']);
+const sourceRows = Object.entries(sources).map(([id, fields]) => [id, ...fields]);
+write(register, 6, 2, sourceRows);
+register.getRange(`C6:E${5 + sourceRows.length}`).format.wrapText = true;
+register.getRange(`B6:E${5 + sourceRows.length}`).format.rowHeight = 54;
+register.freezePanes.freezeRows(5);
+
+const csv = (value) => typeof value === 'number' ? String(value) : `"${String(value).replaceAll('"', '""')}"`;
+await fs.writeFile(new URL('data/observations.csv', import.meta.url), [fieldNames, ...records].map(row => row.map(csv).join(',')).join('\n') + '\n');
+const outputDirectory = new URL('outputs/initial/', import.meta.url);
+await fs.mkdir(outputDirectory, { recursive: true });
+const outputPath = new URL('MoroccanEducation.xlsx', outputDirectory);
+workbook.recalculate();
+const file = await SpreadsheetFile.exportXlsx(workbook);
+await file.save(fileURLToPath(outputPath));
+const reopened = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(outputPath)));
+assert.equal(reopened.worksheets.items.length, 4 + datasets.length);
+for (const { tab, rows, series } of datasets) {
+  const sheet = reopened.worksheets.getItem(tab);
+  assert.deepEqual(sheet.getRangeByIndexes(7, 1, rows.length, series.length + 1).values, rows, tab);
+  assert.equal(sheet.charts.items.length, rows.length > 1 ? 1 : 0, tab);
+}
+assert.equal(reopened.worksheets.getItem('Observations').getUsedRange(true).values.length, records.length + 1);
+if (process.env.MOROCCAN_EDUCATION_PREVIEW) {
+  for (const name of ['Enrollment rates', 'University graduates']) {
+    const preview = await reopened.render({ sheetName: name, range: 'A1:N24', scale: 1, format: 'png' });
+    await fs.writeFile(`${process.env.MOROCCAN_EDUCATION_PREVIEW}/${name}.png`, new Uint8Array(await preview.arrayBuffer()));
+  }
+}
+console.log(`Verified ${records.length} observations across ${datasets.length} data worksheets.`);

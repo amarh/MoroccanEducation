@@ -1,0 +1,26 @@
+# Education in Morocco since 1912
+
+This project tracks how Morocco’s education system, access to schooling and educational outcomes have changed from primary school through the university doctorate. It combines a chronology of institutional changes with quantitative series from archives and statistical publications.
+
+## First release
+
+- [Excel workbook](outputs/initial/MoroccanEducation.xlsx) contains editable charts, the underlying observations, a source register and a short chronology.
+- [Transcribed data](data/raw/observations.json) retain the reported periods and source categories. [Observations CSV](data/observations.csv) provides one record per series, period and indicator. [Source register](data/sources.json) gives publication links, table locations and coverage notes.
+- [Chronology](context/timeline.json) records selected milestones since 1912. The workbook presents these alongside the data.
+
+## Comparing periods
+
+Use the source’s institution type, geographic coverage, reporting period and population when comparing observations. School years are shown by their starting and ending years. Preserve counts, net enrollment rates, gross enrollment ratios and graduate counts as distinct measures. Gross ratios can exceed 100%. A missing observation stays blank. When the coverage changes, document the break and start a new comparable segment.
+
+Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-Profile-Morocco.pdf#page=1) for modern programme classification. Record separate mappings for primary, collège, lycée, short-cycle tertiary programmes, licence, master and doctorate where the sources support them. For historical categories, record the original label and justify any mapping using admissions requirements, programme duration and credential. Document technical, vocational and traditional programmes where they intersect those levels.
+
+## Research priorities
+
+1. Transcribe the 1912–1930 appendix and later protectorate yearbooks. Seek separate coverage of the Spanish-administered areas, Tangier, traditional institutions and school networks such as the Alliance Israélite Universelle.
+2. Build post-independence school series from the HCP yearbooks and ministry tables. Prioritize enrollment, completion, transitions and the baccalauréat, with sex, geography and sector where available.
+3. Extend the higher education series by qualification, including licence and short-cycle programmes. Track doctoral entrants, enrollment and graduates separately, and preserve the reported university sector.
+4. Review overlapping observations before combining sources. Keep documented differences visible and add charts when comparable observations span multiple years.
+
+## Rebuild
+
+Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The builder reads the source data and chronology, writes the long-format CSV, and recreates the Excel workbook and its charts.
