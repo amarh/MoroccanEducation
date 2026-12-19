@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { FileBlob, SpreadsheetFile, Workbook } from '@oai/artifact-tool';
+import { addLongRunCharts } from './long-run-enrollment.mjs';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
 const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, sources, timeline] = await Promise.all([
@@ -18,6 +19,7 @@ const teal = '#00695F';
 const palette = [teal, '#BB503B', '#356F9D'];
 const fill = '#E6F1EF';
 const overview = workbook.worksheets.add('Overview');
+const longRunCharts = addLongRunCharts(workbook, datasets);
 const history = workbook.worksheets.add('Timeline');
 const sheets = new Map(datasets.map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
 const observations = workbook.worksheets.add('Observations');
@@ -51,6 +53,7 @@ function header(sheet, row, column, labels) {
 columns(overview, [2, 32, 27, 30, 28, 25]);
 title(overview, 'Education in Morocco since 1912', 'F');
 overview.tabColor = teal;
+write(overview, 4, 2, [['Open the Long run worksheets for the 1912–2025 enrollment charts and their missing years.']]);
 write(overview, 5, 2, [['Enrollment and other education indicators by period']]);
 overview.getRange('B5').format.font = { bold: true, color: teal, size: 12 };
 header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'Measure', 'Observations']);
@@ -172,7 +175,14 @@ workbook.recalculate();
 const file = await SpreadsheetFile.exportXlsx(workbook);
 await file.save(fileURLToPath(outputPath));
 const reopened = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(outputPath)));
-assert.equal(reopened.worksheets.items.length, 4 + datasets.length);
+assert.equal(reopened.worksheets.items.length, 4 + datasets.length + longRunCharts.length);
+for (const { name, pointRows, chartSeries } of longRunCharts) {
+  const sheet = reopened.worksheets.getItem(name);
+  assert.deepEqual(sheet.getRangeByIndexes(40, 43, pointRows.length, 7).values, pointRows, name);
+  assert.equal(sheet.charts.items.length, 1, name);
+  assert.equal(sheet.charts.items[0].series.items.length, chartSeries, name);
+  assert.ok(sheet.charts.items[0].series.items.every(item => item.xValuesSource && item.formula), name);
+}
 for (const { tab, rows, series } of datasets) {
   const sheet = reopened.worksheets.getItem(tab);
   assert.deepEqual(sheet.getRangeByIndexes(7, 1, rows.length, series.length + 1).values, rows, tab);

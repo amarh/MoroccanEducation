@@ -16,6 +16,19 @@ The [1980–2000 enrollment extracts](data/raw/enrollment-1980-2000.json) add sc
 
 The [2000–2025 enrollment extracts](data/raw/enrollment-2000-2025.json) add annual school and public university totals, selected higher education totals, and Licence, Master and doctoral enrollment. The [2000–2025 source notes](context/enrollment-2000-2025.md) record revisions, coverage and remaining gaps.
 
+## Long-run enrollment graphs, 1912–2025
+
+Open the **Long run** worksheets in the [Excel workbook](outputs/initial/MoroccanEducation.xlsx) for the editable graphs and the source rows behind each series. Grey marks and the year ranges below each graph identify gaps.
+
+- [Selected Protectorate school enrollment, 1912–1956](outputs/charts/1912-2025/early-school-enrollment.png)
+- [Primary enrollment](outputs/charts/1912-2025/primary-enrollment.png)
+- [Secondary enrollment, both cycles](outputs/charts/1912-2025/secondary-enrollment.png)
+- [Lower secondary](outputs/charts/1912-2025/lower-secondary-enrollment.png) and [upper secondary](outputs/charts/1912-2025/upper-secondary-enrollment.png)
+- [University enrollment](outputs/charts/1912-2025/university-enrollment.png)
+- [Doctoral enrollment](outputs/charts/1912-2025/doctoral-enrollment.png)
+
+The [long-run chart notes](context/enrollment-1912-2025.md) explain how the series were assembled and where coverage changes.
+
 ## Enrollment graphs, 2000–2025
 
 - [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
@@ -41,4 +54,4 @@ Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-P
 
 Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The builder reads the source data and chronology, writes the long-format CSV, and recreates the Excel workbook and its charts.
 
-Run `node export-enrollment-charts.mjs` to export the 2000–2025 enrollment graphs from the saved workbook as PNG files.
+Run `node export-enrollment-charts.mjs` to export both the 1912–2025 and 2000–2025 enrollment graphs from the saved workbook as PNG files.
