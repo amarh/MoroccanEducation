@@ -14,9 +14,21 @@ const specs = new Map([
     'Pass rates among exam candidates, all branches · HCP table 3.43']],
   ['baccalaureate-final-recent', ['baccalaureate-by-candidate-status.png', 2024, [0, 1],
     'Both ordinary and resit sessions, nationally · Education ministry communiqué']],
+  ['secondary-dropout-national', ['dropout-by-cycle-and-sex.png', 2010, [1, 0, 4, 3],
+    'National lower- and upper-secondary rates · HCP table 3.10', 20]],
+  ['secondary-repetition-national', ['repetition-by-cycle-and-sex.png', 2010, [1, 0, 4, 3],
+    'National lower- and upper-secondary rates · HCP table 3.9', 35]],
+  ['secondary-dropout-grade', ['dropout-by-grade.png', 2017, [2, 5, 8, 11, 14, 17],
+    'National rates by grade · Education ministry flow tables', 20]],
+  ['secondary-repetition-grade', ['repetition-by-grade.png', 2017, [2, 5, 8, 11, 14, 17],
+    'National rates by grade · Education ministry flow tables', 40]],
+  ['dropout-milieu-2018', ['dropout-by-sex-and-setting-2018.png', null, [0, 1, 2, 3, 4, 5],
+    'Public schools · CSEFRS territorial dropout atlas', 30]],
+  ['repetition-milieu-2012', ['repetition-by-setting-2012.png', null, [0, 1],
+    'Public schools · UNICEF and INE national out-of-school report, table 2.13', 40]],
 ]);
-const colors = ['#255A91', '#0E7082', '#B0472E', '#9E365C', '#42555B'];
-const symbols = ['circle', 'diamond', 'triangle', 'square', 'circle'];
+const colors = ['#255A91', '#0E7082', '#B0472E', '#9E365C', '#42555B', '#765298'];
+const symbols = ['circle', 'diamond', 'triangle', 'square', 'circle', 'diamond'];
 const font = 'Helvetica Neue';
 const ink = '#173443';
 export const progressionChartRange = 'A1:Q39';
@@ -28,6 +40,12 @@ export const progressionExports = [
   ['Modeled pathway to bac', 'secondary-modeled-path'],
   ['Bac pass rates by sex', 'baccalaureate-hcp-rates'],
   ['Bac by candidate status', 'baccalaureate-final-recent'],
+  ['Secondary dropout by cycle', 'secondary-dropout-national'],
+  ['Secondary repeat by cycle', 'secondary-repetition-national'],
+  ['Dropout by secondary grade', 'secondary-dropout-grade'],
+  ['Repetition by secondary grade', 'secondary-repetition-grade'],
+  ['2018 dropout by setting', 'dropout-milieu-2018'],
+  ['2012 repetition by setting', 'repetition-milieu-2012'],
 ].map(([tab, id]) => [tab, specs.get(id)[0]]);
 
 function setRow(sheet, row, message, options) {
@@ -47,13 +65,14 @@ function formatYears(years) {
 }
 
 export function addProgressionChart(sheet, dataset) {
-  const [filename, firstYear, indices, subtitle] = specs.get(dataset.id);
+  const [filename, firstYear, indices, subtitle, yMax = 100] = specs.get(dataset.id);
   assert.ok(progressionExports.some(([tab, file]) => tab === sheet.name && file === filename));
+  const byYear = firstYear !== null;
   const lastYear = 2025;
-  const years = Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index);
-  const observations = new Map(dataset.rows.map(([period, ...values]) => [plotYear(period), [period, ...values]]));
+  const years = byYear ? Array.from({ length: lastYear - firstYear + 1 }, (_, index) => firstYear + index) : [];
+  const observations = new Map(dataset.rows.map(([period, ...values]) => [byYear ? plotYear(period) : period, [period, ...values]]));
   assert.equal(observations.size, dataset.rows.length);
-  assert.ok([...observations.keys()].every(year => years.includes(year)));
+  if (byYear) assert.ok([...observations.keys()].every(year => years.includes(year)));
   const gaps = years.filter(year => !observations.has(year));
   const revised = dataset.revised ?? [];
   assert.ok(revised.every(year => observations.has(year)));
@@ -67,35 +86,57 @@ export function addProgressionChart(sheet, dataset) {
   setRow(sheet, 2, dataset.title, { font: { name: font, color: ink, size: 19, bold: true }, rowHeight: 29 });
   setRow(sheet, 3, subtitle, { ...text, rowHeight: 20 });
   setRow(sheet, 4, dataset.note, text);
-  setRow(sheet, 5, 'School years are shown by ending year. Points show reported values.', text);
-  setRow(sheet, 36, gaps.length ? `Years with no reported value in this series   ${formatYears(gaps)}` :
-    'Both years in this ministry comparison have reported values.', { ...text, fill: '#E9EEEF' });
+  setRow(sheet, 5, byYear ? 'School years are shown by ending year. Points show reported values.' :
+    'Rates are from one historical benchmark. Blank cells in the table indicate gaps.', text);
+  const gapNote = byYear ? (gaps.length ? `Years with no reported value in this series   ${formatYears(gaps)}` :
+    'Both years in this ministry comparison have reported values.') :
+    (dataset.rows.some(row => row.includes(null)) ? 'Missing bars indicate unavailable groups. The blank bac-year-2 category marks a coverage gap.' :
+      'The benchmark has both urban and rural totals for each grade. Rates by sex are unavailable in this table.');
+  setRow(sheet, 36, gapNote, { ...text, fill: '#E9EEEF' });
   if (revised.length) setRow(sheet, 37, `The source flags these years as revised   ${formatYears(revised)}`, text);
-  setRow(sheet, 38, `Source   ${dataset.source} · See the Sources worksheet for the publication and table.`, text);
+  const sources = new Set([dataset.source, ...dataset.series.flatMap(series => series.slice(2))]);
+  const sourceNote = sources.size === 1 ? 'the publication and table' : 'the publications and tables';
+  setRow(sheet, 38, `Source   ${[...sources].join(', ')} · See the Sources worksheet for ${sourceNote}.`, text);
 
   const dataStart = 42;
-  const table = years.map(year => {
+  const table = byYear ? years.map(year => {
     const observed = observations.get(year);
-    return observed ? [year, ...observed, revised.includes(year) ? 'Revised' : 'Reported'] :
-      [year, null, ...dataset.series.map(() => null), 'Gap'];
-  });
-  const labels = ['Year ending', 'Source period', ...dataset.series.map(([label]) => label), 'Status'];
+    if (!observed) return [year, null, ...dataset.series.map(() => null), 'Gap'];
+    const status = observed.includes(null) ? 'Partial gap' : (revised.includes(year) ? 'Revised' : 'Reported');
+    return [year, ...observed, status];
+  }) : dataset.rows.map(row => [...row, row.slice(1).every(value => value === null) ? 'Gap' : (row.includes(null) ? 'Partial gap' : 'Reported')]);
+  const labels = [...(byYear ? ['Year ending', 'Source period'] : ['Stage']), ...dataset.series.map(([label]) => label), 'Status'];
+  if (!byYear) sheet.getRange('B:B').format.columnWidth = 21;
   const headerRange = sheet.getRangeByIndexes(dataStart - 2, 1, 1, labels.length);
   headerRange.values = [labels];
   headerRange.format = header;
   sheet.getRangeByIndexes(dataStart - 1, 1, table.length, labels.length).values = table;
-  sheet.getRangeByIndexes(dataStart - 1, 3, table.length, dataset.series.length).setNumberFormat('0.0"%"');
+  sheet.getRangeByIndexes(dataStart - 1, byYear ? 3 : 2, table.length, dataset.series.length).setNumberFormat('0.0"%"');
 
-  const chart = sheet.charts.add('scatter', {});
+  const chart = sheet.charts.add(byYear ? 'scatter' : 'bar', {});
   chart.setPosition('B7', 'Q35');
   chart.displayBlanksAs = 'gap';
   chart.hasLegend = true;
   chart.legend = { position: 'top', textStyle: { typeface: font, fontSize: 10 } };
   const axisText = { typeface: font, fontSize: 10 };
-  chart.xAxis = { min: firstYear - 1, max: 2026, majorUnit: firstYear === 2024 ? 1 : (firstYear === 2000 ? 3 : 2),
-    numberFormatCode: '0', numberFormatSourceLinked: false, majorGridlines: { fill: '#EDF2F3', width: 1 }, textStyle: axisText };
-  chart.yAxis = { min: 0, max: 100, majorUnit: 10, numberFormatCode: '0"%"', numberFormatSourceLinked: false,
+  chart.xAxis = byYear ? { min: firstYear - 1, max: 2026, majorUnit: firstYear >= 2017 ? 1 : (firstYear === 2000 ? 3 : 2),
+    numberFormatCode: '0', numberFormatSourceLinked: false, majorGridlines: { fill: '#EDF2F3', width: 1 }, textStyle: axisText } :
+    { axisType: 'textAxis', majorGridlines: null, textStyle: axisText };
+  chart.yAxis = { min: 0, max: yMax, majorUnit: yMax === 100 ? 10 : 5, numberFormatCode: '0"%"', numberFormatSourceLinked: false,
     majorGridlines: { fill: '#DFE7E7', width: 1 }, textStyle: axisText };
+  if (!byYear) {
+    chart.barOptions.direction = 'column';
+    chart.barOptions.grouping = 'clustered';
+    indices.forEach((col, index) => {
+      const item = chart.series.add(dataset.series[col][0]);
+      const valueColumn = String.fromCharCode(67 + col);
+      const end = dataStart + table.length - 1;
+      item.categoryFormula = `'${sheet.name}'!$B$${dataStart}:$B$${end}`;
+      item.formula = `'${sheet.name}'!$${valueColumn}$${dataStart}:$${valueColumn}$${end}`;
+      item.fill = colors[index];
+    });
+    return { table, dataStart, seriesCount: indices.length };
+  }
   const add = (label, entries, index, color, symbol, size) => {
     const column = 17 + index * 2;
     sheet.getRangeByIndexes(1, column, 1, 2).values = [['Year', label]];

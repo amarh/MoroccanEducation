@@ -1,5 +1,7 @@
 # From lower secondary to the baccalaureate in Morocco
 
+The [dropout and repetition study](secondary-dropout-repetition.md) identifies the grades where pupils leave school or repeat and compares the available sex and urban–rural breakdowns.
+
 The strongest recent evidence shows a much smaller urban–rural gap in the reported transition into upper secondary, alongside a persistent gap in upper-secondary participation. Girls had higher transition rates than boys in each setting at the latest published point. The exam series shows a national advantage for girls among candidates, with no comparable urban–rural result in the national exam tables used here.
 
 | Outcome | Period | What the published figures show |

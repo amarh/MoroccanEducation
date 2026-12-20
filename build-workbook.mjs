@@ -11,15 +11,16 @@ import { reformChartExport, writeReformChangeChart } from './reform-change-chart
 import { addProgressionChart, hasProgressionChart } from './secondary-progression.mjs';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
-const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, progressionDatasets, sources, timeline] = await Promise.all([
+const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, progressionDatasets, dropoutDatasets, sources, timeline] = await Promise.all([
   readJson('data/raw/observations.json'), readJson('data/raw/protectorate-enrollment.json'),
   readJson('data/raw/independence-enrollment.json'), readJson('data/raw/enrollment-1980-2000.json'),
   readJson('data/raw/enrollment-2000-2025.json'),
   readJson('data/raw/secondary-progression.json'),
+  readJson('data/raw/secondary-dropout-repetition.json'),
   readJson('data/sources.json'), readJson('context/timeline.json'),
 ]);
 const enrollmentDatasets = [initialDatasets[0], ...protectorateDatasets, ...independenceDatasets, ...reformDatasets, ...modernDatasets, ...initialDatasets.slice(1)];
-const datasets = [...enrollmentDatasets, ...progressionDatasets];
+const datasets = [...enrollmentDatasets, ...progressionDatasets, ...dropoutDatasets];
 const workbook = Workbook.create({ defaultFont: 'Helvetica Neue' });
 const font = 'Helvetica Neue';
 const ink = '#173443';
@@ -31,7 +32,7 @@ const longRunCharts = addLongRunCharts(workbook, datasets);
 const reformSheet = workbook.worksheets.add(reformComparisonSheet);
 const reformChartSheet = workbook.worksheets.add(reformChartExport[0]);
 const history = workbook.worksheets.add('Timeline');
-const sheets = new Map([...progressionDatasets, ...enrollmentDatasets].map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
+const sheets = new Map([...progressionDatasets, ...dropoutDatasets, ...enrollmentDatasets].map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
 const observations = workbook.worksheets.add('Observations');
 const register = workbook.worksheets.add('Sources');
 
@@ -64,7 +65,7 @@ columns(overview, [2, 32, 27, 30, 28, 25]);
 title(overview, 'Education in Morocco since 1912', 'F');
 overview.tabColor = teal;
 write(overview, 4, 2, [['Open Enrollment comparison to see all levels, reform dates and missing years.']]);
-write(overview, 5, 2, [['See Secondary transition, Secondary completion and the Bac tabs for progression.']]);
+write(overview, 5, 2, [['See Secondary transition, dropout and repetition, and the Bac tabs for progression.']]);
 write(overview, 6, 2, [['Open Reform change chart for filtered rankings, or Reform comparisons for all rates and flags.']]);
 overview.getRange('B5').format.font = { bold: true, color: teal, size: 12 };
 header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'Measure', 'Observations']);
@@ -225,7 +226,7 @@ for (const { id, tab, rows, series } of datasets) {
     assert.deepEqual(sheet.getRangeByIndexes(dataStart - 1, 1, table.length, table[0].length).values, table, tab);
     assert.equal(sheet.charts.items.length, 1, tab);
     assert.equal(sheet.charts.items[0].series.items.length, seriesCount, tab);
-    assert.ok(sheet.charts.items[0].series.items.every(item => item.xValuesSource && item.formula), tab);
+    assert.ok(sheet.charts.items[0].series.items.every(item => (item.xValuesSource || item.categoryFormula) && item.formula), tab);
     continue;
   }
   assert.deepEqual(sheet.getRangeByIndexes(7, 1, rows.length, series.length + 1).values, rows, tab);

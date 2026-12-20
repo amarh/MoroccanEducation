@@ -41,6 +41,8 @@ The [long-run chart notes](context/enrollment-1912-2025.md) explain how the seri
 
 The [secondary progression study](context/secondary-progression.md) compares transition into upper secondary, net enrollment, completion, and the baccalaureate. It includes sex and urban–rural breakdowns where the sources support them, six editable workbook charts and standalone graphs with missing years marked.
 
+The [secondary dropout and repetition study](context/secondary-dropout-repetition.md) shows where students leave or repeat grades, including national series by sex and historical urban–rural comparisons.
+
 - [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
 - [Public university enrollment](outputs/charts/2000-2025/public-university-enrollment.png) and [first-time entrants](outputs/charts/2000-2025/public-university-enrollment-and-entrants.png)
 - [Higher education across sectors, selected years](outputs/charts/2000-2025/higher-education-benchmarks.png)
