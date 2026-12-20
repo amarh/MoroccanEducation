@@ -229,6 +229,41 @@ def add_statistical_table_index(introduction, language, entries):
         add_index_entry(introduction.insert_paragraph_before(style='TOC 1'), label, anchor)
 
 
+def add_reform_timeline(doc, language):
+    locale = {'en': 0, 'fr': 1, 'ar': 2}[language]
+    title, early, recent, intro = (
+        ('Timeline of education reforms, 1912–2025', '1912–1999. From the Protectorate to the National Charter',
+         '2000–2025. Laws, programmes and implementation',
+         'The timeline includes the 13 reform markers in Figure 1, alongside historical milestones and subsequent measures. Each date marks adoption, promulgation or implementation as described.'),
+        ('Chronologie des réformes de l’éducation, 1912–2025', '1912–1999. Du Protectorat à la Charte nationale',
+         '2000–2025. Lois, programmes et mise en œuvre',
+         'Cette chronologie reprend les 13 jalons de réforme de la figure 1 et présente des repères historiques ainsi que des mesures ultérieures. Les dates renvoient à l’adoption, à la promulgation ou à la mise en œuvre selon le cas.'),
+        ('التسلسل الزمني لإصلاحات التعليم من 1912 إلى 2025', 'من 1912 إلى 1999، من عهد الحماية إلى الميثاق الوطني',
+         'من 2000 إلى 2025، القوانين والبرامج وتنفيذها',
+         'يضم هذا التسلسل الإصلاحات الثلاثة عشر المشار إليها في الشكل الأول، إلى جانب محطات تاريخية وتدابير لاحقة. وتواريخ الأحداث هي تواريخ الاعتماد أو الإصدار أو التنفيذ بحسب الحالة.'),
+    )[locale]
+    heading = doc.add_paragraph(title, style='Heading 1')
+    heading.paragraph_format.page_break_before = True
+    doc.add_paragraph(intro)
+    doc.add_paragraph(early, style='Timeline Period')
+    for line in (CONTENT / 'reform_timeline.txt').read_text(encoding='utf-8-sig').splitlines():
+        marker, en, fr, ar, url, source_en, source_fr, source_ar, *texts = line.split(' | ')
+        assert len(texts) == 3
+        if marker == '2000':
+            heading = doc.add_paragraph(recent, style='Timeline Period')
+            heading.paragraph_format.page_break_before = True
+        date = (en, fr, ar)[locale]
+        label, description = texts[locale].split('. ', 1)
+        para = doc.add_paragraph(style='Timeline Entry')
+        run = para.add_run(f'{date} · {label}')
+        run.bold = True
+        if language == 'ar':
+            run._r.get_or_add_rPr().append(make_element('bCs'))
+        run.add_break()
+        para.add_run(description + ' ')
+        link(para._p, doc.part, (source_en, source_fr, source_ar)[locale], url)
+
+
 def add_glossary(doc, language):
     locale = {'en': 0, 'fr': 1, 'ar': 2}[language]
     title, education, statistics, acronyms, guides = (
@@ -317,7 +352,7 @@ def styles(doc, language):
                        ('Heading 2', 12), ('Caption', 10), ('Footer', 10), ('Footnote Text', 9),
                        ('TOC 1', 11), ('TOC 2', 11), ('Index Heading', 15), ('Bibliography Entry', 11),
                        ('Appendix Table Title', 12), ('Appendix Note', 10), ('Appendix Cell', 10),
-                       ('Glossary Entry', 10.5)]:
+                       ('Glossary Entry', 10.5), ('Timeline Period', 12), ('Timeline Entry', 11)]:
         if name not in doc.styles:
             doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style = doc.styles[name]
@@ -332,7 +367,7 @@ def styles(doc, language):
             rfonts.set(qn('w:' + att), 'Times New Roman')
         rpr.append(make_element('szCs', val=int(size * 2)))
         rpr.append(make_element('lang', val={'fr':'fr-FR', 'en':'en-US', 'ar':'ar-MA'}[language], bidi='ar-MA'))
-        if name in ('Title', 'Heading 1', 'Heading 2', 'Index Heading', 'Appendix Table Title'):
+        if name in ('Title', 'Heading 1', 'Heading 2', 'Index Heading', 'Appendix Table Title', 'Timeline Period'):
             style.font.bold = True
             rpr.append(make_element('bCs'))
         fmt = style.paragraph_format
@@ -342,12 +377,17 @@ def styles(doc, language):
         fmt.alignment = WD_ALIGN_PARAGRAPH.LEFT
         if rtl and name != 'Footnote Text':
             style.element.get_or_add_pPr().append(make_element('bidi'))
-        if name in ('Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Caption', 'Index Heading', 'Appendix Table Title'):
+        if name in ('Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Caption', 'Index Heading',
+                    'Appendix Table Title', 'Timeline Period'):
             fmt.keep_with_next = True
         if name in ('Title', 'Subtitle'):
             style.font.italic = False
         if name in ('Bibliography Entry', 'Glossary Entry'):
             fmt.space_after = Pt(2 if name == 'Glossary Entry' else 3)
+            fmt.line_spacing = 1.0
+            fmt.keep_together = True
+        if name == 'Timeline Entry':
+            fmt.space_after = Pt(6)
             fmt.line_spacing = 1.0
             fmt.keep_together = True
         if name == 'Appendix Table Title':
@@ -442,6 +482,7 @@ def build(language):
             else:
                 notes.add(p, part)
     assert len(numbers) == len(set(numbers)) == len(FIGURE), numbers
+    add_reform_timeline(doc, language)
     entries = add_statistical_appendix(doc, language, link, WEB + 'outputs/initial/MoroccanEducation.xlsx', len(numbers))
     assert introduction is not None
     add_statistical_table_index(introduction, language, entries)

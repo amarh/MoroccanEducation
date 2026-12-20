@@ -4,7 +4,7 @@ This project tracks how Morocco’s education system, access to schooling and ed
 
 ## Report
 
-The report synthesizes the 1912–2025 study, with 23 figures on enrollment, school progression, dropout, repetition and reform comparisons. The executive summary is followed by a table of contents, a list of figures and a list of statistical appendix tables, all with page references. The conclusion and recommendations are followed by a statistical appendix, a glossary of education terms, indicators and acronyms, and a linked bibliography.
+The report synthesizes the 1912–2025 study, with 23 figures on enrollment, school progression, dropout, repetition and reform comparisons. The executive summary is followed by a table of contents, a list of figures and a list of statistical appendix tables, all with page references. The conclusion and recommendations are followed by a dated reform timeline, a statistical appendix, a glossary, and a linked bibliography.
 
 The French and Arabic editions include localized chart titles, axes, legends and coverage notes. The full-size charts are available in [French](outputs/report/charts/fr) and [Arabic](outputs/report/charts/ar).
 
