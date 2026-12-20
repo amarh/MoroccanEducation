@@ -78,6 +78,8 @@ SOURCES = {
                     'https://www.etakhtit.com/wp-content/uploads/2022/02/Glossaire-des-indicateurs-2022-Version-05-01-2022.pdf#page=57')],
     'access': [('HCP, Les indicateurs sociaux du Maroc, 2026, table 3.39', HCP + '#page=140'),
                ('HCP, Les indicateurs sociaux du Maroc, 2026, table 3.7', HCP + '#page=122')],
+    'summaryaccess': [('HCP, Les indicateurs sociaux du Maroc, 2026, tables 3.7 and 3.39', HCP + '#page=140'),
+                      ('Ministère de l’Éducation nationale, Indicateurs de l’éducation 2018–2024, pp. 45, 66', MINISTRY)],
     'bac': [('CSEFRS, Atlas graphique, table 18', 'https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=38'),
             ('HCP, Les indicateurs sociaux du Maroc, 2026, table 3.43', HCP + '#page=142'),
             ('Ministère de l’Éducation nationale, baccalauréat 2025, résultats finaux',
@@ -99,6 +101,8 @@ SOURCES = {
     'roadmap': [('MoroccanEducation, matched Roadmap windows and COVID endpoint sensitivity', WEB + 'context/roadmap-cycle-vs-grade.md'),
                 ('Ministère de l’Éducation nationale, Indicateurs de l’éducation 2018–2024, pp. 45, 66', MINISTRY),
                 ('HCP, Les indicateurs sociaux du Maroc, 2026, tables 3.9 and 3.10', HCP + '#page=124')],
+    'roadmapsummary': [('MoroccanEducation, matched Roadmap windows and COVID endpoint sensitivity',
+                        WEB + 'context/roadmap-cycle-vs-grade.md')],
 }
 
 
@@ -230,6 +234,8 @@ def build(language):
     open_label = {'en': 'Full-size chart', 'fr': 'Graphique en pleine résolution', 'ar': 'عرض الرسم بالدقة الكاملة'}[language]
     numbers = []
     for i, line in enumerate(lines):
+        new_page = line.startswith('@new-page ')
+        line = line.removeprefix('@new-page ')
         if line.startswith('@figure '):
             key, caption = line[len('@figure '):].split(' | ', 1)
             image_number += 1
@@ -257,6 +263,8 @@ def build(language):
         if style in ('Title', 'Heading 1', 'Heading 2'):
             line = line.split(' ', 1)[1]
         p = doc.add_paragraph(style=style)
+        if new_page:
+            p.paragraph_format.page_break_before = True
         if style == 'Title':
             doc.core_properties.title = line
         for index, part in enumerate(re.split(r'\[\[([a-z]+)\]\]', line)):
