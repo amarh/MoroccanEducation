@@ -4,6 +4,8 @@ This project tracks how Morocco’s education system, access to schooling and ed
 
 ## Report
 
+Read the complete report online in [French](https://amarh.github.io/MoroccanEducation/), [Arabic](https://amarh.github.io/MoroccanEducation/ar/) or [English](https://amarh.github.io/MoroccanEducation/en/).
+
 The report synthesizes the 1912–2025 study, with 23 figures on enrollment, school progression, dropout, repetition and reform comparisons. The executive summary is followed by a table of contents, a list of figures and a list of statistical appendix tables, all with page references. The conclusion and recommendations are followed by a dated reform timeline, a statistical appendix, a glossary, and a linked bibliography.
 
 The French and Arabic editions include localized chart titles, axes, legends and coverage notes. The full-size charts are available in [French](outputs/report/charts/fr) and [Arabic](outputs/report/charts/ar).
@@ -90,5 +92,7 @@ Run `node export-enrollment-charts.mjs` to export the 1912–2025, 2000–2025 a
 
 Run `python report/build_report.py` with `python-docx`, `Pillow` and `openpyxl` to rebuild the three Word editions from the report text, chart images and workbook values.
 After rebuilding, update the table of contents and the figure and appendix table page-reference fields in Word. Repaginate, refresh the page numbers, then save the Word files and export the PDFs.
+
+Run `python report/build_site.py` with the report build dependencies to regenerate the static website in `docs/` from the finalized Word editions and chart images. GitHub Pages publishes `main` → `/docs`. The website’s download links point to the canonical Word, PDF and Excel files in this repository.
 
 Run `node report/localize_charts.mjs` with `@oai/artifact-tool`, Playwright and Chromium to regenerate the French and Arabic figures from the source workbook. Set `CHART_CHROMIUM` to the browser executable path if using a local Chromium-based browser.
