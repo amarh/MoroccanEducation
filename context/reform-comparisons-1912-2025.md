@@ -2,6 +2,8 @@
 
 These comparisons cover the 13 reforms marked on the [1912–2025 enrollment graph](../outputs/charts/1912-2025/enrollment-all-levels.png). The [Excel workbook](../outputs/initial/MoroccanEducation.xlsx) has linked observations and calculated changes on the **Reform comparisons** worksheet.
 
+The [reform change graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) plots the changes and marks rows with coverage breaks or data gaps. The editable chart is on the **Reform change chart** worksheet.
+
 The windows use school years around each reform or programme. Multi-year programmes use a later implementation year when indicated.
 
 Comparable means the source and enrollment definition align. Qualified means a source, timing, scope or contextual caveat applies.

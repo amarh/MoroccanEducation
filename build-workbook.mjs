@@ -7,6 +7,7 @@ import {
   prepareReformComparisons, reformComparisonSheet, renderReformComparisonNotes,
   verifyReformComparisons, writeReformComparisons,
 } from './reform-comparisons.mjs';
+import { reformChartExport, writeReformChangeChart } from './reform-change-chart.mjs';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
 const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, sources, timeline] = await Promise.all([
@@ -25,6 +26,7 @@ const fill = '#E6F1EF';
 const overview = workbook.worksheets.add('Overview');
 const longRunCharts = addLongRunCharts(workbook, datasets);
 const reformSheet = workbook.worksheets.add(reformComparisonSheet);
+const reformChartSheet = workbook.worksheets.add(reformChartExport[0]);
 const history = workbook.worksheets.add('Timeline');
 const sheets = new Map(datasets.map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
 const observations = workbook.worksheets.add('Observations');
@@ -60,7 +62,7 @@ title(overview, 'Education in Morocco since 1912', 'F');
 overview.tabColor = teal;
 write(overview, 4, 2, [['Open Enrollment comparison to see all levels, reform dates and missing years.']]);
 write(overview, 5, 2, [['Enrollment and other education indicators by period']]);
-write(overview, 6, 2, [['Open Reform comparisons for the before and after counts and coverage notes.']]);
+write(overview, 6, 2, [['Open Reform change chart for the graph, or Reform comparisons for the counts and coverage notes.']]);
 overview.getRange('B5').format.font = { bold: true, color: teal, size: 12 };
 header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'Measure', 'Observations']);
 write(overview, 8, 2, datasets.map(({ tab, rows, unit }) => [tab, rows[0][0], rows.at(-1)[0], unit,
@@ -174,6 +176,7 @@ register.freezePanes.freezeRows(5);
 
 const reformComparisons = prepareReformComparisons(datasets, sources);
 const comparisonRows = writeReformComparisons(reformSheet, reformComparisons);
+const { seriesCount, pointCount, unmeasuredCount } = writeReformChangeChart(reformChartSheet, reformComparisons);
 const csv = (value) => typeof value === 'number' ? String(value) : `"${String(value).replaceAll('"', '""')}"`;
 await fs.writeFile(new URL('data/observations.csv', import.meta.url), [fieldNames, ...records].map(row => row.map(csv).join(',')).join('\n') + '\n');
 const outputDirectory = new URL('outputs/initial/', import.meta.url);
@@ -183,8 +186,14 @@ workbook.recalculate();
 const file = await SpreadsheetFile.exportXlsx(workbook);
 await file.save(fileURLToPath(outputPath));
 const reopened = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(outputPath)));
-assert.equal(reopened.worksheets.items.length, 5 + datasets.length + longRunCharts.length);
+assert.equal(reopened.worksheets.items.length, 6 + datasets.length + longRunCharts.length);
 verifyReformComparisons(reopened.worksheets.getItem(reformComparisonSheet), comparisonRows);
+assert.equal(pointCount, comparisonRows.length);
+assert.equal(unmeasuredCount, comparisonRows.filter(row => row.change === null).length);
+const reformChart = reopened.worksheets.getItem(reformChartExport[0]).charts.items[0];
+assert.equal(reformChart.series.items.length, seriesCount);
+assert.equal(reformChart.series.items.at(-1).dataLabelOverrides.items.length, reformComparisons.length);
+assert.ok(reformChart.series.items.every(series => series.xValuesSource && series.formula));
 for (const { name, pointRows, chartSeries, gapRows, gapStartRow, reformLabels } of longRunCharts) {
   const sheet = reopened.worksheets.getItem(name);
   assert.deepEqual(sheet.getRangeByIndexes(40, 43, pointRows.length, 7).values, pointRows, name);

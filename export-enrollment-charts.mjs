@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { FileBlob, SpreadsheetFile } from '@oai/artifact-tool';
 import { comparisonExport, comparisonRange, longRunExports, longRunRange } from './long-run-enrollment.mjs';
+import { reformChartExport, reformChartRange } from './reform-change-chart.mjs';
 
 const workbookPath = new URL('outputs/initial/MoroccanEducation.xlsx', import.meta.url);
 const workbook = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(workbookPath)));
@@ -29,4 +30,5 @@ async function exportCharts(directory, charts, range, scale) {
 await exportCharts('2000-2025', sheets, 'G7:N24', 1.5);
 await exportCharts('1912-2025', longRunExports, longRunRange, 1.25);
 await exportCharts('1912-2025', [comparisonExport], comparisonRange, 1.25);
-console.log(`Exported ${sheets.length + longRunExports.length + 1} enrollment charts.`);
+await exportCharts('1912-2025', [reformChartExport], reformChartRange, 1.25);
+console.log(`Exported ${sheets.length + longRunExports.length + 2} enrollment charts.`);

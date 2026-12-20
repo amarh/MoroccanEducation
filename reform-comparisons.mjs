@@ -90,7 +90,8 @@ const method = [
 ];
 
 export const reformComparisonSheet = 'Reform comparisons';
-const firstRow = 9;
+export const firstComparisonRow = 9;
+const firstRow = firstComparisonRow;
 
 function readObservation(input, datasets, sources) {
   if (!input) return null;
@@ -207,6 +208,7 @@ export function renderReformComparisonNotes(comparisons) {
   return [
     '# Enrollment before and after major reforms', '',
     'These comparisons cover the 13 reforms marked on the [1912–2025 enrollment graph](../outputs/charts/1912-2025/enrollment-all-levels.png). The [Excel workbook](../outputs/initial/MoroccanEducation.xlsx) has linked observations and calculated changes on the **Reform comparisons** worksheet.', '',
+    'The [reform change graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) plots the changes and marks rows with coverage breaks or data gaps. The editable chart is on the **Reform change chart** worksheet.', '',
     ...method.flatMap(message => [message, '']),
     'The [source register](../data/sources.json) resolves the source IDs. The [enrollment analysis](enrollment-analysis-1912-2025.md) documents the policy dates. The [comparison builder](../reform-comparisons.mjs) records the selected series and periods.', '',
     markdown.join('\n\n'), '',
