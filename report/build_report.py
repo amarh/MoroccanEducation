@@ -1,4 +1,5 @@
 """Rebuild the three editable reports from the project text and charts."""
+import json
 from pathlib import Path
 import re
 import sys
@@ -213,12 +214,53 @@ def add_indexes(doc, language, figure_label, titles, figure_order):
         field(p, fr'PAGEREF {anchor} \h')
 
 
+def add_bibliography(doc, language):
+    title, intro, register, archive, national, international = {
+        'en': ('Bibliography', 'The publications below support the report’s historical series, indicators and reform analysis. Table locators and additional sources are available in the ',
+               'project source register', 'Archival and historical sources', 'Moroccan national sources', 'International sources'),
+        'fr': ('Bibliographie', 'Les publications ci-dessous documentent les séries historiques, les indicateurs et l’analyse des réformes. Les références aux tableaux et les sources complémentaires figurent dans le ',
+               'registre des sources du projet', 'Sources d’archives et publications historiques', 'Sources nationales marocaines', 'Sources internationales'),
+        'ar': ('المراجع', 'تستند السلاسل التاريخية والمؤشرات وتحليلات الإصلاحات إلى المنشورات أدناه. وترد مواضع الجداول والمصادر الإضافية في ',
+               'سجل مصادر المشروع', 'المصادر الأرشيفية والمنشورات التاريخية', 'المصادر الوطنية المغربية', 'المصادر الدولية'),
+    }[language]
+    headings = {'archive': archive, 'national': national, 'international': international}
+    edition_labels = {
+        'en': {'INE1956-SECONDARY': 'Secondary, p. 959', 'INE1956-HIGHER': 'Higher education, p. 960',
+               'https://www.men.gov.ma/node/1027': 'Arabic edition'},
+        'fr': {'INE1956-SECONDARY': 'Secondaire, p. 959', 'INE1956-HIGHER': 'Supérieur, p. 960',
+               'https://www.men.gov.ma/node/1027': 'Version arabe'},
+        'ar': {'INE1956-SECONDARY': 'الثانوي، ص 959', 'INE1956-HIGHER': 'التعليم العالي، ص 960',
+               'https://www.men.gov.ma/node/1027': 'النسخة العربية'},
+    }[language]
+    registry = json.loads((ROOT / 'data' / 'sources.json').read_text(encoding='utf-8-sig'))
+    heading = doc.add_paragraph(title, style='Heading 1')
+    heading.paragraph_format.page_break_before = True
+    paragraph = doc.add_paragraph(intro)
+    link(paragraph._p, doc.part, register, WEB + 'data/sources.json')
+    paragraph.add_run('.')
+    group = None
+    for row in (CONTENT / 'bibliography.txt').read_text(encoding='utf-8-sig').splitlines():
+        category, sources, en, fr, ar = row.split(' | ')
+        if category != group:
+            doc.add_paragraph(headings[category], style='Heading 2')
+            group = category
+        paragraph = doc.add_paragraph(style='Bibliography Entry')
+        for index, source in enumerate(sources.split(',')):
+            url = source if source.startswith('https://') else registry[source][1]
+            if index == 0:
+                label = {'en': en, 'fr': fr, 'ar': ar}[language]
+            else:
+                paragraph.add_run(' · ')
+                label = edition_labels.get(source) or source.split('-')[2]
+            link(paragraph._p, doc.part, label, url)
+
+
 def styles(doc, language):
     from docx.enum.style import WD_STYLE_TYPE
     rtl = language == 'ar'
     for name, size in [('Normal', 12), ('Title', 19), ('Subtitle', 12), ('Heading 1', 15),
                        ('Heading 2', 12), ('Caption', 10), ('Footer', 10), ('Footnote Text', 9),
-                       ('TOC 1', 11), ('TOC 2', 11), ('Index Heading', 15)]:
+                       ('TOC 1', 11), ('TOC 2', 11), ('Index Heading', 15), ('Bibliography Entry', 11)]:
         if name not in doc.styles:
             doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style = doc.styles[name]
@@ -247,6 +289,10 @@ def styles(doc, language):
             fmt.keep_with_next = True
         if name in ('Title', 'Subtitle'):
             style.font.italic = False
+        if name == 'Bibliography Entry':
+            fmt.space_after = Pt(3)
+            fmt.line_spacing = 1.0
+            fmt.keep_together = True
         if name.startswith('TOC'):
             fmt.space_after = Pt(2)
             fmt.keep_together = True
@@ -331,6 +377,7 @@ def build(language):
             else:
                 notes.add(p, part)
     assert len(numbers) == len(set(numbers)) == len(FIGURE), numbers
+    add_bibliography(doc, language)
     notes.finish()
     doc.save(OUTPUT / (STEMS[language] + '.docx'))
 
