@@ -31,12 +31,13 @@ def word_element(tag, **attrs):
 
 
 class Appendix:
-    def __init__(self, doc, book, language):
+    def __init__(self, doc, book, language, bookmark_offset):
         self.doc = doc
         self.book = book
         self.rtl = language == 'ar'
         self.language = language
-        self.index = 0
+        self.bookmark_offset = bookmark_offset
+        self.entries = []
         locale = {'en': 0, 'fr': 1, 'ar': 2}[language]
         self.labels = {}
         for line in LABELS.read_text(encoding='utf-8').splitlines():
@@ -71,9 +72,15 @@ class Appendix:
         return str(value).replace(' (year-end)', ' (' + self.tr('year-end') + ')').replace('Dec ', self.tr('December') + ' ')
 
     def table(self, title, note, sheets, headers, widths, rows, keep_on_page=False):
-        self.index += 1
-        self.doc.add_paragraph(f'A{self.index}. {self.tr(title)}', style='Appendix Table Title')
-        reference = self.tr('Figures') + ' ' + FIGURE_REFERENCES[self.index - 1]
+        number = len(self.entries) + 1
+        label, anchor = f'A{number}. {self.tr(title)}', f'tab_a{number}'
+        bookmark_id = self.bookmark_offset + number
+        heading = self.doc.add_paragraph(style='Appendix Table Title')
+        heading._p.append(word_element('bookmarkStart', id=bookmark_id, name=anchor))
+        heading.add_run(label)
+        heading._p.append(word_element('bookmarkEnd', id=bookmark_id))
+        self.entries.append((label, anchor))
+        reference = self.tr('Figures') + ' ' + FIGURE_REFERENCES[number - 1]
         explainer = self.doc.add_paragraph(reference + '. ' + self.tr(note), style='Appendix Note')
         explainer.paragraph_format.keep_with_next = True
         table = self.doc.add_table(rows=1, cols=len(headers))
@@ -284,10 +291,10 @@ class Appendix:
                    (.75, .85, .67, .7, .7, .89, .89, 1.05), rows, keep_on_page=True)
 
 
-def add_statistical_appendix(doc, language, link, workbook_url):
+def add_statistical_appendix(doc, language, link, workbook_url, bookmark_offset):
     book = load_workbook(WORKBOOK, read_only=True, data_only=True)
     try:
-        appendix = Appendix(doc, book, language)
+        appendix = Appendix(doc, book, language, bookmark_offset)
         heading = doc.add_paragraph(appendix.tr('Statistical appendix'), style='Heading 1')
         heading.paragraph_format.page_break_before = True
         p = doc.add_paragraph(appendix.tr('Selected observations from the report’s charts. Full annual series, source IDs and definitions are in the') + ' ')
@@ -298,5 +305,7 @@ def add_statistical_appendix(doc, language, link, workbook_url):
         appendix.progression()
         appendix.flows()
         appendix.reforms()
+        assert len(appendix.entries) == len(FIGURE_REFERENCES)
+        return appendix.entries
     finally:
         book.close()

@@ -190,6 +190,18 @@ def field(paragraph, instruction):
         run._r.append(code)
 
 
+def add_index_entry(paragraph, label, anchor):
+    jump = make_element('hyperlink', anchor=anchor)
+    run = make_element('r')
+    text = make_element('t')
+    text.text = label
+    run.append(text)
+    jump.append(run)
+    paragraph._p.append(jump)
+    paragraph.add_run().add_tab()
+    field(paragraph, fr'PAGEREF {anchor} \h')
+
+
 def add_indexes(doc, language, figure_label, titles, figure_order):
     contents, figures = {
         'en': ('Table of contents', 'List of figures'),
@@ -202,17 +214,19 @@ def add_indexes(doc, language, figure_label, titles, figure_order):
     heading = doc.add_paragraph(figures, style='Heading 1')
     heading.paragraph_format.page_break_before = True
     for number, key in enumerate(figure_order, start=1):
-        p = doc.add_paragraph(style='TOC 1')
-        anchor = 'fig_' + key
-        jump = make_element('hyperlink', anchor=anchor)
-        run = make_element('r')
-        text = make_element('t')
-        text.text = f'{figure_label} {number}. {titles[key]}'
-        run.append(text)
-        jump.append(run)
-        p._p.append(jump)
-        p.add_run().add_tab()
-        field(p, fr'PAGEREF {anchor} \h')
+        add_index_entry(doc.add_paragraph(style='TOC 1'), f'{figure_label} {number}. {titles[key]}', 'fig_' + key)
+
+
+def add_statistical_table_index(introduction, language, entries):
+    title = {
+        'en': 'List of statistical appendix tables',
+        'fr': 'Liste des tableaux de l’annexe statistique',
+        'ar': 'قائمة جداول الملحق الإحصائي',
+    }[language]
+    heading = introduction.insert_paragraph_before(title, style='Heading 1')
+    heading.paragraph_format.page_break_before = True
+    for label, anchor in entries:
+        add_index_entry(introduction.insert_paragraph_before(style='TOC 1'), label, anchor)
 
 
 def add_bibliography(doc, language):
@@ -339,10 +353,11 @@ def build(language):
     assert titles.keys() == FIGURE.keys()
     figure_order = [line[len('@figure '):].split(' | ', 1)[0] for line in lines if line.startswith('@figure ')]
     numbers = []
+    introduction = None
     for i, line in enumerate(lines):
         new_page = line.startswith('@new-page ')
         line = line.removeprefix('@new-page ')
-        if new_page:
+        if new_page and introduction is None:
             add_indexes(doc, language, figure_label, titles, figure_order)
         if line.startswith('@figure '):
             key, caption = line[len('@figure '):].split(' | ', 1)
@@ -375,6 +390,8 @@ def build(language):
         p = doc.add_paragraph(style=style)
         if new_page:
             p.paragraph_format.page_break_before = True
+            if introduction is None:
+                introduction = p
         if style == 'Title':
             doc.core_properties.title = line
         for index, part in enumerate(re.split(r'\[\[([a-z]+)\]\]', line)):
@@ -384,7 +401,9 @@ def build(language):
             else:
                 notes.add(p, part)
     assert len(numbers) == len(set(numbers)) == len(FIGURE), numbers
-    add_statistical_appendix(doc, language, link, WEB + 'outputs/initial/MoroccanEducation.xlsx')
+    entries = add_statistical_appendix(doc, language, link, WEB + 'outputs/initial/MoroccanEducation.xlsx', len(numbers))
+    assert introduction is not None
+    add_statistical_table_index(introduction, language, entries)
     add_bibliography(doc, language)
     notes.finish()
     doc.save(OUTPUT / (STEMS[language] + '.docx'))
