@@ -22,9 +22,9 @@ The [all-level comparison graph](outputs/charts/1912-2025/enrollment-all-levels.
 
 The [1912–2025 enrollment analysis](context/enrollment-analysis-1912-2025.md) explains the main turning points, the reforms that shaped education at each level, and the breaks in comparability.
 
-The [reform change graph](outputs/charts/1912-2025/enrollment-changes-by-reform.png) shows percentage changes and flags coverage breaks and gaps for all 13 marked reforms. The [before-and-after reform comparisons](context/reform-comparisons-1912-2025.md) give the counts, windows and source IDs. Both the chart and table are in the workbook.
+The [reform change graph](outputs/charts/1912-2025/enrollment-changes-by-reform.png) shows compound annual percentage changes and flags coverage breaks and gaps for all 13 marked reforms. The [before-and-after reform comparisons](context/reform-comparisons-1912-2025.md) give the counts, durations, total and annualized changes, and source IDs. Both the chart and table are in the workbook.
 
-The [reform change analysis](context/reform-change-analysis.md) identifies the largest gains and declines at each level and explains how differences in coverage and timing affect the rankings.
+The [reform change analysis](context/reform-change-analysis.md) identifies the largest annualized gains and declines at each level and explains how the rankings differ from total changes.
 
 Open the **Long run** worksheets in the [Excel workbook](outputs/initial/MoroccanEducation.xlsx) for the editable graphs and the source rows behind each series. Grey marks and the year ranges below each graph identify gaps.
 

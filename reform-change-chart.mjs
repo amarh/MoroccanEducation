@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { reforms } from './long-run-enrollment.mjs';
-import { firstComparisonRow, reformComparisonSheet } from './reform-comparisons.mjs';
+import { annualizedChangeColumn, firstComparisonRow, reformComparisonSheet } from './reform-comparisons.mjs';
 
 export const reformChartExport = ['Reform change chart', 'enrollment-changes-by-reform.png'];
 export const reformChartRange = 'A1:Q52';
@@ -29,9 +29,9 @@ function addSeries(sheet, chart, label, points, marker) {
   sheet.getRangeByIndexes(1, col, 1, 2).values = [['Reform position', label]];
   sheet.getRangeByIndexes(2, col, points.length, 2).values =
     points.map(({ x, value }) => [x, value]);
-  points.forEach(({ percent, row }, i) => {
-    if (percent != null) {
-      sheet.getCell(2 + i, col + 1).formulas = [[`='${reformComparisonSheet}'!J${row}`]];
+  points.forEach(({ annualized, row }, i) => {
+    if (annualized != null) {
+      sheet.getCell(2 + i, col + 1).formulas = [[`='${reformComparisonSheet}'!${annualizedChangeColumn}${row}`]];
     }
   });
   const item = chart.series.add(label);
@@ -58,9 +58,9 @@ export function writeReformChangeChart(sheet, comparisons) {
   sheet.getRange('A:A').format.columnWidth = 2;
   sheet.getRange('B:P').format.columnWidth = 12;
   sheet.getRange('Q:Q').format.columnWidth = 2;
-  line(2, 'Enrollment changes around 13 reforms in Morocco',
+  line(2, 'Annualized enrollment changes around 13 reforms in Morocco',
     { font: { name: font, size: 19, bold: true, color: ink }, rowHeight: 29 });
-  line(3, 'Percent change from the selected baseline. Comparison windows differ by reform.');
+  line(3, 'Compound annual change from the selected baseline · (After ÷ before)^(1 ÷ years) − 1');
   line(4, '● Comparable     ◆ Qualified by coverage, timing or sources     × Coverage break     ■ Data gap');
   line(5, 'The markers in the band below −5% flag comparisons with unavailable changes. Points are spaced slightly within each reform.');
 
@@ -78,27 +78,27 @@ export function writeReformChangeChart(sheet, comparisons) {
   const axisText = { typeface: font, fontSize: 10 };
   chart.xAxis = { min: 0.5, max: 13.5, majorUnit: 1, tickLabelPosition: 'none',
     majorGridlines: { fill: '#EFF2F3', width: 1 }, minorGridlines: null, textStyle: axisText };
-  chart.yAxis = { min: -0.15, max: 0.45, majorUnit: 0.05, numberFormatCode: '[<-0.051]"";[<0]"-"0%;0%', numberFormatSourceLinked: false,
+  chart.yAxis = { min: -0.125, max: 0.225, majorUnit: 0.025, numberFormatCode: '[<-0.051]"";[<0]"-"0.0%;0.0%', numberFormatSourceLinked: false,
     majorGridlines: { fill: '#E5EAEA', width: 1 }, minorGridlines: null, textStyle: axisText };
 
   const points = [];
   const unmeasured = [];
   let tableRow = firstComparisonRow;
   comparisons.forEach(({ label, rows }, group) => {
-    rows.filter(row => row.percent === null).forEach(({ level, flag }) => unmeasured.push({ label, level, flag }));
+    rows.filter(row => row.annualized === null).forEach(({ level, flag }) => unmeasured.push({ label, level, flag }));
     let measuredIndex = 0;
     let unmeasuredIndex = 0;
-    const measuredCount = rows.filter(({ percent }) => percent !== null).length;
+    const measuredCount = rows.filter(({ annualized }) => annualized !== null).length;
     const unmeasuredCount = rows.length - measuredCount;
-    rows.forEach(({ level, flag, percent }) => {
-      const isMeasured = percent !== null;
+    rows.forEach(({ level, flag, annualized }) => {
+      const isMeasured = annualized !== null;
       const index = isMeasured ? measuredIndex++ : unmeasuredIndex++;
       const count = isMeasured ? measuredCount : unmeasuredCount;
       const x = group + 1 + (index - (count - 1) / 2) * 0.12;
       const key = isMeasured ? categories.find(([, , pattern]) => pattern.test(level))?.[0] : flag;
       assert.ok(key, level);
-      assert.ok(!isMeasured || (percent >= -0.05 && percent <= 0.45), level);
-      points.push({ x, value: isMeasured ? null : -0.085, percent, key, flag, row: tableRow++ });
+      assert.ok(!isMeasured || (annualized >= -0.05 && annualized <= 0.225), level);
+      points.push({ x, value: isMeasured ? null : -0.075, annualized, key, flag, row: tableRow++ });
     });
   });
 
@@ -114,7 +114,7 @@ export function writeReformChangeChart(sheet, comparisons) {
   addSeries(sheet, chart, 'Data gap', points.filter(p => p.key === 'Data gap'),
     { symbol: 'square', size: 6, fill: '#7A878C' });
   const dates = addSeries(sheet, chart, 'Reform dates',
-    comparisons.map((_, index) => ({ x: index + 1, value: -0.141 })),
+    comparisons.map((_, index) => ({ x: index + 1, value: -0.116 })),
     { symbol: 'circle', size: 2, fill: '#FFFFFF' });
   reforms.forEach(({ label }, index) => {
     const item = dates.dataLabelOverrides.add(index);
@@ -145,7 +145,7 @@ export function writeReformChangeChart(sheet, comparisons) {
     line(44 + index, `${label}  |  ${flag}  |  ${reason}`,
       { ...text, fill: index % 2 === 0 ? '#F2F6F5' : '#FFFFFF' });
   });
-  line(49, 'The two 2008 doctorate points use one- and two-year follow-ups. The plotted changes are descriptive.');
+  line(49, 'The two 2008 doctorate points annualize one- and two-year follow-ups. The plotted rates are descriptive.');
   line(50, 'See Reform comparisons for counts, source IDs and the exact periods used.');
   return { seriesCount: chart.series.items.length, pointCount: points.length, unmeasuredCount: unmeasured.length };
 }

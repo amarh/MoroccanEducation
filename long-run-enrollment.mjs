@@ -115,7 +115,7 @@ export const reforms = [
 const palette = ['#00695F', '#B64934', '#345C9C', '#775296', '#635348', '#9A6200', '#216A7F', '#903C66', '#595F26', '#846439', '#372A6E'];
 const symbols = ['circle', 'diamond', 'triangle', 'square', 'square', 'circle', 'diamond', 'triangle', 'square', 'triangle', 'square'];
 
-function plotYear(period) {
+export function plotYear(period) {
   const schoolYear = /^(\d{4})–(\d{2}|\d{4})$/.exec(String(period));
   if (schoolYear) {
     const end = Number(schoolYear[1]) + 1;

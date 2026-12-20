@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { reforms } from './long-run-enrollment.mjs';
+import { plotYear, reforms } from './long-run-enrollment.mjs';
 
 const census = 'independence-school-census';
 const earlyPublic = 'independence-early-public-school';
@@ -85,12 +85,14 @@ const selections = new Map([
 
 const method = [
   'The windows use school years around each reform or programme. Multi-year programmes use a later implementation year when indicated.',
+  'Annualized change = (after ÷ before)^(1 ÷ years) − 1. Years are measured between school-year ends or the reported year-end dates.',
   'Comparable means the source and enrollment definition align. Qualified means a source, timing, scope or contextual caveat applies.',
-  'Coverage break or Data gap leaves change blank. These are descriptive comparisons. The dates alone cannot establish the effects of a reform.',
+  'Coverage break or Data gap leaves both changes blank. Annualization compares growth over time. Coverage and timing caveats still apply.',
 ];
 
 export const reformComparisonSheet = 'Reform comparisons';
 export const firstComparisonRow = 9;
+export const annualizedChangeColumn = 'L';
 const firstRow = firstComparisonRow;
 
 function readObservation(input, datasets, sources) {
@@ -110,6 +112,7 @@ function readObservation(input, datasets, sources) {
   const sum = cellRefs.length === 1 ? cellRefs[0] : `SUM(${cellRefs.join(',')})`;
   return {
     period: typeof period === 'number' ? `${period} (year-end)` : period,
+    year: plotYear(period),
     total: values.reduce((total, value) => total + value * factor, 0),
     rounded: factor !== 1,
     formula: `=${sum}${factor === 1 ? '' : `*${factor}`}`,
@@ -127,9 +130,12 @@ export function prepareReformComparisons(sourceDatasets, sources) {
       const after = readObservation(following, datasets, sources);
       const calculate = flag === 'Comparable' || flag === 'Qualified';
       assert.equal(Boolean(before && after), flag !== 'Data gap', level);
+      const years = before && after ? after.year - before.year : null;
+      assert.ok(years === null || years > 0, level);
       const change = calculate ? after.total - before.total : null;
       const percent = calculate ? change / before.total : null;
-      return { level, before, after, flag, note, change, percent };
+      const annualized = calculate ? (after.total / before.total) ** (1 / years) - 1 : null;
+      return { level, before, after, years, flag, note, change, percent, annualized };
     }),
   }));
 }
@@ -138,7 +144,7 @@ export function writeReformComparisons(sheet, comparisons) {
   const font = { name: 'Helvetica Neue', size: 10, color: '#173443' };
   sheet.showGridLines = false;
   sheet.tabColor = '#00695F';
-  [2, 11, 28, 31, 15, 13, 15, 13, 13, 12, 18, 52, 25, 25].forEach((width, index) => {
+  [2, 11, 28, 31, 15, 13, 15, 13, 13, 13, 9, 14, 18, 52, 25, 25].forEach((width, index) => {
     sheet.getCell(0, index).format.columnWidth = width;
   });
   const banner = (row, message, style) => {
@@ -150,24 +156,27 @@ export function writeReformComparisons(sheet, comparisons) {
   banner(2, 'Enrollment before and after major reforms', { font: { ...font, size: 18, bold: true }, rowHeight: 30 });
   banner(3, 'Morocco · The 13 reforms marked on the 1912–2025 comparison graph', { font: { ...font, size: 11 }, rowHeight: 23 });
   method.forEach((message, index) => banner(index + 4, message, { font, rowHeight: 19 }));
-  const headers = ['Reform date', 'Reform', 'Enrollment measure', 'Before period', 'Before', 'After period', 'After', 'Change', 'Change %', 'Comparability', 'Coverage and timing notes', 'Before source ID(s)', 'After source ID(s)'];
+  const headers = ['Reform date', 'Reform', 'Enrollment measure', 'Before period', 'Before', 'After period', 'After', 'Change', 'Total change %', 'Years', 'Annualized %', 'Comparability', 'Coverage and timing notes', 'Before source ID(s)', 'After source ID(s)'];
   const heading = sheet.getRangeByIndexes(firstRow - 2, 1, 1, headers.length);
   heading.values = [headers];
   heading.format = { fill: '#E6F1EF', font: { ...font, bold: true }, rowHeight: 26, verticalAlignment: 'center' };
   const rows = comparisons.flatMap(({ label, name, rows }) => rows.map(row => ({ label, name, ...row })));
-  rows.forEach(({ label, name, level, before, after, flag, note, change }, index) => {
+  rows.forEach(({ label, name, level, before, after, years, flag, note, change }, index) => {
     const row = firstRow + index;
     const range = sheet.getRangeByIndexes(row - 1, 1, 1, headers.length);
-    range.values = [[label, name, level, before?.period ?? 'Unavailable', null, after?.period ?? 'Unavailable', null, null, null, flag, note, before?.ids ?? null, after?.ids ?? null]];
+    range.values = [[label, name, level, before?.period ?? 'Unavailable', null, after?.period ?? 'Unavailable', null, null, null, years, null, flag, note, before?.ids ?? null, after?.ids ?? null]];
     range.format = { font, fill: index % 2 === 0 ? '#F2F6F5' : '#FFFFFF', wrapText: true, verticalAlignment: 'center', rowHeight: 54 };
     if (before) sheet.getRange(`F${row}`).formulas = [[before.formula]];
     if (after) sheet.getRange(`H${row}`).formulas = [[after.formula]];
-    if (change !== null) sheet.getRange(`I${row}:J${row}`).formulas = [[`=H${row}-F${row}`, `=I${row}/F${row}`]];
-    if (flag !== 'Comparable') sheet.getRange(`K${row}`).format.fill = flag === 'Qualified' ? '#F5EDD5' : '#F4DCD5';
+    if (change !== null) {
+      sheet.getRange(`I${row}:J${row}`).formulas = [[`=H${row}-F${row}`, `=I${row}/F${row}`]];
+      sheet.getRange(`${annualizedChangeColumn}${row}`).formulas = [[`=(H${row}/F${row})^(1/K${row})-1`]];
+    }
+    if (flag !== 'Comparable') sheet.getRange(`M${row}`).format.fill = flag === 'Qualified' ? '#F5EDD5' : '#F4DCD5';
   });
   const end = firstRow + rows.length - 1;
   for (const col of ['F', 'H', 'I']) sheet.getRange(`${col}${firstRow}:${col}${end}`).setNumberFormat('#,##0');
-  for (const col of ['B', 'E', 'G', 'K']) sheet.getRange(`${col}${firstRow}:${col}${end}`).format.horizontalAlignment = 'center';
+  for (const col of ['B', 'E', 'G', 'K', 'M']) sheet.getRange(`${col}${firstRow}:${col}${end}`).format.horizontalAlignment = 'center';
   rows.forEach(({ before, after, change }, index) => {
     const row = firstRow + index;
     if (before?.rounded) sheet.getRange(`F${row}`).setNumberFormat('"≈"#,##0');
@@ -177,38 +186,41 @@ export function writeReformComparisons(sheet, comparisons) {
     }
   });
   sheet.getRange(`J${firstRow}:J${end}`).setNumberFormat('+0.0%;-0.0%;0.0%');
+  sheet.getRange(`${annualizedChangeColumn}${firstRow}:${annualizedChangeColumn}${end}`).setNumberFormat('+0.0%;-0.0%;0.0%');
   sheet.freezePanes.freezeRows(firstRow - 1);
   return rows;
 }
 
 export function verifyReformComparisons(sheet, rows) {
-  const values = sheet.getRangeByIndexes(firstRow - 1, 5, rows.length, 6).values;
-  rows.forEach(({ before, after, change, percent, flag }, index) => {
-    const [actualBefore, , actualAfter, actualChange, actualPercent, actualFlag] = values[index];
-    assert.deepEqual([actualBefore, actualAfter, actualChange, actualFlag], [before?.total ?? null, after?.total ?? null, change, flag]);
+  const values = sheet.getRangeByIndexes(firstRow - 1, 5, rows.length, 8).values;
+  rows.forEach(({ before, after, years, change, percent, annualized, flag }, index) => {
+    const [actualBefore, , actualAfter, actualChange, actualPercent, actualYears, actualAnnualized, actualFlag] = values[index];
+    assert.deepEqual([actualBefore, actualAfter, actualYears, actualChange, actualFlag], [before?.total ?? null, after?.total ?? null, years, change, flag]);
     assert.ok(percent === null ? actualPercent === null : Math.abs(actualPercent - percent) < 1e-12);
+    assert.ok(annualized === null ? actualAnnualized === null : Math.abs(actualAnnualized - annualized) < 1e-12);
   });
 }
 
 export function renderReformComparisonNotes(comparisons) {
   const count = new Intl.NumberFormat('en-US');
+  const displayPercent = value => value === null ? '—' : `${value > 0 ? '+' : ''}${(value * 100).toFixed(1)}%`;
   const describe = point => point ? `${point.period} · ${point.rounded ? '≈' : ''}${count.format(point.total)} · ${point.ids}` : 'Unavailable';
   const changeText = row => {
     if (row.change === null) return '—';
     const rounded = row.before.rounded || row.after.rounded;
     const shown = rounded ? Math.round(row.change / 1000) * 1000 : row.change;
-    return `${rounded ? '≈' : ''}${shown > 0 ? '+' : ''}${count.format(shown)} (${row.percent > 0 ? '+' : ''}${(row.percent * 100).toFixed(1)}%)`;
+    return `${rounded ? '≈' : ''}${shown > 0 ? '+' : ''}${count.format(shown)} (${displayPercent(row.percent)})`;
   };
   const markdown = comparisons.map(({ label, name, rows }) => [
     `## ${label} · ${name}`, '',
-    '| Enrollment measure | Before · count · source ID | After · count · source ID | Change | Comparability and limits |',
-    '| --- | --- | --- | ---: | --- |',
-    ...rows.map(row => `| ${row.level} | ${describe(row.before)} | ${describe(row.after)} | ${changeText(row)} | **${row.flag}.** ${row.note} |`),
+    '| Enrollment measure | Before · count · source ID | After · count · source ID | Years | Total change | Annualized change | Comparability and limits |',
+    '| --- | --- | --- | ---: | ---: | ---: | --- |',
+    ...rows.map(row => `| ${row.level} | ${describe(row.before)} | ${describe(row.after)} | ${row.years ?? '—'} | ${changeText(row)} | ${displayPercent(row.annualized)} | **${row.flag}.** ${row.note} |`),
   ].join('\n'));
   return [
     '# Enrollment before and after major reforms', '',
     'These comparisons cover the 13 reforms marked on the [1912–2025 enrollment graph](../outputs/charts/1912-2025/enrollment-all-levels.png). The [Excel workbook](../outputs/initial/MoroccanEducation.xlsx) has linked observations and calculated changes on the **Reform comparisons** worksheet.', '',
-    'The [reform change graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) plots the changes and marks rows with coverage breaks or data gaps. The editable chart is on the **Reform change chart** worksheet.', '',
+    'The [reform change graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) plots annualized changes and marks rows with coverage breaks or data gaps. The editable chart is on the **Reform change chart** worksheet.', '',
     ...method.flatMap(message => [message, '']),
     'The [source register](../data/sources.json) resolves the source IDs. The [enrollment analysis](enrollment-analysis-1912-2025.md) documents the policy dates. The [comparison builder](../reform-comparisons.mjs) records the selected series and periods.', '',
     markdown.join('\n\n'), '',
