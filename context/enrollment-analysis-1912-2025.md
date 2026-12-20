@@ -41,3 +41,5 @@ Changes use the starting enrollment shown in each row. The degree categories ove
 These series count enrolled pupils and students in each year. Cohort progression, graduation, participation rates and the effects of individual reforms require separate evidence. The [chart notes](enrollment-1912-2025.md) explain changes in scope and the gaps marked below the plot.
 
 The [before-and-after reform comparisons](reform-comparisons-1912-2025.md) report the periods, counts and comparability flags for each marked reform.
+
+The [reform change analysis](reform-change-analysis.md) identifies the largest changes plotted for each education level.

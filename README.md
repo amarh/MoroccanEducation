@@ -24,6 +24,8 @@ The [1912–2025 enrollment analysis](context/enrollment-analysis-1912-2025.md) 
 
 The [reform change graph](outputs/charts/1912-2025/enrollment-changes-by-reform.png) shows percentage changes and flags coverage breaks and gaps for all 13 marked reforms. The [before-and-after reform comparisons](context/reform-comparisons-1912-2025.md) give the counts, windows and source IDs. Both the chart and table are in the workbook.
 
+The [reform change analysis](context/reform-change-analysis.md) identifies the largest gains and declines at each level and explains how differences in coverage and timing affect the rankings.
+
 Open the **Long run** worksheets in the [Excel workbook](outputs/initial/MoroccanEducation.xlsx) for the editable graphs and the source rows behind each series. Grey marks and the year ranges below each graph identify gaps.
 
 - [Selected Protectorate school enrollment, 1912–1956](outputs/charts/1912-2025/early-school-enrollment.png)
