@@ -18,14 +18,14 @@ const settingGroups = ['Urban', 'Rural', 'Total'];
 const relevantYears = [1999, 2009, 2015, 2019, 2022];
 const shortLabels = ['1999 Charter', '2009 Emergency', '2015 Vision', '2019 Law', '2022 Roadmap'];
 const windowNotes = {
-  1999: 'Public schools. Baseline is the school year of adoption, before the 2000 rollout.',
+  1999: 'Public schools. Atlas years as printed. The baseline is at the start of rollout.',
   2009: 'Baseline precedes the programme and the after year is its final year.',
   2015: 'Public school Massar series. Baseline is the year of adoption.',
   2019: 'After year overlaps COVID-19 disruption. Grade 9 repetition rebounded to 32.7% in 2020–21.',
   2022: 'After year measures early rollout only. Later grade rates are missing from this series.',
 };
 const coverage = {
-  1999: ['1999–00 → 2000–01', 'Public total', 'Public total', 'Gap', 'Gap', 'Public totals only. The Charter rollout began in 2000.'],
+  1999: ['2000 → 2001 (atlas)', 'Public total', 'Public total', 'Gap', 'Gap', 'The atlas comparison starts in the rollout year.'],
   2009: ['2008–09 → 2011–12', 'Total and sex', 'Total and sex', 'Both outcomes', 'Gap', '2012 public repetition by setting is a single benchmark.'],
   2015: ['2015 → 2018', 'Public total', 'Gap', 'Cycles only', 'Gap', '2018 public dropout by setting is a single benchmark. HCP cycle rates have a separate window.'],
   2019: ['2018–19 → 2019–20', 'Total and sex', 'Total and sex', 'Both outcomes', 'Gap', 'After year overlaps COVID-19 disruption.'],
@@ -60,7 +60,9 @@ export function prepareSecondaryReformComparisons(datasets) {
   for (const [oi, outcome] of outcomes.entries()) {
     for (const [gi, grade] of grades.entries()) {
       add(1999, outcome, grade, 'Total', 'National grades', 'charter-grade-flows', oi * 2 + gi,
-        ['1999–00', '2000–01'], windowNotes[1999], 'Rollout baseline');
+        [2000, 2001], windowNotes[1999], 'Rollout baseline');
+      add(2009, outcome, grade, 'Total', 'Public grades', 'charter-grade-flows', oi * 2 + gi,
+        [2008, 2011], 'Public-school grade totals using the atlas years as printed.', 'Matched series');
       for (const [si, group] of sexGroups.entries()) {
         add(2009, outcome, grade, group, 'National grades', 'emergency-grade-flows', 6 * oi + 3 * gi + si,
           ['2008–09', '2011–12'], windowNotes[2009]);

@@ -6,6 +6,7 @@ import { comparisonExport, comparisonRange, longRunExports, longRunRange } from 
 import { reformChartExport, reformChartRange } from './reform-change-chart.mjs';
 import { progressionExports, progressionChartRange } from './secondary-progression.mjs';
 import { flowReformExports, flowReformRange } from './secondary-reform-comparisons.mjs';
+import { secondaryRankingExports, secondaryRankingRange } from './secondary-reform-rankings.mjs';
 
 const workbookPath = new URL('outputs/initial/MoroccanEducation.xlsx', import.meta.url);
 const workbook = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(workbookPath)));
@@ -35,4 +36,5 @@ await exportCharts('1912-2025', [comparisonExport], comparisonRange, 1.25);
 await exportCharts('1912-2025', [reformChartExport], reformChartRange, 1.25);
 await exportCharts('secondary-progression', progressionExports, progressionChartRange, 1.25);
 await exportCharts('secondary-progression', flowReformExports, flowReformRange, 1.25);
-console.log(`Exported ${sheets.length + longRunExports.length + progressionExports.length + flowReformExports.length + 2} education charts.`);
+await exportCharts('secondary-progression', secondaryRankingExports, secondaryRankingRange, 1.25);
+console.log(`Exported ${sheets.length + longRunExports.length + progressionExports.length + flowReformExports.length + secondaryRankingExports.length + 2} education charts.`);

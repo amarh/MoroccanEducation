@@ -8,23 +8,44 @@ Annualized changes are in percentage points per school year. Subtract the before
 
 | Reform | Before → after | Years | Grade 9 dropout | Grade 9 repetition | Bac year 2 dropout | Bac year 2 repetition |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 1999 National Charter | 1999–00 → 2000–01 | 1 | −1.60 | +1.00 | −0.80 | +1.90 |
+| 1999 National Charter | 2000 → 2001 (atlas) | 1 | −1.60 | +1.00 | −0.80 | +1.90 |
 | 2009 Emergency Programme | 2008–09 → 2011–12 | 3 | −1.33 | +0.63 | −2.00 | −1.27 |
 | 2015 Strategic Vision | 2015 → 2018 | 3 | +0.07 | Gap | −3.30 | Gap |
 | 2019 Framework Law | 2018–19 → 2019–20 | 1 | −3.60 | −17.90 | −0.80 | −0.90 |
 | 2022 Education Roadmap | 2021–22 → 2022–23 | 1 | −2.50 | −6.30 | +1.30 | +3.40 |
 
-The Emergency Programme had the largest total grade 9 dropout decline across the selected windows (4.0 points). On an annual basis, the Framework Law window had the steepest decline (3.60 points per year), including the COVID-19 year, followed by the first Roadmap year (2.50). Bac year 2 dropout declined fastest around the Strategic Vision (3.30 points per year). The Roadmap window still shows declining dropout and repetition in grade 9 alongside increases in both at bac year 2.
+In the Ministry grade tables, grade 9 dropout fell by 3.60 points per year around the Framework Law and 2.50 in the first Roadmap year. The earlier of those windows overlaps COVID-19. The Roadmap window shows declining dropout and repetition in grade 9 alongside increases in both at bac year 2.
 
 For the Emergency Programme, the grade 9 dropout rate fell by 1.57 points per year for boys and 1.03 for girls. Bac year 2 dropout fell by 2.33 points per year for boys and 1.70 for girls. The workbook applies the same calculation to all available sex-specific rates.
+
+## Rankings with consistent coverage
+
+Rank 1 is the lowest signed change in percentage points per year. Each ranking holds the publication, grade, outcome and group constant. Positive changes can still rank first when both rates rise. The workbook also shows ranks for girls and boys in the Ministry grade tables.
+
+| Source series | Grade and outcome | Rank 1 (pp/year) | Rank 2 (pp/year) |
+| --- | --- | --- | --- |
+| CSEFRS public-school atlas | Grade 9 dropout | 1999 Charter −1.60 | 2009 Emergency Programme −1.33 |
+| CSEFRS public-school atlas | Grade 9 repetition | 2009 Emergency Programme +0.63 | 1999 Charter +1.00 |
+| CSEFRS public-school atlas | Bac year 2 dropout | 2009 Emergency Programme −2.93 | 1999 Charter −0.80 |
+| CSEFRS public-school atlas | Bac year 2 repetition | 2009 Emergency Programme −1.27 | 1999 Charter +1.90 |
+| Ministry grade tables | Grade 9 dropout | 2019 Framework Law −3.60 | 2022 Roadmap −2.50 |
+| Ministry grade tables | Grade 9 repetition | 2019 Framework Law −17.90 | 2022 Roadmap −6.30 |
+| Ministry grade tables | Bac year 2 dropout | 2019 Framework Law −0.80 | 2022 Roadmap +1.30 |
+| Ministry grade tables | Bac year 2 repetition | 2019 Framework Law −0.90 | 2022 Roadmap +3.40 |
+
+The historical rankings use atlas columns 2000 and 2001 for the Charter rollout and 2008 and 2011 for the Emergency Programme. The atlas uses year labels, and the Charter baseline is already in the rollout year. The Emergency Programme’s bac year 2 dropout declined by 2.93 points per year in the atlas. Its 2.00-point annual decline in the Ministry monograph belongs to a separate series, which supplies the historical sex breakdowns. Those monograph observations remain visible without ranks. [CSEFRS atlas, tables 16 and 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=37) · [Ministry monograph](https://www.scribd.com/document/847942401/Monog2008-13-Partie1)
+
+In the Ministry grade tables, the 2019 window ranks first in all four grade and outcome combinations for totals, girls and boys. Its after observation overlaps with COVID-19. For girls in bac year 2, repetition rose in both windows, by 0.10 points in 2019–20 and 3.60 points in the first Roadmap year. The Strategic Vision has no other reform window in the same grade dropout series and its grade repetition pair is missing. [Ministry grade rates](../data/raw/secondary-dropout-repetition.json) · [Territorial atlas, table 2](https://www.csefrs.ma/wp-content/uploads/2019/12/ATLAS-TERRITORIAL-DE-LABANDON-SCOLAIRE-18-12-web.pdf#page=18)
+
+[Dropout ranking graph](../outputs/charts/secondary-progression/dropout-reform-rankings.png) · [Repetition ranking graph](../outputs/charts/secondary-progression/repetition-reform-rankings.png)
 
 ## Findings by reform
 
 The figures in the following notes are total changes across each observation window.
 
-- **National Charter.** Dropout fell modestly at both grades while repetition rose. The CSEFRS public-school series uses the school year of adoption as the baseline and the first implementation year as the endpoint. Its grade tables give totals only. [Graphic atlas, tables 16 and 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=36)
+- **National Charter.** Dropout fell modestly at both grades while repetition rose. The CSEFRS public-school series uses the atlas columns labelled 2000 and 2001, during early implementation. Its grade tables give totals only. [Graphic atlas, tables 16 and 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=36)
 - **Emergency Programme.** Grade 9 dropout declined for boys (−4.7 points) and girls (−3.1), while repetition rose for boys (+2.5) and girls (+1.0). Bac year 2 dropout and repetition both fell for each sex. The dropout decline was 7.0 points for boys and 5.1 for girls. The endpoint is the final programme year. Bac year 2 dropout in 2008–09 is 25.3% in the Ministry monograph and 28.1% in the graphic atlas. Both endpoints here use the monograph. [Ministry monograph, printed pp. 24–25 and 36–37](https://www.scribd.com/document/847942401/Monog2008-13-Partie1) · [Graphic atlas, table 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=37)
-- **Strategic Vision.** Public-school bac year 2 dropout fell from 27.0% to 17.1%, the largest observed national bac dropout decline among the selected windows. Grade 9 dropout changed little, from 19.1% to 19.3%. The Massar-based grade series starts in the adoption year and the paired table gives totals only. The separate HCP cycle series shows lower-secondary repetition rising for boys (+6.2 points) and girls (+5.1), while upper-secondary repetition fell for boys (−4.9) and girls (−3.6), from 2014–15 to the revised 2017–18 observation. A comparable grade-level repetition pair is missing. [Territorial atlas, table 2](https://www.csefrs.ma/wp-content/uploads/2019/12/ATLAS-TERRITORIAL-DE-LABANDON-SCOLAIRE-18-12-web.pdf#page=18) · [Project source register for HCP tables 3.9 and 3.10](../data/sources.json)
+- **Strategic Vision.** Public-school bac year 2 dropout fell from 27.0% to 17.1%. Grade 9 dropout changed little, from 19.1% to 19.3%. The Massar-based grade series starts in the adoption year and the paired table gives totals only. The separate HCP cycle series shows lower-secondary repetition rising for boys (+6.2 points) and girls (+5.1), while upper-secondary repetition fell for boys (−4.9) and girls (−3.6), from 2014–15 to the revised 2017–18 observation. A comparable grade-level repetition pair is missing. [Territorial atlas, table 2](https://www.csefrs.ma/wp-content/uploads/2019/12/ATLAS-TERRITORIAL-DE-LABANDON-SCOLAIRE-18-12-web.pdf#page=18) · [Project source register for HCP tables 3.9 and 3.10](../data/sources.json)
 - **Framework Law.** Grade 9 repetition fell from 25.3% to 7.4% during a school year that overlapped with COVID-19. The decline was 19.0 points for boys and 16.7 for girls. Total grade 9 repetition rose to 32.7% in 2020–21. Bac year 2 repetition rose 0.1 point for girls and fell 1.9 for boys. [Ministry grade rates and source IDs](../data/raw/secondary-dropout-repetition.json)
 - **Education Roadmap.** During the first observed year, grade 9 dropout and repetition fell for both sexes. Bac year 2 dropout rose 1.5 points for boys and 1.1 for girls, while repetition rose 3.2 points for boys and 3.6 for girls. The grade-level source ends in 2022–23. [Ministry grade rates and source IDs](../data/raw/secondary-dropout-repetition.json)
 
