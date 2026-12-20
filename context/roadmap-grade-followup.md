@@ -34,3 +34,16 @@ The HCP yearbook tables give the number enrolled and the number enrolled as repe
 The underlying counts come from chapter 11 of the yearbooks. The 2023 and 2024 editions use tables 11-22 and 11-30. The 2025 edition uses tables 11-24 and 11-34. Comparable 2025–26 counts were unavailable in the yearbooks reviewed. [HCP 2023](https://www.hcp.ma/file/248149/) · [HCP 2024](https://www.hcp.ma/file/248150/) · [HCP 2025](https://www.hcp.ma/file/248151/)
 
 [Workbook](../outputs/initial/MoroccanEducation.xlsx) · [Dropout graph](../outputs/charts/secondary-progression/roadmap-grade-dropout-follow-up.png) · [Repeater share graph](../outputs/charts/secondary-progression/roadmap-public-repeaters-follow-up.png) · [Earlier reform comparisons](secondary-dropout-reforms.md)
+
+## Can the newer data change the Roadmap ranks?
+
+The comparable Ministry grade series ends in 2022–23 for both grades and both outcomes. The original 2021–22 to 2022–23 comparison therefore still places the Roadmap second behind the 2019 Framework Law for all four grade and outcome combinations, for totals, girls and boys. **There is no extended rank after 2022–23.** This check establishes the limit of the ranking window. The later data describe trends with different coverage or measures. [Ministry grade data and source IDs](../data/raw/secondary-dropout-repetition.json)
+
+| Outcome | Grade 9 Roadmap change | Bac year 2 Roadmap change | Later evidence and ranking gap |
+| --- | ---: | ---: | --- |
+| Dropout | −2.50 pp/year | +1.30 pp/year | CSEFRS benchmark for 2024. Alignment with the Ministry’s school-year labels and coverage is unverified, and the grade-level split by sex is missing. |
+| Repetition | −6.30 pp/year | +3.40 pp/year | HCP public-school shares through 2024–25 use repeaters divided by same-year enrollment. The Ministry ranking uses grade repetition flow rates. |
+
+The workbook’s **Roadmap ranking check** sheet shows the original rank, newer observations and eligibility flags for each grade, outcome and sex. The updated ranking graphs label the original Roadmap window and mark the absent later rank. The separate COVID-19 endpoint test still shows an alternative rank order in grade 9. [COVID ranking sensitivity](secondary-dropout-reforms.md#sensitivity-to-the-201920-endpoint)
+
+[Dropout rankings](../outputs/charts/secondary-progression/dropout-reform-rankings.png) · [Repetition rankings](../outputs/charts/secondary-progression/repetition-reform-rankings.png)

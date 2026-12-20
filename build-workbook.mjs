@@ -14,7 +14,8 @@ import {
   verifySecondaryReformComparisons, writeSecondaryReformComparisons,
 } from './secondary-reform-comparisons.mjs';
 import {
-  secondaryRankingExports, secondaryRankingSheet, verifySecondaryRankings, writeSecondaryRankings,
+  roadmapRankingCheckSheet, secondaryRankingExports, secondaryRankingSheet, verifyRoadmapRankingCheck,
+  verifySecondaryRankings, writeRoadmapRankingCheck, writeSecondaryRankings,
 } from './secondary-reform-rankings.mjs';
 import {
   covidSensitivityExports, covidSensitivitySheet, verifyCovidSensitivity, writeCovidSensitivity,
@@ -45,7 +46,7 @@ const longRunCharts = addLongRunCharts(workbook, datasets);
 const reformSheet = workbook.worksheets.add(reformComparisonSheet);
 const reformChartSheet = workbook.worksheets.add(reformChartExport[0]);
 const history = workbook.worksheets.add('Timeline');
-const flowSheetNames = [...roadmapFollowupExports.map(([name]) => name), secondaryRankingSheet, ...secondaryRankingExports.map(([name]) => name),
+const flowSheetNames = [roadmapRankingCheckSheet, ...roadmapFollowupExports.map(([name]) => name), secondaryRankingSheet, ...secondaryRankingExports.map(([name]) => name),
   covidSensitivitySheet, ...covidSensitivityExports.map(([name]) => name),
   flowComparisonSheet, flowCoverageSheet, ...flowReformExports.map(([name]) => name)];
 flowSheetNames.forEach(name => workbook.worksheets.add(name));
@@ -91,7 +92,7 @@ write(overview, 8, 2, datasets.map(({ tab, rows, unit }) => [tab, rows[0][0], ro
 const overviewNotes = datasets.length + 9;
 write(overview, overviewNotes, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.'], ['Open Secondary reform rankings to compare annualized dropout and repetition changes within each source series.'], ['Open COVID ranking sensitivity to see whether the rankings hold without the 2019–20 endpoint.']]);
 overview.getRange(`B${overviewNotes}:B${overviewNotes + 4}`).format.rowHeight = 19;
-write(overview, overviewNotes + 5, 2, [['Open Roadmap grade dropout and Roadmap public repeaters for observations after 2022–23.']]);
+write(overview, overviewNotes + 5, 2, [['Open Roadmap ranking check to see which observations after 2022–23 can extend the reform rankings.']]);
 
 columns(history, [2, 12, 38, 94, 24]);
 title(history, 'Education milestones since 1912', 'E');
@@ -210,6 +211,7 @@ const secondaryRankings = writeSecondaryRankings(workbook, flowRows);
 const covidSensitivity = writeCovidSensitivity(workbook, secondaryRankings,
   prepareSecondaryReformComparisons(datasets, { laterFrameworkEndpoint: true }));
 const roadmapFollowup = writeRoadmapFollowup(workbook, datasets);
+const roadmapRankingCheck = writeRoadmapRankingCheck(workbook, secondaryRankings, roadmapFollowup);
 const csv = (value) => typeof value === 'number' ? String(value) : `"${String(value).replaceAll('"', '""')}"`;
 await fs.writeFile(new URL('data/observations.csv', import.meta.url), [fieldNames, ...records].map(row => row.map(csv).join(',')).join('\n') + '\n');
 const outputDirectory = new URL('outputs/initial/', import.meta.url);
@@ -225,6 +227,7 @@ verifySecondaryReformComparisons(reopened, flowRows, flowCharts);
 verifySecondaryRankings(reopened, secondaryRankings);
 verifyCovidSensitivity(reopened, covidSensitivity);
 verifyRoadmapFollowup(reopened, roadmapFollowup);
+verifyRoadmapRankingCheck(reopened, roadmapRankingCheck);
 assert.equal(pointCount, comparisonRows.length);
 assert.equal(rankedCount, comparisonRows.filter(row => row.flag === 'Comparable').length);
 assert.equal(unmeasuredCount, comparisonRows.filter(row => row.change === null).length);

@@ -41,6 +41,8 @@ In the Ministry grade tables, the 2019 window ranks first in all four grade and 
 
 [Dropout ranking graph](../outputs/charts/secondary-progression/dropout-reform-rankings.png) · [Repetition ranking graph](../outputs/charts/secondary-progression/repetition-reform-rankings.png)
 
+The [Roadmap follow-up ranking check](roadmap-grade-followup.md#can-the-newer-data-change-the-roadmap-ranks) keeps the original ranks through 2022–23. The newer Council dropout benchmark and HCP repeater shares cannot extend the matched Ministry grade-flow comparison.
+
 ## Sensitivity to the 2019–20 endpoint
 
 **Removing the Framework Law window leaves too few reforms to rank in the Ministry series.** The Roadmap is the only remaining eligible reform for either grade, outcome, or sex. The workbook leaves the strict ranks blank and flags the missing comparison. The earlier CSEFRS atlas rankings are unchanged.

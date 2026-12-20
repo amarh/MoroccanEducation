@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { flowComparisonSheet } from './secondary-reform-comparisons.mjs';
+import { roadmapFollowupExports } from './roadmap-grade-followup.mjs';
 
 export const secondaryRankingSheet = 'Secondary reform rankings';
+export const roadmapRankingCheckSheet = 'Roadmap ranking check';
 export const secondaryRankingExports = [
   ['Secondary dropout rankings', 'dropout-reform-rankings.png'],
   ['Secondary repetition rankings', 'repetition-reform-rankings.png'],
@@ -11,6 +13,10 @@ export const secondaryRankingRange = 'A1:Q40';
 const firstRow = 8;
 const grades = ['Grade 9', 'Bac year 2'];
 const outcomes = ['Dropout', 'Repetition'];
+const roadmapCoverageNotes = {
+  Dropout: 'The Council benchmark has no verified alignment with the Ministry series.',
+  Repetition: 'The HCP same-year repeater share differs from the Ministry repetition flow rate.',
+};
 const cohorts = [
   { label: 'CSEFRS public atlas', short: 'Atlas', sources: ['CSE-ATLAS-GRADE-FLOWS'], years: [1999, 2009], groups: ['Total'] },
   { label: 'Ministry grade tables', short: 'Ministry', sources: ['MEN2024-LOWER-FLOW', 'MEN2024-UPPER-FLOW'],
@@ -62,6 +68,7 @@ function writeRankingTable(sheet, ranked, excluded) {
   line(sheet, 3, 'Rank 1 is the lowest change in percentage points per year within the same publication, grade, outcome and group.', text, 'L');
   line(sheet, 4, 'The CSEFRS public atlas gives grade totals only. The Ministry grade series gives totals, girls and boys.', text, 'L');
   line(sheet, 5, 'The 2019 endpoint overlaps COVID-19. The 2022 endpoint measures early rollout. Both use the same Ministry grade series.', text, 'L');
+  line(sheet, 6, 'See Roadmap ranking check for newer observations and gaps after the last comparable Ministry grade year.', text, 'L');
   const labels = [['Source series', 'Outcome', 'Grade', 'Group', 'Reform', 'Before', 'After', 'Change pp/year', 'Rank', 'Flag', 'Ranking note']];
   sheet.getRange('B7:L7').values = labels;
   sheet.getRange('B7:L7').format = header;
@@ -108,6 +115,8 @@ function writeRankingChart(sheet, outcome, groups) {
   line(sheet, 2, outcome + ' rankings in grade 9 and bac year 2', heading);
   line(sheet, 3, 'Percentage-point change per school year. Rank 1 is the lowest change within each grade, group and source series.');
   line(sheet, 4, 'Atlas = CSEFRS public-school grades, totals only. Ministry = grade tables, totals and sex breakdowns.');
+  line(sheet, 5, 'Roadmap ranked window   2021–22 to 2022–23. Later comparable rank unavailable. ' + roadmapCoverageNotes[outcome],
+    { ...text, fill: '#EDF0F1' });
 
   const chart = sheet.charts.add('bar', {});
   chart.setPosition('B6', 'Q34');
@@ -182,5 +191,68 @@ export function verifySecondaryRankings(workbook, { ranked, excluded, excludedSt
       if (value === null) assert.equal(actual[i][j], null);
       else assert.ok(typeof actual[i][j] === 'number' && Math.abs(actual[i][j] - value) < 1e-10);
     }));
+  });
+}
+
+export function writeRoadmapRankingCheck(workbook, { ranked }, followup) {
+  const sheet = workbook.worksheets.getItem(roadmapRankingCheckSheet);
+  sheet.showGridLines = false;
+  sheet.tabColor = '#00695F';
+  [2, 16, 16, 12, 13, 13, 17, 12, 20, 16, 21, 17, 15, 69].forEach((width, index) => {
+    sheet.getCell(0, index).format.columnWidth = width;
+  });
+  line(sheet, 2, 'Roadmap ranking check with newer grade data', heading, 'N');
+  line(sheet, 3, 'The existing rank compares the Roadmap with the 2019 Framework Law within the original Ministry grade series.', text, 'N');
+  line(sheet, 4, 'A rank after 2022–23 requires a later grade flow rate for the same population, outcome and group.', text, 'N');
+  line(sheet, 5, 'The follow-up rates shown here are evidence checks. Blank extended changes and ranks mark the comparable-data gap.', text, 'N');
+  line(sheet, 6, 'The original 2019 endpoint overlaps COVID-19. See COVID ranking sensitivity for the alternative endpoint test.', text, 'N');
+  sheet.getRange('B7:N7').values = [['Outcome', 'Grade', 'Group', 'Before', 'Last comparable',
+    'Ranked pp/year', 'Existing rank', 'New evidence period', 'Follow-up %', 'Eligibility flag', 'Extended pp/year',
+    'Extended rank', 'Coverage note']];
+  sheet.getRange('B7:N7').format = { ...header, rowHeight: 34, wrapText: true };
+
+  const checks = ranked.filter(group => group.cohort.short === 'Ministry').map((group, index) => {
+    const { outcome, level, group: sex } = group;
+    const roadmap = group.rows.find(row => row.year === 2022);
+    assert.ok(roadmap);
+    const outcomeIndex = outcomes.indexOf(outcome);
+    const { start, records } = followup[outcomeIndex];
+    const evidenceIndex = records.findLastIndex(record => record.entries.some(entry => entry !== null));
+    assert.ok(evidenceIndex >= 0);
+    const evidence = records[evidenceIndex];
+    const seriesIndex = grades.indexOf(level) * 3 + group.cohort.groups.indexOf(sex);
+    const entry = evidence.entries[seriesIndex];
+    const coverage = entry ? roadmapCoverageNotes[outcome] : 'The Council’s grade dropout rates by sex are missing.';
+    const flag = entry ? 'Coverage gap' : 'Data gap';
+    const row = 8 + index;
+    const evidenceColumn = String.fromCharCode(67 + seriesIndex);
+    sheet.getRange('B' + row + ':N' + row).values = [[outcome, level, sex, ...roadmap.periods, null, null,
+      evidence.label, null, flag, null, null, coverage]];
+    sheet.getRange('G' + row).formulas = [["='" + secondaryRankingSheet + "'!I" + roadmap.rankRow]];
+    sheet.getRange('H' + row).formulas = [["='" + secondaryRankingSheet + "'!J" + roadmap.rankRow]];
+    if (entry) sheet.getRange('J' + row).formulas = [["='" + roadmapFollowupExports[outcomeIndex][0] +
+      "'!" + evidenceColumn + (start + evidenceIndex)]];
+    return { row, roadmap, rate: entry?.rate ?? null, flag };
+  });
+  assert.equal(checks.length, 12);
+  const end = checks.at(-1).row;
+  sheet.getRange('G8:G' + end).setNumberFormat('0.00');
+  sheet.getRange('J8:J' + end).setNumberFormat('0.0"%"');
+  sheet.getRange('K8:M' + end).format.fill = '#EDF0F1';
+  sheet.getRange('N8:N' + end).format.wrapText = true;
+  sheet.getRange('B8:N' + end).format.rowHeight = 29;
+  line(sheet, end + 2, 'Whole-cycle rates and grade 9 repeater shares by school setting remain in their own tables. See Secondary reform coverage for all 13 markers.', text, 'N');
+  sheet.freezePanes.freezeRows(7);
+  return checks;
+}
+
+export function verifyRoadmapRankingCheck(workbook, checks) {
+  const sheet = workbook.worksheets.getItem(roadmapRankingCheckSheet);
+  checks.forEach(({ row, roadmap, rate, flag }) => {
+    const [annual, rank, , followupRate, actualFlag, extendedChange, extendedRank] = sheet.getRange('G' + row + ':M' + row).values[0];
+    assert.ok(typeof annual === 'number' && Math.abs(annual - roadmap.annual) < 1e-10);
+    assert.deepEqual([rank, actualFlag, extendedChange, extendedRank], [roadmap.rank, flag, null, null]);
+    if (rate === null) assert.equal(followupRate, null);
+    else assert.ok(typeof followupRate === 'number' && Math.abs(followupRate - rate) < 1e-9);
   });
 }
