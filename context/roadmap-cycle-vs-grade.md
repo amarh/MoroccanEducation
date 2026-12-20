@@ -19,6 +19,23 @@ The Ministry grade series stops in 2022–23, so the later HCP cycle window stil
 
 [Common-window dropout graph](../outputs/charts/secondary-progression/roadmap-dropout-common-years.png) · [Common-window repetition graph](../outputs/charts/secondary-progression/roadmap-repetition-common-years.png)
 
+## Common-window sensitivity to the 2019–20 endpoint
+
+**Strict exclusion.** Removing the Framework Law comparison leaves only the Roadmap in the matched two-reform set. Relative ranks are unavailable for both scopes, both outcomes and all sex groups. The workbook leaves those ranks blank.
+
+**Later endpoint.** The retest keeps the Roadmap at 2021–22 to 2022–23 and uses 2018–19 to 2021–22 for the Framework Law at both scopes. Both endpoints come from the same Ministry Massar tables. The three-year window omits the 2019–20 and 2020–21 observations, still spans the pandemic, and shares its last observation with the Roadmap baseline. [Ministry report, pp. 45 and 66](https://fr.scribd.com/document/742518366/Indicateurs-2023-2024-Doc)
+
+| Outcome | Cycle and grade | Later Law grade pp/year | Later Law cycle pp/year | Roadmap grade rank, original → later | Roadmap cycle rank, original → later |
+| --- | --- | ---: | ---: | --- | --- |
+| Dropout | Lower secondary / grade 9 | −0.13 | −0.03 | 2 → 1 | 1 → 1 |
+| Repetition | Lower secondary / grade 9 | +1.00 | +0.67 | 2 → 1 | 2 → 1 |
+| Dropout | Upper secondary / bac year 2 | −0.37 | −0.07 | 2 → 2 | 2 → 2 |
+| Repetition | Upper secondary / bac year 2 | +0.43 | 0.00 | 2 → 2 | 2 → 2 |
+
+The same rank changes hold for girls and boys. Lower-secondary dropout was the only rank difference between scopes in the original matched comparison. It disappears because grade 9 moves to first while the lower-secondary cycle stays first. Lower-secondary repetition moves from second to first at both scopes. The Roadmap stays second for both upper-secondary outcomes at both scopes. The Roadmap’s observed rates and the missing later grade endpoint stay the same.
+
+[Common-window COVID dropout graph](../outputs/charts/secondary-progression/roadmap-dropout-common-years-covid.png) · [Common-window COVID repetition graph](../outputs/charts/secondary-progression/roadmap-repetition-common-years-covid.png)
+
 ## Earlier comparison using different school-year windows
 
 The Roadmap ranks second in all 12 grade comparisons. It ranks first or jointly first in eight of the 12 cycle comparisons. The strongest difference is in upper secondary. Dropout and repetition rose in bac year 2 in the first observed Roadmap window and fell across the whole upper-secondary cycle in the following window. Both patterns hold for girls and boys.

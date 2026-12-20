@@ -23,6 +23,7 @@ import {
 import { roadmapFollowupExports, verifyRoadmapFollowup, writeRoadmapFollowup } from './roadmap-grade-followup.mjs';
 import { cycleRankingExports, cycleRankingSheet, verifyCycleRankings, writeCycleRankings } from './roadmap-cycle-rankings.mjs';
 import {
+  roadmapCommonCovidExports, roadmapCommonCovidSheet, verifyRoadmapCommonCovid, writeRoadmapCommonCovid,
   roadmapCommonWindowExports, roadmapCommonWindowSheet, verifyRoadmapCommonWindow, writeRoadmapCommonWindow,
   roadmapRankComparisonExports, roadmapRankComparisonSheet, verifyRoadmapRankComparison, writeRoadmapRankComparison,
 } from './roadmap-rank-comparison.mjs';
@@ -52,7 +53,8 @@ const longRunCharts = addLongRunCharts(workbook, datasets);
 const reformSheet = workbook.worksheets.add(reformComparisonSheet);
 const reformChartSheet = workbook.worksheets.add(reformChartExport[0]);
 const history = workbook.worksheets.add('Timeline');
-const flowSheetNames = [roadmapCommonWindowSheet, ...roadmapCommonWindowExports.map(([name]) => name),
+const flowSheetNames = [roadmapCommonCovidSheet, ...roadmapCommonCovidExports.map(([name]) => name),
+  roadmapCommonWindowSheet, ...roadmapCommonWindowExports.map(([name]) => name),
   roadmapRankComparisonSheet, ...roadmapRankComparisonExports.map(([name]) => name),
   cycleRankingSheet, ...cycleRankingExports.map(([name]) => name), roadmapRankingCheckSheet,
   ...roadmapFollowupExports.map(([name]) => name), secondaryRankingSheet, ...secondaryRankingExports.map(([name]) => name),
@@ -105,6 +107,7 @@ write(overview, overviewNotes + 5, 2, [['Open Roadmap ranking check to see which
 write(overview, overviewNotes + 6, 2, [['Open Roadmap cycle rankings for the comparable lower- and upper-secondary rates through 2023–24.']]);
 write(overview, overviewNotes + 7, 2, [['Open Roadmap cycle vs grade for a side-by-side comparison of the two Roadmap rankings.']]);
 write(overview, overviewNotes + 8, 2, [['Open Roadmap common school years for a test using the same grade and cycle windows.']]);
+write(overview, overviewNotes + 9, 2, [['Open Roadmap common-year COVID test to see ranks after dropping or replacing the 2019–20 endpoint.']]);
 
 columns(history, [2, 12, 38, 94, 24]);
 title(history, 'Education milestones since 1912', 'E');
@@ -227,6 +230,7 @@ const roadmapRankingCheck = writeRoadmapRankingCheck(workbook, secondaryRankings
 const cycleRankings = writeCycleRankings(workbook, datasets);
 const roadmapRankComparison = writeRoadmapRankComparison(workbook, cycleRankings, secondaryRankings, roadmapRankingCheck);
 const roadmapCommonWindow = writeRoadmapCommonWindow(workbook, roadmapRankComparison, datasets);
+const roadmapCommonCovid = writeRoadmapCommonCovid(workbook, roadmapCommonWindow, covidSensitivity, datasets);
 const csv = (value) => typeof value === 'number' ? String(value) : `"${String(value).replaceAll('"', '""')}"`;
 await fs.writeFile(new URL('data/observations.csv', import.meta.url), [fieldNames, ...records].map(row => row.map(csv).join(',')).join('\n') + '\n');
 const outputDirectory = new URL('outputs/initial/', import.meta.url);
@@ -246,6 +250,7 @@ verifyRoadmapRankingCheck(reopened, roadmapRankingCheck);
 verifyCycleRankings(reopened, cycleRankings);
 verifyRoadmapRankComparison(reopened, roadmapRankComparison);
 verifyRoadmapCommonWindow(reopened, roadmapCommonWindow);
+verifyRoadmapCommonCovid(reopened, roadmapCommonCovid);
 assert.equal(pointCount, comparisonRows.length);
 assert.equal(rankedCount, comparisonRows.filter(row => row.flag === 'Comparable').length);
 assert.equal(unmeasuredCount, comparisonRows.filter(row => row.change === null).length);

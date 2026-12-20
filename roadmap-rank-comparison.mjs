@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { cycleRankingSheet } from './roadmap-cycle-rankings.mjs';
 import { roadmapRankingCheckSheet, secondaryRankingSheet } from './secondary-reform-rankings.mjs';
+import { covidSensitivitySheet } from './secondary-reform-covid-sensitivity.mjs';
+import { plotYear } from './long-run-enrollment.mjs';
 
 export const roadmapRankComparisonSheet = 'Roadmap cycle vs grade';
 export const roadmapRankComparisonExports = [
@@ -12,6 +14,11 @@ export const roadmapCommonWindowSheet = 'Roadmap common school years';
 export const roadmapCommonWindowExports = [
   ['Roadmap matched years dropout', 'roadmap-dropout-common-years.png'],
   ['Roadmap matched years repeat', 'roadmap-repetition-common-years.png'],
+];
+export const roadmapCommonCovidSheet = 'Roadmap common-year COVID test';
+export const roadmapCommonCovidExports = [
+  ['Roadmap matched COVID dropout', 'roadmap-dropout-common-years-covid.png'],
+  ['Roadmap matched COVID repeat', 'roadmap-repetition-common-years-covid.png'],
 ];
 
 const outcomes = ['Dropout', 'Repetition'];
@@ -91,14 +98,18 @@ function writeTable(sheet, rows) {
   sheet.freezePanes.freezeRows(9);
 }
 
-function writeChart(sheet, outcome, rows, commonWindow = false) {
+function writeChart(sheet, outcome, rows, mode = 'different') {
+  const commonWindow = mode !== 'different';
+  const covidTest = mode === 'covid';
   sheet.showGridLines = false;
   sheet.tabColor = '#00695F';
   sheet.getRange('A:A').format.columnWidth = 2;
   sheet.getRange('B:P').format.columnWidth = 13;
   sheet.getRange('Q:Q').format.columnWidth = 2;
-  line(sheet, 2, 'Roadmap ' + outcome.toLowerCase() + ' rankings by grade and cycle' + (commonWindow ? ' in the same years' : ''), heading);
-  line(sheet, 3, 'Percentage-point change per school year · Grade 9 and bac year 2 vs their corresponding secondary cycles');
+  line(sheet, 2, covidTest ? 'Roadmap ' + outcome.toLowerCase() + ' ranks after replacing the COVID endpoint' :
+    'Roadmap ' + outcome.toLowerCase() + ' rankings by grade and cycle' + (commonWindow ? ' in the same years' : ''), heading);
+  line(sheet, 3, covidTest ? 'Bars show Roadmap change in percentage points per year. Labels show original → later rank.' :
+    'Percentage-point change per school year · Grade 9 and bac year 2 vs their corresponding secondary cycles');
   line(sheet, 4, commonWindow ? 'Both scopes   2021–22 → 2022–23 · Ministry Massar flow tables · Ranked against the Framework Law' :
     'Grade   2021–22 → 2022–23 · 2 reforms      Cycle   2022–23 → 2023–24 · 3 reforms');
 
@@ -127,19 +138,25 @@ function writeChart(sheet, outcome, rows, commonWindow = false) {
     series.formula = ref(sheet.name, '$' + column + '$' + start + ':$' + column + '$' + end);
     series.fill = color;
     rows.forEach((row, i) => {
-      const table = commonWindow ? roadmapCommonWindowSheet : roadmapRankComparisonSheet;
+      const table = covidTest ? roadmapCommonCovidSheet : commonWindow ? roadmapCommonWindowSheet : roadmapRankComparisonSheet;
       sheet.getRange(column + (start + i)).formulas = [['=' + ref(table, dataColumn + row.row)]];
       const grade = column === 'C';
       const rank = grade ? row.gradeRoadmap.rank : row.cycleRoadmap.rank;
       const peers = grade ? row.gradePeers : row.cyclePeers;
       const rankLabel = series.dataLabelOverrides.add(i);
-      rankLabel.text = '#' + rank + ' of ' + peers + (!grade && row.cycleTie ? ' (tie)' : '');
+      rankLabel.text = covidTest ? '#' + rank + ' → #' + (grade ? row.laterGradeRank : row.laterCycleRank) :
+        '#' + rank + ' of ' + peers + (!grade && row.cycleTie ? ' (tie)' : '');
       rankLabel.textStyle.color = ink;
       rankLabel.textStyle.bold = true;
       rankLabel.textStyle.fontSize = 10;
     });
   }
-  if (commonWindow) {
+  if (covidTest) {
+    line(sheet, 35, 'Strict exclusion   Removing the Law leaves only the Roadmap at both scopes. There is no relative rank.', header);
+    line(sheet, 36, 'Later Law endpoint   2018–19 → 2021–22 for both scopes. The three-year window still spans the pandemic.');
+    line(sheet, 37, 'The Law endpoint is also the Roadmap baseline. There is no comparable grade endpoint for 2023–24.');
+    line(sheet, 38, 'No national urban–rural ranking pairs. See Roadmap common-year COVID test for both benchmarks and gap flags.');
+  } else if (commonWindow) {
     line(sheet, 35, 'Gaps   No comparable grade endpoint for a shared 2022–23 to 2023–24 test. The HCP 2026 series omits 2021–22.', header);
     line(sheet, 36, 'The aligned test uses the Ministry’s published cycle totals and grade rates. The HCP 2026 later window is separate.');
     line(sheet, 37, 'The Framework Law comparison runs from 2018–19 to 2019–20 and overlaps COVID-19.');
@@ -190,6 +207,15 @@ function verifyCharts(workbook, exports, charts, verifyRate) {
   });
 }
 
+function ministryCyclePoint(datasets, { outcome, grade, group }, period) {
+  const ids = ['ministry-cycle-dropout', 'ministry-cycle-repetition'];
+  const source = datasets.find(dataset => dataset.id === ids[outcomes.indexOf(outcome)]);
+  const colIndex = (grade === 'Grade 9' ? 0 : 3) + ['Boys', 'Girls', 'Total'].indexOf(group);
+  const i = source.rows.findIndex(row => row[0] === period);
+  assert.ok(i >= 0 && Number.isFinite(source.rows[i][colIndex + 1]), period);
+  return { rate: source.rows[i][colIndex + 1], ref: ref(source.tab, String.fromCharCode(67 + colIndex) + (8 + i)) };
+}
+
 export function writeRoadmapCommonWindow(workbook, { rows: original }, datasets) {
   const sheet = workbook.worksheets.getItem(roadmapCommonWindowSheet);
   sheet.showGridLines = false;
@@ -208,20 +234,11 @@ export function writeRoadmapCommonWindow(workbook, { rows: original }, datasets)
     'Cycle 2021–22 %', 'Cycle 2022–23 %', 'Cycle 2018–19 %', 'Cycle 2019–20 %', 'Later grade gap', '2026 cycle baseline gap']];
   sheet.getRange('B9:R9').format = { ...header, wrapText: true, rowHeight: 35 };
 
-  const cycleIds = ['ministry-cycle-dropout', 'ministry-cycle-repetition'];
-  const groupIndex = ['Boys', 'Girls', 'Total'];
   const rows = original.map(entry => {
     const { row, outcome, cycle, grade, group, gradeRoadmap, gradeCheck, gaps } = entry;
     assert.deepEqual(gradeRoadmap.periods, ['2021–22', '2022–23']);
     assert.deepEqual(entry.gradeLaw.periods, ['2018–19', '2019–20']);
-    const source = datasets.find(dataset => dataset.id === cycleIds[outcomes.indexOf(outcome)]);
-    const colIndex = (grade === 'Grade 9' ? 0 : 3) + groupIndex.indexOf(group);
-    const column = String.fromCharCode(67 + colIndex);
-    const rate = period => {
-      const i = source.rows.findIndex(row => row[0] === period);
-      assert.ok(i >= 0 && Number.isFinite(source.rows[i][colIndex + 1]), period);
-      return { rate: source.rows[i][colIndex + 1], ref: ref(source.tab, column + (8 + i)) };
-    };
+    const rate = period => ministryCyclePoint(datasets, entry, period);
     const [from, to] = gradeRoadmap.periods.map(rate);
     const [lawFrom, lawTo] = [entry.cycleLaw.before, entry.cycleLaw.after].map(rate);
     const annual = Number((to.rate - from.rate).toFixed(2));
@@ -251,7 +268,7 @@ export function writeRoadmapCommonWindow(workbook, { rows: original }, datasets)
   line(sheet, end + 2, 'Sources   MEN2024-LOWER-FLOW and MEN2024-UPPER-FLOW. See the original comparison for the HCP 2026 rankings and flags.', text, 'R');
   sheet.freezePanes.freezeRows(9);
   const charts = roadmapCommonWindowExports.map(([name], i) =>
-    writeChart(workbook.worksheets.getItem(name), outcomes[i], rows.filter(row => row.outcome === outcomes[i]), true));
+    writeChart(workbook.worksheets.getItem(name), outcomes[i], rows.filter(row => row.outcome === outcomes[i]), 'common'));
   return { rows, charts };
 }
 
@@ -271,4 +288,85 @@ export function verifyRoadmapCommonWindow(workbook, { rows, charts }) {
     assert.deepEqual(sheet.getRange('Q' + row + ':R' + row).values[0], [gradeCheck.flag, gaps[0].flag]);
   });
   verifyCharts(workbook, roadmapCommonWindowExports, charts, verifyRate);
+}
+
+export function writeRoadmapCommonCovid(workbook, { rows: commonRows }, gradeSensitivity, datasets) {
+  const sheet = workbook.worksheets.getItem(roadmapCommonCovidSheet);
+  sheet.showGridLines = false;
+  sheet.tabColor = '#00695F';
+  [2, 15, 19, 15, 11, 18, 13, 18, 13, 18, 18, 14, 14, 13, 29, 16, 16, 22, 26].forEach((width, i) => {
+    sheet.getCell(0, i).format.columnWidth = width;
+  });
+  line(sheet, 2, 'Common-year Roadmap rankings without the 2019–20 endpoint', heading, 'S');
+  line(sheet, 3, 'Roadmap   2021–22 to 2022–23 at both scopes. Original Law window   2018–19 to 2019–20 at both scopes.', text, 'S');
+  line(sheet, 4, 'Strict exclusion removes the Law window. The Roadmap is the only reform left, so the strict ranks are blank.', text, 'S');
+  line(sheet, 5, 'Later Law endpoint   2018–19 to 2021–22. The three-year interval still spans the pandemic and ends at the Roadmap baseline.', text, 'S');
+  line(sheet, 6, 'Both scopes use the same Ministry Massar tables. Rank 1 is the lowest change in percentage points per year.', text, 'S');
+  line(sheet, 7, 'A comparable 2023–24 grade endpoint is missing. The separate HCP 2026 cycle series omits 2021–22.', text, 'S');
+  sheet.getRange('B9:S9').values = [['Outcome', 'Cycle', 'Grade', 'Group', 'Roadmap grade pp/yr', 'Grade original rank',
+    'Roadmap cycle pp/yr', 'Cycle original rank', 'Law later grade pp/yr', 'Law later cycle pp/yr', 'Grade later rank',
+    'Cycle later rank', 'Strict rank', 'Strict exclusion flag', 'Law cycle 2018–19 %', 'Law cycle 2021–22 %',
+    'Later grade gap', 'HCP cycle baseline gap']];
+  sheet.getRange('B9:S9').format = { ...header, wrapText: true, rowHeight: 35 };
+
+  const rows = commonRows.map(entry => {
+    const { row, outcome, cycle, grade, group, cycleRoadmap, gradeCheck, gaps } = entry;
+    const gradeTest = gradeSensitivity.rows.find(test => test.outcome === outcome && test.level === grade && test.group === group);
+    assert.ok(gradeTest);
+    const [before, after] = gradeTest.later.periods;
+    assert.equal(before, entry.gradeLaw.periods[0]);
+    assert.equal(after, entry.gradeRoadmap.periods[0]);
+    const [from, to] = [before, after].map(period => ministryCyclePoint(datasets, entry, period));
+    const years = plotYear(after) - plotYear(before);
+    assert.equal(years, gradeTest.later.years);
+    const laterCycleAnnual = Number((to.rate - from.rate).toFixed(2)) / years;
+    const laterCycleRank = 1 + Number(laterCycleAnnual < cycleRoadmap.annual);
+    const strictFlag = 'Gap · only one eligible reform';
+    sheet.getRange('B' + row + ':S' + row).values = [[outcome, cycle, grade, group, null, null, null, null, null, null,
+      null, null, null, strictFlag, null, null, gradeCheck.flag, gaps[0].flag]];
+    const formulas = {
+      F: '=' + ref(roadmapCommonWindowSheet, 'F' + row), G: '=' + ref(roadmapCommonWindowSheet, 'G' + row),
+      H: '=' + ref(roadmapCommonWindowSheet, 'H' + row), I: '=' + ref(roadmapCommonWindowSheet, 'I' + row),
+      J: '=' + ref(covidSensitivitySheet, 'M' + gradeTest.row),
+      K: '=ROUND(Q' + row + '-P' + row + ',2)/' + years,
+      L: '=' + ref(covidSensitivitySheet, 'O' + gradeTest.row),
+      M: '=1+COUNTIF(K' + row + ',"<"&H' + row + ')',
+      P: '=' + from.ref, Q: '=' + to.ref,
+    };
+    Object.entries(formulas).forEach(([col, formula]) => { sheet.getRange(col + row).formulas = [[formula]]; });
+    return { ...entry, laterGradeAnnual: gradeTest.later.annual, laterGradeRank: gradeTest.roadmapRank,
+      laterCycleAnnual, laterCycleRank, strictFlag };
+  });
+  const end = rows.at(-1).row;
+  for (const col of ['F', 'H', 'J', 'K']) sheet.getRange(col + firstRow + ':' + col + end).setNumberFormat('0.00');
+  sheet.getRange('P' + firstRow + ':Q' + end).setNumberFormat('0.0');
+  sheet.getRange('N' + firstRow + ':O' + end).format.fill = '#EDF0F1';
+  sheet.getRange('R' + firstRow + ':S' + end).format.fill = '#EDF0F1';
+  sheet.getRange('B' + firstRow + ':S' + end).format.rowHeight = 29;
+  line(sheet, end + 2, 'The 2021–22 endpoint omits observations in 2019–20 and 2020–21. The ranks still describe windows that include the pandemic.', text, 'S');
+  line(sheet, end + 3, 'Lower and upper secondary cycle rates are national averages. There are no matched urban or rural ranks.', text, 'S');
+  sheet.freezePanes.freezeRows(9);
+  const charts = roadmapCommonCovidExports.map(([name], i) =>
+    writeChart(workbook.worksheets.getItem(name), outcomes[i], rows.filter(row => row.outcome === outcomes[i]), 'covid'));
+  return { rows, charts };
+}
+
+export function verifyRoadmapCommonCovid(workbook, { rows, charts }) {
+  const sheet = workbook.worksheets.getItem(roadmapCommonCovidSheet);
+  function verifyRate(actual, expected) {
+    assert.ok(typeof actual === 'number' && Math.abs(actual - expected) < 1e-10);
+  }
+  rows.forEach(row => {
+    const [gradeRate, gradeRank, cycleRate, cycleRank, lawGrade, lawCycle, laterGrade, laterCycle, strictRank, flag] =
+      sheet.getRange('F' + row.row + ':O' + row.row).values[0];
+    verifyRate(gradeRate, row.gradeRoadmap.annual);
+    verifyRate(cycleRate, row.cycleRoadmap.annual);
+    verifyRate(lawGrade, row.laterGradeAnnual);
+    verifyRate(lawCycle, row.laterCycleAnnual);
+    assert.deepEqual([gradeRank, cycleRank, laterGrade, laterCycle, strictRank, flag],
+      [row.gradeRoadmap.rank, row.cycleRoadmap.rank, row.laterGradeRank, row.laterCycleRank, null, row.strictFlag]);
+    assert.equal(laterGrade, 1 + Number(row.laterGradeAnnual < row.gradeRoadmap.annual));
+    assert.equal(laterCycle, 1 + Number(row.laterCycleAnnual < row.cycleRoadmap.annual));
+  });
+  verifyCharts(workbook, roadmapCommonCovidExports, charts, verifyRate);
 }
