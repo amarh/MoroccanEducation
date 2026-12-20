@@ -92,11 +92,26 @@ const charts = [
 export const longRunExports = charts.map(({ sheet, file }) => [sheet, file]);
 export const longRunRange = 'A1:Q38';
 export const comparisonExport = ['Enrollment comparison', 'enrollment-all-levels.png'];
-export const comparisonRange = 'A1:Q49';
+export const comparisonRange = 'A1:Q56';
 
 const firstYear = 1912;
 const lastYear = 2025;
 const font = 'Helvetica Neue';
+const reforms = [
+  { year: 1957, label: '1957', name: 'Royal Commission on education' },
+  { year: 1963, label: '1963', name: 'Compulsory schooling introduced' },
+  { year: 1985, label: '1985', name: 'Nine-year basic education reform' },
+  { year: 1991, label: '1990–91', name: 'Grade 6 moves to primary' },
+  { year: 1997, label: '1997', name: 'Doctoral training restructured' },
+  { year: 1999, label: '1999', name: 'National Charter for Education and Training', lowerMarker: true },
+  { year: 2000, label: '2000', name: 'Higher education Law 01-00' },
+  { year: 2003, label: '2003', name: 'Licence–Master–Doctorat reform', lowerMarker: true },
+  { year: 2008, label: '2008', name: 'Doctoral study centres (CEDoc)' },
+  { year: 2009, label: '2009', name: 'Education Emergency Programme begins', lowerMarker: true },
+  { year: 2015, label: '2015', name: 'Strategic Vision 2015–2030' },
+  { year: 2019, label: '2019', name: 'Framework Law 51-17', lowerMarker: true },
+  { year: 2022, label: '2022', name: 'Education Roadmap 2022–2026' },
+];
 const palette = ['#00695F', '#B64934', '#345C9C', '#775296', '#635348', '#9A6200', '#216A7F', '#903C66', '#595F26', '#846439', '#372A6E'];
 const symbols = ['circle', 'diamond', 'triangle', 'square', 'square', 'circle', 'diamond', 'triangle', 'square', 'triangle', 'square'];
 
@@ -168,6 +183,7 @@ function addScatterSeries(sheet, chart, index, { label, points }, color, symbol,
   item.formula = source(1);
   item.fill = color;
   chart.applySeriesStyle(index, { marker: { symbol, size, fill: color } });
+  return item;
 }
 
 function writePointSources(sheet, traces, noteRow) {
@@ -195,6 +211,32 @@ function createChartSheet(workbook, name) {
   sheet.getRange('B:P').format.columnWidth = 12;
   sheet.getRange('Q:Q').format.columnWidth = 2;
   return sheet;
+}
+
+function addReformMarkers(sheet, chart, seriesIndex, text) {
+  const color = '#394E58';
+  const series = addScatterSeries(sheet, chart, seriesIndex, {
+    label: 'Reform dates',
+    // The vertical offsets keep nearby date labels readable.
+    points: reforms.map(({ year, lowerMarker }) => ({ year, value: lowerMarker ? 5300000 : 8400000 })),
+  }, color, 'diamond', 4);
+  mergedText(sheet, 36, 'Reforms marked on the chart',
+    { fill: '#E6F1EF', font: { name: font, size: 11, bold: true, color: '#173443' }, rowHeight: 23 });
+  reforms.forEach(({ label, name }, index) => {
+    const markerLabel = series.dataLabelOverrides.add(index);
+    markerLabel.text = label;
+    markerLabel.textStyle.fontSize = 10;
+    markerLabel.textStyle.bold = true;
+    markerLabel.textStyle.color = color;
+    const firstColumn = 1 + Math.floor(index / 5) * 5;
+    const keyRow = index % 5;
+    const row = 37 + keyRow;
+    const keyCell = sheet.getRangeByIndexes(row - 1, firstColumn, 1, 5);
+    keyCell.merge();
+    write(sheet, row, firstColumn + 1, [[`${label}  ${name}`]]);
+    keyCell.format = { ...text, fill: keyRow % 2 === 0 ? '#F1F5F5' : '#FFFFFF', verticalAlignment: 'center' };
+  });
+  return reforms.map(({ label }) => label);
 }
 
 function addComparisonChart(workbook, datasets) {
@@ -226,6 +268,7 @@ function addComparisonChart(workbook, datasets) {
   mergedText(sheet, 3, 'Students enrolled · Logarithmic scale (each step is 10×) · School years appear at their ending year.', text);
   mergedText(sheet, 4, 'The early points cover selected schools. The primary chart series from 1958 combines public and later all-sector records.', text);
   mergedText(sheet, 5, 'University totals overlap with degree counts. School cycle boundaries changed in 1990–91, when grade 6 moved to primary.', text);
+  mergedText(sheet, 6, 'Slate diamonds mark reform dates. Their height is for label spacing.', text);
 
   const chart = sheet.charts.add('scatter', {});
   chart.setPosition('B7', 'Q35');
@@ -241,8 +284,9 @@ function addComparisonChart(workbook, datasets) {
     assert.ok(trace.points.every(({ value }) => value >= 1000 && value <= 10000000), trace.label);
     addScatterSeries(sheet, chart, index, trace, trace.color, trace.symbol, index === 1 ? 4 : 5);
   });
+  const reformLabels = addReformMarkers(sheet, chart, traces.length, text);
 
-  mergedText(sheet, 36, 'Data gaps by level • years with no plotted count',
+  mergedText(sheet, 43, 'Data gaps by level • years with no plotted count',
     { fill: '#E6F1EF', font: { name: font, size: 11, bold: true, color: '#173443' }, rowHeight: 23 });
   const coverage = [
     ['Primary (any plotted scope)', [1, 2]], ['Secondary (combined through 1978)', [3], 1978],
@@ -254,12 +298,13 @@ function addComparisonChart(workbook, datasets) {
     const years = Array.from({ length: endYear - firstYear + 1 }, (_, index) => firstYear + index);
     return `${label}  |  ${formatGaps(years.filter(year => !reported.has(year)))}`;
   });
-  gapRows.forEach((message, index) => mergedText(sheet, 37 + index, message,
+  const gapStartRow = 44;
+  gapRows.forEach((message, index) => mergedText(sheet, gapStartRow + index, message,
     { ...text, fill: index % 2 === 0 ? '#F1F5F5' : '#FFFFFF' }));
-  mergedText(sheet, 46, 'Combined secondary is shown through 1978. The later plots distinguish lower and upper secondary.', text);
-  mergedText(sheet, 47, 'The 1912–13 bulletin points cover schools of unspecified level and sit outside the level coverage rows.', text);
-  const pointRows = writePointSources(sheet, traces, 50);
-  return { name, pointRows, chartSeries: traces.length, gapRows };
+  mergedText(sheet, 53, 'Combined secondary is shown through 1978. The later plots distinguish lower and upper secondary.', text);
+  mergedText(sheet, 54, 'The 1912–13 bulletin points cover schools of unspecified level and sit outside the level coverage rows.', text);
+  const pointRows = writePointSources(sheet, traces, 57);
+  return { name, pointRows, chartSeries: traces.length + 1, gapRows, gapStartRow, reformLabels };
 }
 
 export function addLongRunCharts(workbook, sourceDatasets) {

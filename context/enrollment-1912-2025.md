@@ -6,7 +6,7 @@ Each colored point represents an observed count or an explicitly labeled sum of 
 
 The [comparison graph](../outputs/charts/1912-2025/enrollment-all-levels.png) uses a logarithmic vertical scale so small doctoral and historical school counts remain visible alongside modern primary totals. The table below the plot lists gaps separately by level. Combined secondary figures appear through 1978 to extend coverage before lower and upper secondary become available separately. The 1912–13 counts are shown as early schools of unspecified level. Primary coverage includes selected networks and census populations through 1957, then public and later all-sector series. The university total overlaps with the Licence, Master and Doctorat series. The Licence series covers the reported diploma category, and the Master and Doctorat series keep their reported program coverage.
 
-The [enrollment analysis](enrollment-analysis-1912-2025.md) connects the graph’s main turning points to education reforms.
+The comparison graph marks reforms with dated diamonds. Their horizontal positions represent the year of the reform or the end of the school year for the 1990–91 grade transfer. Marker height is used for label spacing. The [enrollment analysis](enrollment-analysis-1912-2025.md) gives the policy sources and connects those dates to the trends.
 
 ## Schools
 

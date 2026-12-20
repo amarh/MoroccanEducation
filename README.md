@@ -18,7 +18,7 @@ The [2000–2025 enrollment extracts](data/raw/enrollment-2000-2025.json) add an
 
 ## Long-run enrollment graphs, 1912–2025
 
-The [all-level comparison graph](outputs/charts/1912-2025/enrollment-all-levels.png) shows enrollment from primary through doctorate on one logarithmic scale, with missing years listed by level. The editable version is on the **Enrollment comparison** worksheet.
+The [all-level comparison graph](outputs/charts/1912-2025/enrollment-all-levels.png) shows enrollment from primary through doctorate on one logarithmic scale. Dated diamonds mark major education reforms, and the panels below the plot name the reforms and list missing years by level. The editable version is on the **Enrollment comparison** worksheet.
 
 The [1912–2025 enrollment analysis](context/enrollment-analysis-1912-2025.md) explains the main turning points, the reforms that shaped education at each level, and the breaks in comparability.
 
