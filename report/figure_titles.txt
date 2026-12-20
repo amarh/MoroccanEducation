@@ -1,0 +1,23 @@
+all | Enrollment by education level, 1912–2025 | Effectifs par niveau d’enseignement, 1912–2025 | أعداد المسجلين حسب المستوى التعليمي، 1912–2025
+early | School enrollment under the Protectorate | Effectifs scolaires sous le Protectorat | أعداد المتمدرسين في عهد الحماية
+primary | Primary school enrollment | Effectifs de l’enseignement primaire | أعداد المسجلين في التعليم الابتدائي
+secondary | Secondary school enrollment | Effectifs de l’enseignement secondaire | أعداد المسجلين في التعليم الثانوي
+schools | School enrollment, 2000–2025 | Effectifs scolaires, 2000–2025 | أعداد المتمدرسين، 2000–2025
+universities | University enrollment | Effectifs universitaires | أعداد المسجلين في الجامعات
+doctorate | Doctoral enrollment and coverage breaks | Effectifs en doctorat et ruptures de périmètre | أعداد المسجلين في الدكتوراه وتغيرات التغطية
+degrees | Master’s and doctoral enrollment since 2018–19 | Effectifs en master et en doctorat depuis 2018–2019 | أعداد المسجلين في الماستر والدكتوراه منذ 2018–2019
+transition | Transition to upper secondary by sex and setting | Transition vers le qualifiant selon le sexe et le milieu | الانتقال إلى الثانوي التأهيلي حسب الجنس والوسط
+access | Net upper-secondary enrollment by sex and setting | Taux net de scolarisation au qualifiant, par sexe et milieu | معدل التمدرس الصافي في التأهيلي حسب الجنس والوسط
+completion | Secondary completion by sex | Achèvement du secondaire selon le sexe | إتمام التعليم الثانوي حسب الجنس
+pathway | Modeled progression to the baccalaureate | Parcours modélisé jusqu’au baccalauréat | المسار التقديري إلى البكالوريا
+bac | Baccalaureate pass rates by sex | Taux de réussite au baccalauréat selon le sexe | معدلات النجاح في البكالوريا حسب الجنس
+dropgrade | Dropout by secondary grade | Abandon par année d’études au secondaire | الانقطاع حسب السنة الدراسية في الثانوي
+repeatgrade | Repetition by secondary grade | Redoublement par année d’études au secondaire | التكرار حسب السنة الدراسية في الثانوي
+setting | Dropout by sex and setting in public schools, 2018 | Abandon dans le public selon le sexe et le milieu, en 2018 | الانقطاع في التعليم العمومي حسب الجنس والوسط، 2018
+recentdrop | Dropout follow-up in grade 9 and the final bac year | Suivi de l’abandon en troisième au collège et en deuxième année du bac | تتبع الانقطاع في الثالثة إعدادي والثانية بكالوريا
+recentrepeat | Repeater shares in grade 9 and the final bac year | Part des redoublants en troisième au collège et en deuxième année du bac | نسبة المكررين في الثالثة إعدادي والثانية بكالوريا
+reforms | Annualized enrollment changes around reforms | Variations annualisées des effectifs autour des réformes | التغيرات السنوية في أعداد المسجلين حول الإصلاحات
+commondrop | Roadmap dropout change by grade and cycle | Évolution de l’abandon par année d’études et par cycle autour de la Feuille de route | تغير الانقطاع حسب السنة الدراسية والسلك حول خارطة الطريق
+commonrepeat | Roadmap repetition change by grade and cycle | Évolution du redoublement par année d’études et par cycle autour de la Feuille de route | تغير التكرار حسب السنة الدراسية والسلك حول خارطة الطريق
+coviddrop | Dropout rankings after changing the COVID endpoint | Classement de l’abandon après remplacement du point final COVID | ترتيب تغير الانقطاع بعد استبدال سنة النهاية المتأثرة بالجائحة
+covidrepeat | Repetition rankings after changing the COVID endpoint | Classement du redoublement après remplacement du point final COVID | ترتيب تغير التكرار بعد استبدال سنة النهاية المتأثرة بالجائحة

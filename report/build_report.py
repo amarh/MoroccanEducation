@@ -4,7 +4,7 @@ import re
 import sys
 
 from docx import Document
-from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_TAB_ALIGNMENT, WD_TAB_LEADER
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from docx.opc.packuri import PackURI
 from docx.opc.part import Part
@@ -106,8 +106,8 @@ SOURCES = {
 }
 
 
-def make_element(name, **attrs):
-    element = OxmlElement('w:' + name)
+def make_element(tag, **attrs):
+    element = OxmlElement('w:' + tag)
     for name, value in attrs.items():
         element.set(qn('w:' + name), str(value))
     return element
@@ -176,11 +176,49 @@ class Notes:
         self.part._blob = etree.tostring(self.root, encoding='UTF-8', xml_declaration=True, standalone=True)
 
 
+def field(paragraph, instruction):
+    for kind in ('begin', 'instruction', 'end'):
+        run = paragraph.add_run()
+        if kind == 'instruction':
+            code = make_element('instrText')
+            code.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+            code.text = ' ' + instruction + ' '
+        else:
+            code = make_element('fldChar', fldCharType=kind)
+        run._r.append(code)
+
+
+def add_indexes(doc, language, figure_label, titles, figure_order):
+    contents, figures = {
+        'en': ('Table of contents', 'List of figures'),
+        'fr': ('Table des matières', 'Liste des figures'),
+        'ar': ('جدول المحتويات', 'قائمة الأشكال'),
+    }[language]
+    heading = doc.add_paragraph(contents, style='Index Heading')
+    heading.paragraph_format.page_break_before = True
+    field(doc.add_paragraph(style='TOC 1'), r'TOC \o "1-2" \h \z')
+    heading = doc.add_paragraph(figures, style='Heading 1')
+    heading.paragraph_format.page_break_before = True
+    for number, key in enumerate(figure_order, start=1):
+        p = doc.add_paragraph(style='TOC 1')
+        anchor = 'fig_' + key
+        jump = make_element('hyperlink', anchor=anchor)
+        run = make_element('r')
+        text = make_element('t')
+        text.text = f'{figure_label} {number}. {titles[key]}'
+        run.append(text)
+        jump.append(run)
+        p._p.append(jump)
+        p.add_run().add_tab()
+        field(p, fr'PAGEREF {anchor} \h')
+
+
 def styles(doc, language):
     from docx.enum.style import WD_STYLE_TYPE
     rtl = language == 'ar'
     for name, size in [('Normal', 12), ('Title', 19), ('Subtitle', 12), ('Heading 1', 15),
-                       ('Heading 2', 12), ('Caption', 10), ('Footer', 10), ('Footnote Text', 9)]:
+                       ('Heading 2', 12), ('Caption', 10), ('Footer', 10), ('Footnote Text', 9),
+                       ('TOC 1', 11), ('TOC 2', 11), ('Index Heading', 15)]:
         if name not in doc.styles:
             doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style = doc.styles[name]
@@ -195,20 +233,29 @@ def styles(doc, language):
             rfonts.set(qn('w:' + att), 'Times New Roman')
         rpr.append(make_element('szCs', val=size * 2))
         rpr.append(make_element('lang', val={'fr':'fr-FR', 'en':'en-US', 'ar':'ar-MA'}[language], bidi='ar-MA'))
-        if name in ('Title', 'Heading 1', 'Heading 2'):
+        if name in ('Title', 'Heading 1', 'Heading 2', 'Index Heading'):
             style.font.bold = True
             rpr.append(make_element('bCs'))
         fmt = style.paragraph_format
-        fmt.space_before = Pt(11 if name.startswith('Heading') else 0)
+        fmt.space_before = Pt(11 if name.startswith('Heading') or name == 'Index Heading' else 0)
         fmt.space_after = Pt(4 if name == 'Caption' else 6)
         fmt.line_spacing = 1.1
         fmt.alignment = WD_ALIGN_PARAGRAPH.LEFT
         if rtl and name != 'Footnote Text':
             style.element.get_or_add_pPr().append(make_element('bidi'))
-        if name in ('Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Caption'):
+        if name in ('Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Caption', 'Index Heading'):
             fmt.keep_with_next = True
         if name in ('Title', 'Subtitle'):
             style.font.italic = False
+        if name.startswith('TOC'):
+            fmt.space_after = Pt(2)
+            fmt.keep_together = True
+            if name == 'TOC 2':
+                if rtl:
+                    fmt.right_indent = Inches(0.23)
+                else:
+                    fmt.left_indent = Inches(0.23)
+            fmt.tab_stops.add_tab_stop(Inches(6.5), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
     for border in doc.styles['Title'].element.xpath('./w:pPr/w:pBdr/w:bottom'):
         border.set(qn('w:val'), 'nil')
 
@@ -232,10 +279,18 @@ def build(language):
     lines = [line.strip() for line in (CONTENT / (language + '.txt')).read_text(encoding='utf-8-sig').splitlines() if line.strip()]
     figure_label = {'en': 'Figure', 'fr': 'Figure', 'ar': 'الشكل'}[language]
     open_label = {'en': 'Full-size chart', 'fr': 'Graphique en pleine résolution', 'ar': 'عرض الرسم بالدقة الكاملة'}[language]
+    titles = {}
+    for entry in (CONTENT / 'figure_titles.txt').read_text(encoding='utf-8-sig').splitlines():
+        key, en, fr, ar = entry.split(' | ')
+        titles[key] = {'en': en, 'fr': fr, 'ar': ar}[language]
+    assert titles.keys() == FIGURE.keys()
+    figure_order = [line[len('@figure '):].split(' | ', 1)[0] for line in lines if line.startswith('@figure ')]
     numbers = []
     for i, line in enumerate(lines):
         new_page = line.startswith('@new-page ')
         line = line.removeprefix('@new-page ')
+        if new_page:
+            add_indexes(doc, language, figure_label, titles, figure_order)
         if line.startswith('@figure '):
             key, caption = line[len('@figure '):].split(' | ', 1)
             image_number += 1
@@ -245,9 +300,11 @@ def build(language):
                                else Path('outputs/report/charts') / language)
             chart = chart_directory / (name + '.png')
             p = doc.add_paragraph(style='Caption')
+            p._p.append(make_element('bookmarkStart', id=image_number, name='fig_' + key))
             p.add_run(f'{figure_label} {image_number}. ').bold = True
             p.add_run(caption + ' ')
             link(p._p, doc.part, open_label, WEB + chart.as_posix())
+            p._p.append(make_element('bookmarkEnd', id=image_number))
             image = doc.add_paragraph()
             image.alignment = WD_ALIGN_PARAGRAPH.CENTER
             image.paragraph_format.space_after = Pt(9)
