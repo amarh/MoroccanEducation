@@ -47,3 +47,5 @@ The comparable Ministry grade series ends in 2022–23 for both grades and both 
 The workbook’s **Roadmap ranking check** sheet shows the original rank, newer observations and eligibility flags for each grade, outcome and sex. The updated ranking graphs label the original Roadmap window and mark the absent later rank. The separate COVID-19 endpoint test still shows an alternative rank order in grade 9. [COVID ranking sensitivity](secondary-dropout-reforms.md#sensitivity-to-the-201920-endpoint)
 
 [Dropout rankings](../outputs/charts/secondary-progression/dropout-reform-rankings.png) · [Repetition rankings](../outputs/charts/secondary-progression/repetition-reform-rankings.png)
+
+The [cycle-level ranking check](roadmap-cycle-rankings.md) uses comparable lower- and upper-secondary HCP rates through 2023–24.

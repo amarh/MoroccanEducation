@@ -47,6 +47,8 @@ The [secondary dropout and repetition reform comparison](context/secondary-dropo
 
 The [Roadmap grade follow-up](context/roadmap-grade-followup.md) adds a 2024 grade dropout benchmark and public-school repeater shares by sex through 2024–25. Its [ranking check](context/roadmap-grade-followup.md#can-the-newer-data-change-the-roadmap-ranks) records why these observations leave the original Ministry grade ranking window at 2022–23.
 
+The [Roadmap cycle rankings](context/roadmap-cycle-rankings.md) compare lower- and upper-secondary dropout and repetition using the HCP series through 2023–24. They include rankings by sex, missing baseline and endpoint flags, and a check excluding the COVID-overlap window.
+
 - [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
 - [Public university enrollment](outputs/charts/2000-2025/public-university-enrollment.png) and [first-time entrants](outputs/charts/2000-2025/public-university-enrollment-and-entrants.png)
 - [Higher education across sectors, selected years](outputs/charts/2000-2025/higher-education-benchmarks.png)
