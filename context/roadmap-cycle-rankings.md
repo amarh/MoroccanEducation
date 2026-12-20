@@ -33,3 +33,5 @@ For upper-secondary girls, the Vision window saw dropout fall by 2.10 points per
 - The rankings describe changes in windows around reforms. The Roadmap window begins during rollout, and the results do not estimate what would have happened without the reform.
 
 [Excel workbook](../outputs/initial/MoroccanEducation.xlsx) · [Cycle dropout rankings](../outputs/charts/secondary-progression/cycle-dropout-reform-rankings.png) · [Cycle repetition rankings](../outputs/charts/secondary-progression/cycle-repetition-reform-rankings.png)
+
+See the [side-by-side Roadmap comparison](roadmap-cycle-vs-grade.md) for differences from the grade 9 and bac year 2 rankings.
