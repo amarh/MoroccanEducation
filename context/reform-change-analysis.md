@@ -1,10 +1,33 @@
-# Largest annualized enrollment gains and declines around Moroccan education reforms
+# Annualized enrollment rankings around Moroccan education reforms
 
-The [before-and-after graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) plots 33 annualized changes across 13 reform dates. Seven other rows have no rate because records are missing or coverage changed. The tables retain the original headcount and cumulative percentage changes. [Comparison periods, counts and sources](reform-comparisons-1912-2025.md)
+The [before-and-after graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) ranks **10 of 40 comparisons**, covering five of the 13 marked reforms. The filter uses only rows already flagged **Comparable**, where the two endpoints use the same source series and enrollment definition. It excludes all **23 Qualified** rows, including timing-only caveats, under this conservative rule. Five coverage breaks and two data gaps continue to have no computed rate. The underlying table retains all 33 calculated rates and the flags for all 40 comparisons. [Comparison periods, counts and sources](reform-comparisons-1912-2025.md)
 
 Annualized change is the constant yearly rate that would connect the two counts over the observed window. It is calculated as **(after ÷ before)^(1 ÷ years) − 1**, with years measured between school-year ends or the reported year-end dates. It equals the cumulative change for one-year windows. A multi-year annualized rate summarizes the endpoints even when an intervening observation is missing.
 
-## Largest annualized changes by level
+## Ranked changes with consistent coverage
+
+Ranks run from highest to lowest annualized rate **within each level**. Previous ranks include both Comparable and Qualified rows. Pooling levels into a single reform score would mix populations and reward reforms with different outcomes available.
+
+| Level | Filtered rank | Reform and observation window | Annualized change | Previous rank |
+| --- | ---: | --- | ---: | ---: |
+| Primary | 1 | 1963 compulsory schooling, 1962–63 to 1963–64 | +8.5% | 1 |
+| Primary | 2 | 2009 Emergency Programme, 2008–09 to 2011–12 | +1.3% | 5 |
+| Primary | 3 | 1985 basic education reform, 1984–85 to 1985–86 | +0.1% | 6 |
+| Secondary, combined | 1 | 1963 compulsory schooling, 1962–63 to 1963–64 | +19.5% | 1 |
+| Lower secondary / upper basic | 1 | 1985 basic education reform, 1984–85 to 1985–86 | +10.0% | 1 |
+| Lower secondary / upper basic | 2 | 2009 Emergency Programme, 2008–09 to 2011–12 | +0.9% | 6 |
+| Upper secondary | 1 | 2009 Emergency Programme, 2008–09 to 2011–12 | +7.0% | 1 |
+| Upper secondary | 2 | 1985 basic education reform, 1984–85 to 1985–86 | +3.5% | 3 |
+| University | 1 | 2003 Licence–Master–Doctorat launch, 2002–03 to 2003–04 | −1.1% | 5 |
+| University | 2 | 1997 doctoral reform window, 1996–97 to 1997–98, all university cycles | −3.1% | 6 |
+
+The primary, lower-secondary and upper-secondary leaders stay first. The 2009 lower-secondary comparison moves from sixth to second. University loses its four positive comparisons under the filter, including **+10.7%** around the 2015 Strategic Vision, which draws on two publications. Its two retained observations are both declines. A first-place rank therefore means the highest available rate within the filtered set, which can be negative.
+
+Basic education across grades 1–9, Licence, Master and doctorate have no eligible row. In particular, the doctoral series around 2008 and the 2019 Master comparison remain in the table as Qualified. The 1997 university result covers all university cycles and leaves the direction of doctoral enrollment unknown.
+
+Within each retained pair, coverage aligns. Coverage still differs across pairs. The 1985 lower-secondary group covers public grades 6–9, while the 2009 pair covers public and private lower secondary in grades 7–9. The 1963 combined secondary series includes technical schools and primary teacher training. Treat rankings across those pairs as descriptive.
+
+## Largest annualized changes before filtering
 
 | Level | Largest annualized gain | Largest annualized decline |
 | --- | --- | --- |

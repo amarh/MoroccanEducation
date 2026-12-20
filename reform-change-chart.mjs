@@ -1,21 +1,16 @@
 import assert from 'node:assert/strict';
 import { reforms } from './long-run-enrollment.mjs';
-import { annualizedChangeColumn, firstComparisonRow, reformComparisonSheet } from './reform-comparisons.mjs';
+import { annualizedChangeColumn, firstComparisonRow, rankingLevels, reformComparisonSheet } from './reform-comparisons.mjs';
 
 export const reformChartExport = ['Reform change chart', 'enrollment-changes-by-reform.png'];
-export const reformChartRange = 'A1:Q52';
+export const reformChartRange = 'A1:Q60';
 
 const ink = '#173443';
 const font = 'Helvetica Neue';
-const categories = [
-  ['Primary', '#00695F', /primary/i],
-  ['Basic (grades 1–9)', '#596D19', /basic education/i],
-  ['Secondary (combined)', '#7C695A', /secondary \(combined\)/i],
-  ['Lower secondary / upper basic', '#265B9D', /lower secondary|upper basic/i],
-  ['Upper secondary', '#AE481B', /upper secondary/i],
-  ['University', '#71438C', /university/i],
-  ['Master', '#147F9C', /master/i],
-  ['Doctorate', '#A82D64', /doctor/i],
+const unrankedMarkers = [
+  ['Qualified', 'diamond', '#829197'],
+  ['Coverage break', 'x', '#9B432C'],
+  ['Data gap', 'square', '#546871'],
 ];
 
 function chartReference(sheet, column, length) {
@@ -58,14 +53,16 @@ export function writeReformChangeChart(sheet, comparisons) {
   sheet.getRange('A:A').format.columnWidth = 2;
   sheet.getRange('B:P').format.columnWidth = 12;
   sheet.getRange('Q:Q').format.columnWidth = 2;
-  line(2, 'Annualized enrollment changes around 13 reforms in Morocco',
+  line(2, 'Annualized enrollment rankings around 13 reforms in Morocco',
     { font: { name: font, size: 19, bold: true, color: ink }, rowHeight: 29 });
-  line(3, 'Compound annual change from the selected baseline · (After ÷ before)^(1 ÷ years) − 1');
-  line(4, '● Comparable     ◆ Qualified by coverage, timing or sources     × Coverage break     ■ Data gap');
-  line(5, 'The markers in the band below −5% flag comparisons with unavailable changes. Points are spaced slightly within each reform.');
+  line(3, 'Percent change per year. Numbered circles rank the Comparable rows within each education level.');
+  line(4, '● Ranked     ◆ Qualified and excluded     × Coverage break     ■ Data gap');
+  line(5, 'The band below −5% lists unranked rows. The symbols in that band flag status only.');
 
   const legend = [['B', 'D'], ['E', 'H'], ['I', 'L'], ['M', 'P']];
-  categories.forEach(([label, color], index) => {
+  const rankedLevels = rankingLevels.filter(([level]) =>
+    comparisons.some(({ rows }) => rows.some(row => row.rankLevel === level && row.filteredRank)));
+  rankedLevels.forEach(([label, color], index) => {
     const [left, right] = legend[index % 4];
     cellLine(sheet, 6 + Math.floor(index / 4), left, right, `●  ${label}`,
       { ...text, font: { ...text.font, bold: true, color } });
@@ -82,37 +79,37 @@ export function writeReformChangeChart(sheet, comparisons) {
     majorGridlines: { fill: '#E5EAEA', width: 1 }, minorGridlines: null, textStyle: axisText };
 
   const points = [];
-  const unmeasured = [];
   let tableRow = firstComparisonRow;
   comparisons.forEach(({ label, rows }, group) => {
-    rows.filter(row => row.annualized === null).forEach(({ level, flag }) => unmeasured.push({ label, level, flag }));
-    let measuredIndex = 0;
-    let unmeasuredIndex = 0;
-    const measuredCount = rows.filter(({ annualized }) => annualized !== null).length;
-    const unmeasuredCount = rows.length - measuredCount;
-    rows.forEach(({ level, flag, annualized }) => {
-      const isMeasured = annualized !== null;
-      const index = isMeasured ? measuredIndex++ : unmeasuredIndex++;
-      const count = isMeasured ? measuredCount : unmeasuredCount;
-      const x = group + 1 + (index - (count - 1) / 2) * 0.12;
-      const key = isMeasured ? categories.find(([, , pattern]) => pattern.test(level))?.[0] : flag;
-      assert.ok(key, level);
-      assert.ok(!isMeasured || (annualized >= -0.05 && annualized <= 0.225), level);
-      points.push({ x, value: isMeasured ? null : -0.075, annualized, key, flag, row: tableRow++ });
+    const rankedCount = rows.filter(({ filteredRank }) => filteredRank).length;
+    let rankedIndex = 0;
+    let unrankedIndex = 0;
+    rows.forEach(({ flag, annualized, rankLevel, previousRank, filteredRank }) => {
+      const ranked = Boolean(filteredRank);
+      const index = ranked ? rankedIndex++ : unrankedIndex++;
+      const count = ranked ? rankedCount : rows.length - rankedCount;
+      const x = group + 1 + (index - (count - 1) / 2) * 0.15;
+      assert.ok(!ranked || (annualized >= -0.05 && annualized <= 0.225), rankLevel);
+      points.push({ x, value: ranked ? null : -0.075, annualized: ranked ? annualized : null,
+        flag, rankLevel, previousRank, filteredRank, label, row: tableRow++ });
     });
   });
 
-  categories.forEach(([label, color]) => {
-    const selected = points.filter(({ key }) => key === label);
-    for (const [flag, symbol] of [['Comparable', 'circle'], ['Qualified', 'diamond']]) {
-      const group = selected.filter(point => point.flag === flag);
-      if (group.length) addSeries(sheet, chart, `${label} (${flag.toLowerCase()})`, group, { symbol, size: 6, fill: color });
-    }
+  rankedLevels.forEach(([label, color]) => {
+    const selected = points.filter(point => point.filteredRank && point.rankLevel === label);
+    const series = addSeries(sheet, chart, label, selected, { symbol: 'circle', size: 6, fill: color });
+    selected.forEach(({ filteredRank }, index) => {
+      const item = series.dataLabelOverrides.add(index);
+      item.text = `#${filteredRank}`;
+      item.textStyle.fontSize = 9;
+      item.textStyle.bold = true;
+      item.textStyle.color = color;
+    });
   });
-  addSeries(sheet, chart, 'Coverage break', points.filter(p => p.key === 'Coverage break'),
-    { symbol: 'x', size: 7, fill: '#9B432C' });
-  addSeries(sheet, chart, 'Data gap', points.filter(p => p.key === 'Data gap'),
-    { symbol: 'square', size: 6, fill: '#7A878C' });
+  unrankedMarkers.forEach(([flag, symbol, color]) => {
+    const selected = points.filter(point => point.flag === flag);
+    addSeries(sheet, chart, flag, selected, { symbol, size: 6, fill: color });
+  });
   const dates = addSeries(sheet, chart, 'Reform dates',
     comparisons.map((_, index) => ({ x: index + 1, value: -0.116 })),
     { symbol: 'circle', size: 2, fill: '#FFFFFF' });
@@ -136,16 +133,27 @@ export function writeReformChangeChart(sheet, comparisons) {
   line(43, 'Changes left uncalculated', header);
   const blocking = [
     ['1957', 'Coverage break', 'The Northern zone moved into the ministry counts for primary and secondary.'],
-    ['1990–91', 'Coverage break', 'Grade 6 moved to primary. The grades 1–9 total is shown separately as qualified.'],
+    ['1990–91', 'Coverage break', 'Grade 6 moved to primary. The qualified grades 1–9 rate stays in the workbook table.'],
     ['1997', 'Data gap', 'No nearby prereform doctoral-only count.'],
     ['2003', 'Data gap / coverage break', 'Licence and Master counts are missing around the launch. Doctoral counts have a gap and unmatched coverage.'],
   ];
-  assert.deepEqual([...new Set(unmeasured.map(({ label }) => label))], blocking.map(([label]) => label));
+  const blocked = points.filter(({ flag }) => flag === 'Coverage break' || flag === 'Data gap');
+  assert.deepEqual([...new Set(blocked.map(({ label }) => label))], blocking.map(([label]) => label));
   blocking.forEach(([label, flag, reason], index) => {
     line(44 + index, `${label}  |  ${flag}  |  ${reason}`,
       { ...text, fill: index % 2 === 0 ? '#F2F6F5' : '#FFFFFF' });
   });
-  line(49, 'The two 2008 doctorate points annualize one- and two-year follow-ups. The plotted rates are descriptive.');
-  line(50, 'See Reform comparisons for counts, source IDs and the exact periods used.');
-  return { seriesCount: chart.series.items.length, pointCount: points.length, unmeasuredCount: unmeasured.length };
+  line(49, 'Previous rank → filtered rank within each level', header);
+  rankedLevels.forEach(([level], index) => {
+    const ranks = points.filter(point => point.filteredRank && point.rankLevel === level)
+      .sort((a, b) => a.filteredRank - b.filteredRank);
+    const summary = ranks.map(({ label, annualized, previousRank, filteredRank }) => {
+      const rate = `${annualized > 0 ? '+' : ''}${(annualized * 100).toFixed(1)}%/yr`;
+      return `${label} ${rate} (#${previousRank} → #${filteredRank})`;
+    }).join('     ');
+    line(50 + index, `${level}  |  ${summary}`, { ...text, fill: index % 2 === 0 ? '#F2F6F5' : '#FFFFFF' });
+  });
+  line(56, 'Basic education, Licence, Master and doctorate have no row eligible for this ranking.');
+  line(57, 'Previous ranks include Qualified rows. See Reform comparisons for counts, dates, source IDs and flags.');
+  return { seriesCount: chart.series.items.length, pointCount: points.length, rankedCount: points.filter(p => p.filteredRank).length, unmeasuredCount: blocked.length };
 }

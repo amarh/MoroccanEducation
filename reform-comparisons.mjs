@@ -13,6 +13,16 @@ const doctoralTracks = 'reform-doctoral-tracks';
 const doctoralHistory = 'modern-doctorate-historical';
 const postgraduate = 'modern-postgraduate-cycles';
 const schoolLevels = ['Primary', 'Lower secondary', 'Upper secondary'];
+export const rankingLevels = [
+  ['Primary', '#00695F', /primary/i],
+  ['Basic (grades 1–9)', '#596D19', /basic education/i],
+  ['Secondary (combined)', '#7C695A', /secondary \(combined\)/i],
+  ['Lower secondary / upper basic', '#265B9D', /lower secondary|upper basic/i],
+  ['Upper secondary', '#AE481B', /upper secondary/i],
+  ['University', '#71438C', /university/i],
+  ['Master', '#147F9C', /master/i],
+  ['Doctorate', '#A82D64', /doctor/i],
+];
 
 const obs = (dataset, period, indicators) => ({ dataset, period, indicators: [indicators].flat() });
 const pair = (level, dataset, before, after, indicators, note, flag = 'Comparable') => [
@@ -86,7 +96,7 @@ const selections = new Map([
 const method = [
   'The windows use school years around each reform or programme. Multi-year programmes use a later implementation year when indicated.',
   'Annualized change = (after ÷ before)^(1 ÷ years) − 1. Years are measured between school-year ends or the reported year-end dates.',
-  'Comparable means the source and enrollment definition align. Qualified means a source, timing, scope or contextual caveat applies.',
+  'Ranks compare annualized rates within each level. Previous rank includes Qualified rows. Filtered rank uses Comparable rows only.',
   'Coverage break or Data gap leaves both changes blank. Annualization compares growth over time. Coverage and timing caveats still apply.',
 ];
 
@@ -123,7 +133,7 @@ function readObservation(input, datasets, sources) {
 export function prepareReformComparisons(sourceDatasets, sources) {
   const datasets = new Map(sourceDatasets.map(data => [data.id, data]));
   assert.deepEqual([...selections.keys()], reforms.map(({ year }) => year));
-  return reforms.map(({ year, label, name }) => ({
+  const comparisons = reforms.map(({ year, label, name }) => ({
     label, name,
     rows: selections.get(year).map(([level, previous, following, flag, note]) => {
       const before = readObservation(previous, datasets, sources);
@@ -135,16 +145,25 @@ export function prepareReformComparisons(sourceDatasets, sources) {
       const change = calculate ? after.total - before.total : null;
       const percent = calculate ? change / before.total : null;
       const annualized = calculate ? (after.total / before.total) ** (1 / years) - 1 : null;
-      return { level, before, after, years, flag, note, change, percent, annualized };
+      const rankLevel = rankingLevels.find(([, , pattern]) => pattern.test(level))?.[0] ?? 'Licence and Master';
+      return { level, before, after, years, flag, note, change, percent, annualized, rankLevel };
     }),
   }));
+  const measured = comparisons.flatMap(({ rows }) => rows.filter(row => row.annualized !== null));
+  const rank = (row, peers) => 1 + peers.filter(peer => peer.rankLevel === row.rankLevel && peer.annualized > row.annualized).length;
+  const eligible = measured.filter(row => row.flag === 'Comparable');
+  for (const row of measured) {
+    row.previousRank = rank(row, measured);
+    if (row.flag === 'Comparable') row.filteredRank = rank(row, eligible);
+  }
+  return comparisons;
 }
 
 export function writeReformComparisons(sheet, comparisons) {
   const font = { name: 'Helvetica Neue', size: 10, color: '#173443' };
   sheet.showGridLines = false;
   sheet.tabColor = '#00695F';
-  [2, 11, 28, 31, 15, 13, 15, 13, 13, 13, 9, 14, 18, 52, 25, 25].forEach((width, index) => {
+  [2, 11, 28, 31, 15, 13, 15, 13, 13, 13, 9, 14, 18, 52, 25, 25, 27, 15, 15].forEach((width, index) => {
     sheet.getCell(0, index).format.columnWidth = width;
   });
   const banner = (row, message, style) => {
@@ -156,27 +175,30 @@ export function writeReformComparisons(sheet, comparisons) {
   banner(2, 'Enrollment before and after major reforms', { font: { ...font, size: 18, bold: true }, rowHeight: 30 });
   banner(3, 'Morocco · The 13 reforms marked on the 1912–2025 comparison graph', { font: { ...font, size: 11 }, rowHeight: 23 });
   method.forEach((message, index) => banner(index + 4, message, { font, rowHeight: 19 }));
-  const headers = ['Reform date', 'Reform', 'Enrollment measure', 'Before period', 'Before', 'After period', 'After', 'Change', 'Total change %', 'Years', 'Annualized %', 'Comparability', 'Coverage and timing notes', 'Before source ID(s)', 'After source ID(s)'];
+  const headers = ['Reform date', 'Reform', 'Enrollment measure', 'Before period', 'Before', 'After period', 'After', 'Change', 'Total change %', 'Years', 'Annualized %', 'Comparability', 'Coverage and timing notes', 'Before source ID(s)', 'After source ID(s)', 'Ranking level', 'Previous rank', 'Filtered rank'];
   const heading = sheet.getRangeByIndexes(firstRow - 2, 1, 1, headers.length);
   heading.values = [headers];
   heading.format = { fill: '#E6F1EF', font: { ...font, bold: true }, rowHeight: 26, verticalAlignment: 'center' };
   const rows = comparisons.flatMap(({ label, name, rows }) => rows.map(row => ({ label, name, ...row })));
-  rows.forEach(({ label, name, level, before, after, years, flag, note, change }, index) => {
+  const end = firstRow + rows.length - 1;
+  rows.forEach(({ label, name, level, before, after, years, flag, note, change, rankLevel }, index) => {
     const row = firstRow + index;
     const range = sheet.getRangeByIndexes(row - 1, 1, 1, headers.length);
-    range.values = [[label, name, level, before?.period ?? 'Unavailable', null, after?.period ?? 'Unavailable', null, null, null, years, null, flag, note, before?.ids ?? null, after?.ids ?? null]];
+    range.values = [[label, name, level, before?.period ?? 'Unavailable', null, after?.period ?? 'Unavailable', null, null, null, years, null, flag, note, before?.ids ?? null, after?.ids ?? null, rankLevel, null, null]];
     range.format = { font, fill: index % 2 === 0 ? '#F2F6F5' : '#FFFFFF', wrapText: true, verticalAlignment: 'center', rowHeight: 54 };
     if (before) sheet.getRange(`F${row}`).formulas = [[before.formula]];
     if (after) sheet.getRange(`H${row}`).formulas = [[after.formula]];
     if (change !== null) {
       sheet.getRange(`I${row}:J${row}`).formulas = [[`=H${row}-F${row}`, `=I${row}/F${row}`]];
       sheet.getRange(`${annualizedChangeColumn}${row}`).formulas = [[`=(H${row}/F${row})^(1/K${row})-1`]];
+      const peers = `$Q$${firstRow}:$Q$${end},Q${row},$L$${firstRow}:$L$${end},">"&L${row},$M$${firstRow}:$M$${end}`;
+      sheet.getRange(`R${row}`).formulas = [[`=1+COUNTIFS(${peers},"Comparable")+COUNTIFS(${peers},"Qualified")`]];
+      if (flag === 'Comparable') sheet.getRange(`S${row}`).formulas = [[`=1+COUNTIFS(${peers},"Comparable")`]];
     }
     if (flag !== 'Comparable') sheet.getRange(`M${row}`).format.fill = flag === 'Qualified' ? '#F5EDD5' : '#F4DCD5';
   });
-  const end = firstRow + rows.length - 1;
   for (const col of ['F', 'H', 'I']) sheet.getRange(`${col}${firstRow}:${col}${end}`).setNumberFormat('#,##0');
-  for (const col of ['B', 'E', 'G', 'K', 'M']) sheet.getRange(`${col}${firstRow}:${col}${end}`).format.horizontalAlignment = 'center';
+  for (const col of ['B', 'E', 'G', 'K', 'M', 'R', 'S']) sheet.getRange(`${col}${firstRow}:${col}${end}`).format.horizontalAlignment = 'center';
   rows.forEach(({ before, after, change }, index) => {
     const row = firstRow + index;
     if (before?.rounded) sheet.getRange(`F${row}`).setNumberFormat('"≈"#,##0');
@@ -193,11 +215,13 @@ export function writeReformComparisons(sheet, comparisons) {
 
 export function verifyReformComparisons(sheet, rows) {
   const values = sheet.getRangeByIndexes(firstRow - 1, 5, rows.length, 8).values;
-  rows.forEach(({ before, after, years, change, percent, annualized, flag }, index) => {
+  const ranks = sheet.getRangeByIndexes(firstRow - 1, 17, rows.length, 2).values;
+  rows.forEach(({ before, after, years, change, percent, annualized, flag, previousRank, filteredRank }, index) => {
     const [actualBefore, , actualAfter, actualChange, actualPercent, actualYears, actualAnnualized, actualFlag] = values[index];
     assert.deepEqual([actualBefore, actualAfter, actualYears, actualChange, actualFlag], [before?.total ?? null, after?.total ?? null, years, change, flag]);
     assert.ok(percent === null ? actualPercent === null : Math.abs(actualPercent - percent) < 1e-12);
     assert.ok(annualized === null ? actualAnnualized === null : Math.abs(actualAnnualized - annualized) < 1e-12);
+    assert.deepEqual(ranks[index], [previousRank ?? null, filteredRank ?? null]);
   });
 }
 
@@ -213,14 +237,14 @@ export function renderReformComparisonNotes(comparisons) {
   };
   const markdown = comparisons.map(({ label, name, rows }) => [
     `## ${label} · ${name}`, '',
-    '| Enrollment measure | Before · count · source ID | After · count · source ID | Years | Total change | Annualized change | Comparability and limits |',
-    '| --- | --- | --- | ---: | ---: | ---: | --- |',
-    ...rows.map(row => `| ${row.level} | ${describe(row.before)} | ${describe(row.after)} | ${row.years ?? '—'} | ${changeText(row)} | ${displayPercent(row.annualized)} | **${row.flag}.** ${row.note} |`),
+    '| Enrollment measure | Before · count · source ID | After · count · source ID | Years | Total change | Annualized change | Previous rank | Filtered rank | Comparability and limits |',
+    '| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |',
+    ...rows.map(row => `| ${row.level} | ${describe(row.before)} | ${describe(row.after)} | ${row.years ?? '—'} | ${changeText(row)} | ${displayPercent(row.annualized)} | ${row.previousRank ?? '—'} | ${row.filteredRank ?? '—'} | **${row.flag}.** ${row.note} |`),
   ].join('\n'));
   return [
     '# Enrollment before and after major reforms', '',
     'These comparisons cover the 13 reforms marked on the [1912–2025 enrollment graph](../outputs/charts/1912-2025/enrollment-all-levels.png). The [Excel workbook](../outputs/initial/MoroccanEducation.xlsx) has linked observations and calculated changes on the **Reform comparisons** worksheet.', '',
-    'The [reform change graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) plots annualized changes and marks rows with coverage breaks or data gaps. The editable chart is on the **Reform change chart** worksheet.', '',
+    'The [reform change graph](../outputs/charts/1912-2025/enrollment-changes-by-reform.png) plots the Comparable rows and marks the Qualified, Coverage break and Data gap rows outside the percentage scale. The editable chart is on the **Reform change chart** worksheet. The [ranked results](reform-change-analysis.md) show how the order changes within each level.', '',
     ...method.flatMap(message => [message, '']),
     'The [source register](../data/sources.json) resolves the source IDs. The [enrollment analysis](enrollment-analysis-1912-2025.md) documents the policy dates. The [comparison builder](../reform-comparisons.mjs) records the selected series and periods.', '',
     markdown.join('\n\n'), '',

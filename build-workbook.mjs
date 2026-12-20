@@ -62,7 +62,7 @@ title(overview, 'Education in Morocco since 1912', 'F');
 overview.tabColor = teal;
 write(overview, 4, 2, [['Open Enrollment comparison to see all levels, reform dates and missing years.']]);
 write(overview, 5, 2, [['Enrollment and other education indicators by period']]);
-write(overview, 6, 2, [['Open Reform change chart for annualized rates, or Reform comparisons for totals, rates and coverage notes.']]);
+write(overview, 6, 2, [['Open Reform change chart for filtered rankings, or Reform comparisons for all rates and flags.']]);
 overview.getRange('B5').format.font = { bold: true, color: teal, size: 12 };
 header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'Measure', 'Observations']);
 write(overview, 8, 2, datasets.map(({ tab, rows, unit }) => [tab, rows[0][0], rows.at(-1)[0], unit,
@@ -176,7 +176,7 @@ register.freezePanes.freezeRows(5);
 
 const reformComparisons = prepareReformComparisons(datasets, sources);
 const comparisonRows = writeReformComparisons(reformSheet, reformComparisons);
-const { seriesCount, pointCount, unmeasuredCount } = writeReformChangeChart(reformChartSheet, reformComparisons);
+const { seriesCount, pointCount, rankedCount, unmeasuredCount } = writeReformChangeChart(reformChartSheet, reformComparisons);
 const csv = (value) => typeof value === 'number' ? String(value) : `"${String(value).replaceAll('"', '""')}"`;
 await fs.writeFile(new URL('data/observations.csv', import.meta.url), [fieldNames, ...records].map(row => row.map(csv).join(',')).join('\n') + '\n');
 const outputDirectory = new URL('outputs/initial/', import.meta.url);
@@ -189,6 +189,7 @@ const reopened = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToP
 assert.equal(reopened.worksheets.items.length, 6 + datasets.length + longRunCharts.length);
 verifyReformComparisons(reopened.worksheets.getItem(reformComparisonSheet), comparisonRows);
 assert.equal(pointCount, comparisonRows.length);
+assert.equal(rankedCount, comparisonRows.filter(row => row.flag === 'Comparable').length);
 assert.equal(unmeasuredCount, comparisonRows.filter(row => row.change === null).length);
 const reformChart = reopened.worksheets.getItem(reformChartExport[0]).charts.items[0];
 assert.equal(reformChart.series.items.length, seriesCount);
@@ -216,7 +217,7 @@ for (const { tab, rows, series } of datasets) {
 assert.equal(reopened.worksheets.getItem('Observations').getUsedRange(true).values.length, records.length + 1);
 await fs.writeFile(new URL('context/reform-comparisons-1912-2025.md', import.meta.url), renderReformComparisonNotes(reformComparisons));
 if (process.env.MOROCCAN_EDUCATION_PREVIEW) {
-  const preview = await reopened.render({ sheetName: reformComparisonSheet, range: 'A1:P13', scale: 1, format: 'png', headers: false });
+  const preview = await reopened.render({ sheetName: reformComparisonSheet, range: 'A1:S13', scale: 1, format: 'png', headers: false });
   await fs.writeFile(`${process.env.MOROCCAN_EDUCATION_PREVIEW}/Reform comparisons.png`, new Uint8Array(await preview.arrayBuffer()));
   for (const name of ['Schools 2000–25', 'Universities 2000–25', 'Doctorate 2000–18', 'Master and doctorate 2018–25']) {
     const periodPreview = await reopened.render({ sheetName: name, range: 'A1:N24', scale: 1, format: 'png' });
