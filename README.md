@@ -2,6 +2,16 @@
 
 This project tracks how Morocco’s education system, access to schooling and educational outcomes have changed from primary school through the university doctorate. It combines a chronology of institutional changes with quantitative series from archives and statistical publications.
 
+## Report
+
+The report synthesizes the 1912–2025 study, with 23 figures on enrollment, school progression, dropout, repetition and reform comparisons. It opens with the study objectives and national and international context, and closes with conclusions and recommendations.
+
+| Language | Word | PDF |
+| --- | --- | --- |
+| English | [DOCX](outputs/report/Education-in-Morocco-1912-2025-EN.docx) | [PDF](outputs/report/Education-in-Morocco-1912-2025-EN.pdf) |
+| Français | [DOCX](outputs/report/Education-au-Maroc-1912-2025-FR.docx) | [PDF](outputs/report/Education-au-Maroc-1912-2025-FR.pdf) |
+| العربية | [DOCX](outputs/report/Education-in-Morocco-1912-2025-AR.docx) | [PDF](outputs/report/Education-in-Morocco-1912-2025-AR.pdf) |
+
 ## Data and workbook
 
 - [Excel workbook](outputs/initial/MoroccanEducation.xlsx) contains editable charts, the underlying observations, a source register and a short chronology.
@@ -75,3 +85,5 @@ Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-P
 Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The builder reads the source data and chronology, writes the long-format CSV and reform comparison tables, and recreates the Excel workbook and its charts.
 
 Run `node export-enrollment-charts.mjs` to export the 1912–2025, 2000–2025 and secondary progression graphs from the saved workbook as PNG files.
+
+Run `python report/build_report.py` with `python-docx` and `Pillow` to rebuild the three Word editions from the report text and project charts.
