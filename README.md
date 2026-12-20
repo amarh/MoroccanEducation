@@ -6,6 +6,8 @@ This project tracks how Morocco’s education system, access to schooling and ed
 
 The report synthesizes the 1912–2025 study, with 23 figures on enrollment, school progression, dropout, repetition and reform comparisons. It opens with the study objectives and national and international context, and closes with conclusions and recommendations.
 
+The French and Arabic editions include localized chart titles, axes, legends and coverage notes. The full-size charts are available in [French](outputs/report/charts/fr) and [Arabic](outputs/report/charts/ar).
+
 | Language | Word | PDF |
 | --- | --- | --- |
 | English | [DOCX](outputs/report/Education-in-Morocco-1912-2025-EN.docx) | [PDF](outputs/report/Education-in-Morocco-1912-2025-EN.pdf) |
@@ -87,3 +89,5 @@ Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The b
 Run `node export-enrollment-charts.mjs` to export the 1912–2025, 2000–2025 and secondary progression graphs from the saved workbook as PNG files.
 
 Run `python report/build_report.py` with `python-docx` and `Pillow` to rebuild the three Word editions from the report text and project charts.
+
+Run `node report/localize_charts.mjs` with `@oai/artifact-tool`, Playwright and Chromium to regenerate the French and Arabic figures from the source workbook. Set `CHART_CHROMIUM` to the browser executable path if using a local Chromium-based browser.

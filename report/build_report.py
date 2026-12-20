@@ -235,7 +235,9 @@ def build(language):
             image_number += 1
             numbers.append(key)
             folder, name = FIGURE[key]
-            chart = Path('outputs/charts') / folder / (name + '.png')
+            chart_directory = (Path('outputs/charts') / folder if language == 'en'
+                               else Path('outputs/report/charts') / language)
+            chart = chart_directory / (name + '.png')
             p = doc.add_paragraph(style='Caption')
             p.add_run(f'{figure_label} {image_number}. ').bold = True
             p.add_run(caption + ' ')
