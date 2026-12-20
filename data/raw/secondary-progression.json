@@ -1,0 +1,84 @@
+[
+  {
+    "id": "secondary-transition", "tab": "Secondary transition", "title": "Transition into upper secondary", "unit": "%",
+    "source": "HCP2026-TRANSITION",
+    "note": "New upper-secondary common-core entrants relative to prior-year grade 9 enrollment. Urban and rural follow the published milieu classification.",
+    "revised": [2018, 2019, 2020, 2023, 2024],
+    "series": [["Urban boys","Urbain / Garçons"],["Urban girls","Urbain / Filles"],["Urban total","Urbain / Total"],
+      ["Rural boys","Rural / Garçons"],["Rural girls","Rural / Filles"],["Rural total","Rural / Total"],
+      ["National boys","National / Garçons"],["National girls","National / Filles"],["National total","National / Total"]],
+    "rows": [
+      ["2009–10",53.5,61.9,57.5,25.1,33.1,27.9,46.2,57.1,51.1],
+      ["2015–16",54.4,64.9,59.3,28.0,38.1,31.7,45.9,58.7,51.5],
+      ["2017–18",51.7,60.8,56.3,45.6,58.6,51.3,49.5,60.1,54.6],
+      ["2018–19",59.6,68.2,64.0,52.2,63.7,57.5,56.9,66.8,61.8],
+      ["2019–20",83.3,88.7,86.1,74.3,82.1,78.0,79.9,86.5,83.2],
+      ["2022–23",65.8,74.0,70.0,58.9,70.2,64.4,63.1,72.6,67.9],
+      ["2023–24",74.1,80.4,77.3,66.1,77.5,71.8,70.9,79.3,75.2]
+    ]
+  },
+  {
+    "id": "upper-secondary-net", "tab": "Upper secondary access", "title": "Upper-secondary net enrollment", "unit": "%",
+    "source": "HCP2026-UPPER-NET",
+    "note": "Pupils of official upper-secondary age enrolled at that level, as a percentage of the corresponding age group. Urban and rural are as published.",
+    "series": [["Urban boys","Urbain / Garçons"],["Urban girls","Urbain / Filles"],["Urban total","Urbain / Total"],
+      ["Rural boys","Rural / Garçons"],["Rural girls","Rural / Filles"],["Rural total","Rural / Total"],
+      ["National boys","National / Garçons"],["National girls","National / Filles"],["National total","National / Total"]],
+    "rows": [
+      ["2009–10",38.9,46.6,42.7,4.8,4.4,4.6,22.3,26.8,24.5],
+      ["2014–15",46.6,52.0,49.2,10.2,9.1,9.7,30.8,33.5,32.2],
+      ["2017–18",43.7,57.4,50.4,9.6,12.5,11.0,28.8,38.2,33.4],
+      ["2018–19",44.9,59.5,52.1,10.3,14.2,12.2,29.9,40.2,34.9],
+      ["2019–20",47.6,62.9,55.1,11.6,16.4,14.0,32.1,43.1,37.5],
+      ["2023–24",57.4,75.9,66.5,19.5,29.7,24.5,41.5,56.7,49.0],
+      ["2024–25",59.7,79.4,69.3,23.8,36.5,30.0,45.2,62.2,53.5]
+    ]
+  },
+  {
+    "id": "secondary-completion", "tab": "Secondary completion", "title": "Secondary completion allowing repetition", "unit": "%",
+    "source": "HCP2026-COMPLETION",
+    "note": "HCP cumulative completion indicators through each cycle, allowing grade repetition. National estimates by sex. No urban/rural breakdown in this table.",
+    "revised": [2018, 2019, 2020, 2023, 2024],
+    "series": [["Lower sec. boys","Primaire et collégial / Garçons"],["Lower sec. girls","Primaire et collégial / Filles"],["Lower sec. total","Primaire et collégial / Total"],
+      ["Upper sec. boys","Primaire et collégial et qualifiant / Garçons"],["Upper sec. girls","Primaire et collégial et qualifiant / Filles"],["Upper sec. total","Primaire et collégial et qualifiant / Total"]],
+    "rows": [
+      ["2009–10",53.3,59.9,56.7,22.1,34.4,27.8],["2014–15",57.6,62.2,60.4,23.7,37.2,30.0],
+      ["2017–18",46.4,65.0,55.6,21.6,43.4,31.3],["2018–19",52.0,70.9,61.4,27.9,52.0,39.0],
+      ["2019–20",56.8,68.4,62.6,39.6,56.3,47.8],["2022–23",60.9,78.9,69.9,36.4,62.9,49.0],
+      ["2023–24",66.0,79.9,73.0,46.3,66.5,56.3]
+    ]
+  },
+  {
+    "id": "secondary-modeled-path", "tab": "Modeled pathway to bac", "title": "Modeled progression to the baccalaureate", "unit": "%",
+    "source": "CSE-ATLAS-PATHWAY",
+    "note": "Per 100 first-year public primary entrants, using each year’s school flow rates and allowing repetition. Synthetic cohorts. No breakdown by sex or urban/rural.",
+    "series": [["Finish lower secondary","Collège"],["Finish upper secondary","Lycée"],["Obtain baccalaureate","Bac"]],
+    "rows": [
+      ["1999–2000",45,17,13],["2000–01",48,21,15],["2001–02",44,22,16],["2002–03",42,20,13],
+      ["2003–04",42,20,13],["2004–05",45,22,12],["2005–06",47,23,13],["2006–07",48,24,12],
+      ["2007–08",52,26,12],["2008–09",57,30,15],["2009–10",65,36,20],["2010–11",65,38,24],["2011–12",71,42,29]
+    ]
+  },
+  {
+    "id": "baccalaureate-hcp-rates", "tab": "Bac pass rates by sex", "title": "Baccalaureate pass rates by sex", "unit": "%",
+    "source": "HCP2026-BAC",
+    "note": "HCP all-branch rates for exam candidates as published. No urban/rural split. The 2025 ministry release separates school and independent candidates.",
+    "series": [["Boys","Ensemble / Garçons"],["Girls","Ensemble / Filles"],["Total","Ensemble / Total"]],
+    "rows": [[2010,45.4,50.8,48.1],[2015,52.1,59.9,55.7],[2019,67.7,76.7,72.2],[2020,70.2,77.3,73.7],
+      [2022,66.6,74.8,70.8],[2023,64.6,72.8,69.0],[2024,75.7,82.7,79.4]]
+  },
+  {
+    "id": "baccalaureate-final-recent", "tab": "Bac by candidate status", "title": "Baccalaureate results by candidate status", "unit": "%",
+    "source": "MEN2025-BAC-FINAL",
+    "note": "Final results after the ordinary and resit sessions. The release gives totals by candidate status, without a sex or urban/rural breakdown.",
+    "series": [["School candidates","المترشحين الممدرسين"],["Independent candidates","المترشحين الأحرار"]],
+    "rows": [[2024,84.1,57.6],[2025,83.3,55.1]]
+  },
+  {
+    "id": "baccalaureate-ordinary-2025", "tab": "Bac ordinary session 2025", "title": "2025 baccalaureate ordinary session", "unit": "%",
+    "source": "MEN2025-BAC-ORDINARY",
+    "note": "Pass rates among school candidates in the ordinary session only. No urban/rural split. See Bac by candidate status for final rates after the resit.",
+    "series": [["Boys","Candidats garçons"],["Girls","Filles"],["Total","Candidats scolarisés"]],
+    "rows": [[2025,61.81,71.3,66.8]]
+  }
+]

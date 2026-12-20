@@ -39,6 +39,8 @@ The [long-run chart notes](context/enrollment-1912-2025.md) explain how the seri
 
 ## Enrollment graphs, 2000–2025
 
+The [secondary progression study](context/secondary-progression.md) compares transition into upper secondary, net enrollment, completion, and the baccalaureate. It includes sex and urban–rural breakdowns where the sources support them, six editable workbook charts and standalone graphs with missing years marked.
+
 - [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
 - [Public university enrollment](outputs/charts/2000-2025/public-university-enrollment.png) and [first-time entrants](outputs/charts/2000-2025/public-university-enrollment-and-entrants.png)
 - [Higher education across sectors, selected years](outputs/charts/2000-2025/higher-education-benchmarks.png)
@@ -62,4 +64,4 @@ Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-P
 
 Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The builder reads the source data and chronology, writes the long-format CSV and reform comparison tables, and recreates the Excel workbook and its charts.
 
-Run `node export-enrollment-charts.mjs` to export both the 1912–2025 and 2000–2025 enrollment graphs from the saved workbook as PNG files.
+Run `node export-enrollment-charts.mjs` to export the 1912–2025, 2000–2025 and secondary progression graphs from the saved workbook as PNG files.
