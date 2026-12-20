@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ministry-cycle-dropout", "tab": "Ministry cycle dropout rates",
+    "title": "National cycle dropout in the Ministry grade-flow tables", "unit": "%", "source": "MEN2024-LOWER-FLOW", "tableOnly": true,
+    "note": "Published TOTAL rows from the same tables that give grade 9 and bac year 2 flows.",
+    "series": [["Lower boys","Collégial / TOTAL / Garçons"],["Lower girls","Collégial / TOTAL / Filles"],["Lower total","Collégial / TOTAL / Total"],
+      ["Upper boys","Qualifiant / TOTAL / Garçons","MEN2024-UPPER-FLOW"],["Upper girls","Qualifiant / TOTAL / Filles","MEN2024-UPPER-FLOW"],
+      ["Upper total","Qualifiant / TOTAL / Total","MEN2024-UPPER-FLOW"]],
+    "rows": [
+      ["2016–17",14.2,9.4,12.0,11.6,8.7,10.1],["2017–18",14.3,9.6,12.1,10.4,7.3,8.8],
+      ["2018–19",12.4,8.0,10.4,9.0,5.9,7.4],["2019–20",11.8,7.4,9.7,9.0,5.9,7.4],
+      ["2020–21",9.2,5.0,7.2,5.9,3.8,4.8],["2021–22",12.8,7.5,10.3,9.1,5.5,7.2],
+      ["2022–23",10.6,6.1,8.5,9.5,5.6,7.4]
+    ]
+  },
+  {
+    "id": "ministry-cycle-repetition", "tab": "Ministry cycle repeat rates",
+    "title": "National cycle repetition in the Ministry grade-flow tables", "unit": "%", "source": "MEN2024-LOWER-FLOW", "tableOnly": true,
+    "note": "Published TOTAL rows from the same tables that give grade 9 and bac year 2 flows.",
+    "series": [["Lower boys","Collégial / TOTAL / Garçons"],["Lower girls","Collégial / TOTAL / Filles"],["Lower total","Collégial / TOTAL / Total"],
+      ["Upper boys","Qualifiant / TOTAL / Garçons","MEN2024-UPPER-FLOW"],["Upper girls","Qualifiant / TOTAL / Filles","MEN2024-UPPER-FLOW"],
+      ["Upper total","Qualifiant / TOTAL / Total","MEN2024-UPPER-FLOW"]],
+    "rows": [
+      ["2016–17",27.5,17.1,22.8,17.9,10.9,14.4],["2017–18",27.8,17.3,22.9,15.9,9.3,12.6],
+      ["2018–19",25.8,14.9,20.7,14.5,7.2,10.8],["2019–20",15.6,6.8,11.5,10.9,5.7,8.2],
+      ["2020–21",32.2,16.6,24.9,14.2,6.5,10.2],["2021–22",28.0,16.7,22.7,14.3,7.7,10.8],
+      ["2022–23",23.4,13.1,18.5,15.4,9.3,12.1]
+    ]
+  }
+]

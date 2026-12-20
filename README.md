@@ -49,7 +49,7 @@ The [Roadmap grade follow-up](context/roadmap-grade-followup.md) adds a 2024 gra
 
 The [Roadmap cycle rankings](context/roadmap-cycle-rankings.md) compare lower- and upper-secondary dropout and repetition using the HCP series through 2023–24. They include rankings by sex, missing baseline and endpoint flags, and a check excluding the COVID-overlap window.
 
-The [Roadmap cycle and grade comparison](context/roadmap-cycle-vs-grade.md) puts those rankings side by side by sex and compares each with the Framework Law alone. The workbook and graphs show the different observation windows and coverage gaps.
+The [Roadmap cycle and grade comparison](context/roadmap-cycle-vs-grade.md) puts both rankings side by side by sex and retests them for the common 2021–22 to 2022–23 window. The workbook and graphs show the earlier comparison, the matched years and coverage gaps.
 
 - [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
 - [Public university enrollment](outputs/charts/2000-2025/public-university-enrollment.png) and [first-time entrants](outputs/charts/2000-2025/public-university-enrollment-and-entrants.png)
