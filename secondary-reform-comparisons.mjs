@@ -95,6 +95,12 @@ export function prepareSecondaryReformComparisons(datasets) {
       }
     }
   }
+  for (const row of rows) {
+    const [before, after] = row.periods.map(plotYear);
+    row.years = after - before;
+    assert.ok(row.years > 0, row.periods.join(' → '));
+    row.annual = row.delta === null ? null : row.delta / row.years;
+  }
   return rows.sort((a, b) => a.year - b.year || a.scope.localeCompare(b.scope) ||
     outcomes.indexOf(a.outcome) - outcomes.indexOf(b.outcome) || a.level.localeCompare(b.level));
 }
@@ -140,12 +146,16 @@ function writeChart(sheet, chartIndex, rows) {
   const levels = oriental ? cycles : grades;
   const groups = oriental ? settingGroups.slice(0, 2) : ['Total', 'Girls', 'Boys'];
   const levelsAndGroups = levels.flatMap(level => groups.map(group => [level, group]));
-  const labels = oriental ? levels : shortLabels;
+  const labels = oriental ? levels : shortLabels.map((label, index) => {
+    const years = rows.find(row => row.year === relevantYears[index] && row.scope === 'National grades').years;
+    return label + ' (' + years + ' yr)';
+  });
   const chartNote = oriental
-    ? '2021–22 to 2022–23 · HCP regional yearbooks · Urban and rural rates'
-    : 'National grade rates · Change from the before rate to the after rate in percentage points';
+    ? '2021–22 to 2022–23 · Percentage-point change per school year · HCP regional yearbooks'
+    : 'National grade rates · Percentage-point change per school year · Window length in parentheses';
   formatSheet(sheet, [2, ...Array(15).fill(13), 2],
-    oriental ? 'School dropout during early Roadmap rollout in Oriental' : outcome + ' in grade 9 and bac year 2 around reforms',
+    oriental ? 'Annualized dropout change in Oriental during early Roadmap rollout' :
+      'Annualized ' + outcome.toLowerCase() + ' change in grade 9 and bac year 2',
     chartNote);
   const notes = oriental ? [
     'The yearbooks give urban and rural rates for each whole cycle. Grade-level and sex breakdowns are missing.',
@@ -156,7 +166,7 @@ function writeChart(sheet, chartIndex, rows) {
     chartIndex === 1 ? 'Blank bars mark gaps. Grade repetition is missing for 2015. Sex splits are also missing for 1999.' :
       'Blank bars mark gaps. Grade dropout by sex is missing for 1999 and 2015.',
     'No matched national grade pairs by urban or rural setting. The 2019 endpoint overlaps COVID-19 and 2022 measures early rollout.',
-    'Other markers with no grade comparison   1957, 1963, 1985, 1990–91, 1997, 2000, 2003 and 2008.',
+    'Grade comparison unavailable   1957, 1963, 1985, 1990–91, 1997, 2000, 2003 and 2008.',
     'See Secondary reform coverage for the reasons and Secondary reform comparisons for rates, windows and source IDs.',
   ];
   notes.forEach((note, index) => {
@@ -174,10 +184,10 @@ function writeChart(sheet, chartIndex, rows) {
     return series.map(([level, group], col) => {
       const match = rows.findIndex(row => row.scope === (oriental ? 'Oriental cycles' : 'National grades') &&
         row.year === (oriental ? 2022 : relevantYears[index]) && row.level === (level ?? label) &&
-        row.group === group && row.outcome === outcome && row.delta !== null);
+        row.group === group && row.outcome === outcome && row.annual !== null);
       if (match < 0) return null;
-      sheet.getCell(dataStart + index - 1, col + 2).formulas = [['=' + ref(flowComparisonSheet, '$K$' + (match + 7))]];
-      return rows[match].delta;
+      sheet.getCell(dataStart + index - 1, col + 2).formulas = [['=' + ref(flowComparisonSheet, '$M$' + (match + 7))]];
+      return rows[match].annual;
     });
   });
   const dataEnd = dataStart + labels.length - 1;
@@ -191,8 +201,9 @@ function writeChart(sheet, chartIndex, rows) {
   chart.legend = { position: 'top', textStyle: { typeface: font, fontSize: 11 } };
   chart.xAxis = { axisType: 'textAxis', tickLabelPosition: 'low', majorGridlines: null,
     textStyle: { typeface: font, fontSize: 10 } };
-  chart.yAxis = { min: oriental ? -1.5 : -25, max: oriental ? 0.5 : 5, majorUnit: oriental ? 0.5 : 5,
-    numberFormatCode: oriental ? '0.0" pp"' : '0" pp"', numberFormatSourceLinked: false,
+  const [min, max, majorUnit] = oriental ? [-1.5, 0.5, 0.5] : chartIndex === 0 ? [-5, 2, 1] : [-20, 5, 5];
+  chart.yAxis = { min, max, majorUnit,
+    numberFormatCode: oriental ? '0.0" pp/yr"' : '0" pp/yr"', numberFormatSourceLinked: false,
     majorGridlines: { fill: '#DFE7E7', width: 1 }, textStyle: { typeface: font, fontSize: 10 } };
   const colors = oriental ? ['#255A91', '#B0472E'] : ['#12566D', '#24819C', '#64A7B9', '#9A412D', '#C56945', '#E4A166'];
   series.forEach(([level, group], index) => {
@@ -207,25 +218,35 @@ function writeChart(sheet, chartIndex, rows) {
 
 export function writeSecondaryReformComparisons(workbook, rows) {
   const sheet = workbook.worksheets.getItem(flowComparisonSheet);
-  formatSheet(sheet, [2, 12, 20, 14, 22, 12, 14, 12, 14, 12, 13, 25, 67, 44], 'Secondary dropout and repetition around reforms',
-    'Change is the after rate minus the before rate, in percentage points. See Secondary reform coverage for unmeasured markers.');
-  header(sheet, 6, ['Reform', 'Scope', 'Outcome', 'Grade or cycle', 'Group', 'Before', 'Before %', 'After', 'After %', 'Change pp', 'Flag', 'Coverage or timing note', 'Source IDs']);
-  const grid = sheet.getRangeByIndexes(6, 1, rows.length, 13);
+  formatSheet(sheet, [2, 12, 20, 14, 22, 12, 14, 12, 14, 12, 13, 11, 17, 25, 67, 44],
+    'Annualized dropout and repetition changes around reforms',
+    'Annualized change equals the after rate minus the before rate, divided by the elapsed school years.');
+  sheet.getRange('B4').values = [['See Secondary reform coverage for unmeasured markers. Blank change cells indicate missing comparisons.']];
+  header(sheet, 6, ['Reform', 'Scope', 'Outcome', 'Grade or cycle', 'Group', 'Before', 'Before %', 'After', 'After %',
+    'Change pp', 'Years', 'Change pp / year', 'Flag', 'Coverage or timing note', 'Source IDs']);
+  const grid = sheet.getRangeByIndexes(6, 1, rows.length, 15);
   grid.values = rows.map(row => [row.year, row.scope, row.outcome, row.level, row.group, row.periods[0], null,
-    row.periods[1], null, null, row.flag, row.note, [...new Set(row.points.map(point => point.source))].join(' / ') || null]);
+    row.periods[1], null, null, null, null, row.flag, row.note,
+    [...new Set(row.points.map(point => point.source))].join(' / ') || null]);
   grid.format.rowHeight = 31;
   grid.format.verticalAlignment = 'center';
-  sheet.getRange('M7:M' + (rows.length + 6)).format.wrapText = true;
+  sheet.getRange('O7:O' + (rows.length + 6)).format.wrapText = true;
+  const annualColumn = sheet.getRange('M7:M' + (rows.length + 6));
+  annualColumn.setNumberFormat('0.00');
+  annualColumn.format.fill = '#E6F1EF';
   rows.forEach((row, index) => {
     const n = index + 7;
+    // Both period labels use the same convention, so their first four digits give the elapsed years.
+    sheet.getRange('L' + n).formulas = [['=VALUE(LEFT(I' + n + ',4))-VALUE(LEFT(G' + n + ',4))']];
     if (row.delta !== null) {
       for (const [column, formula] of [['H', '=' + row.points[0].cell], ['J', '=' + row.points[1].cell],
         ['K', '=ROUND(J' + n + '-H' + n + ',2)']]) {
         sheet.getRange(column + n).formulas = [[formula]];
         sheet.getRange(column + n).setNumberFormat(row.scope === 'Oriental cycles' ? '0.00' : '0.0');
       }
+      sheet.getRange('M' + n).formulas = [['=K' + n + '/L' + n]];
     }
-    if (row.flag !== 'Matched series') sheet.getRange('L' + n).format.fill = row.flag === 'Gap' ? '#EDF0F1' : '#FAEACB';
+    if (row.flag !== 'Matched series') sheet.getRange('N' + n).format.fill = row.flag === 'Gap' ? '#EDF0F1' : '#FAEACB';
   });
   sheet.freezePanes.freezeRows(6);
   writeCoverage(workbook.worksheets.getItem(flowCoverageSheet));
@@ -234,17 +255,26 @@ export function writeSecondaryReformComparisons(workbook, rows) {
 
 export function verifySecondaryReformComparisons(workbook, rows, chartValues) {
   const sheet = workbook.worksheets.getItem(flowComparisonSheet);
-  rows.forEach(({ points, delta }, index) => {
-    for (const [column, expected] of [['H', points[0]?.rate ?? null], ['J', points[1]?.rate ?? null], ['K', delta]]) {
-      assert.equal(sheet.getRange(column + (index + 7)).values[0][0], expected);
+  function verifyValue(actual, expected, location) {
+    if (expected === null) assert.equal(actual, null, location);
+    else assert.ok(typeof actual === 'number' && Math.abs(actual - expected) < 1e-10, location);
+  }
+  rows.forEach(({ points, delta, years, annual, flag }, index) => {
+    const n = index + 7;
+    for (const [column, expected] of [
+      ['H', points[0]?.rate ?? null], ['J', points[1]?.rate ?? null], ['K', delta], ['L', years], ['M', annual],
+    ]) {
+      verifyValue(sheet.getRange(column + n).values[0][0], expected, column + n);
     }
+    assert.equal(sheet.getRange('N' + n).values[0][0], flag);
   });
   assert.equal(workbook.worksheets.getItem(flowCoverageSheet).getRange('B6:B18').values.length, reforms.length);
   flowReformExports.forEach(([name], index) => {
     const chartSheet = workbook.worksheets.getItem(name);
     assert.equal(chartSheet.charts.items.length, 1);
     assert.equal(chartSheet.charts.items[0].displayBlanksAs, 'gap');
-    assert.deepEqual(chartSheet.getRangeByIndexes(41, 2, chartValues[index].length, chartValues[index][0].length).values,
-      chartValues[index], name);
+    const expected = chartValues[index];
+    const actual = chartSheet.getRangeByIndexes(41, 2, expected.length, expected[0].length).values;
+    expected.forEach((row, r) => row.forEach((value, c) => verifyValue(actual[r][c], value, name + ' ' + r + ',' + c)));
   });
 }

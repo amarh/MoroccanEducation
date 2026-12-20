@@ -1,18 +1,26 @@
 # Secondary dropout and repetition around education reforms
 
-The comparison follows grade 9 (third year of collège) and bac year 2 (the final year of upper secondary). Five of the 13 reform markers have a pair of grade observations for at least one outcome. The workbook’s **Secondary reform comparisons** sheet gives both rates, the change, source IDs and timing flags. **Secondary reform coverage** records the gaps for all 13 markers.
+The comparison follows grade 9 (third year of collège) and bac year 2 (the final year of upper secondary). Five of the 13 reform markers have a pair of grade observations for at least one outcome. The workbook’s **Secondary reform comparisons** sheet gives both rates, elapsed school years, total and annualized changes, source IDs and timing flags. **Secondary reform coverage** records the gaps for all 13 markers.
 
 ## National grade totals
 
-Changes are in percentage points. Each pair comes from the same publication and statistical series. Chart positions show reform dates, and the table gives the observation windows.
+Annualized changes are in percentage points per school year. Subtract the before rate from the after rate, then divide by the elapsed years. For example, 2008–09 to 2011–12 spans three years, so a 4.0-point drop equals 1.33 points per year. These averages describe the pace between the endpoints. Each pair comes from the same publication and statistical series.
 
-| Reform | Before → after | Grade 9 dropout | Grade 9 repetition | Bac year 2 dropout | Bac year 2 repetition |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 1999 National Charter | 1999–00 → 2000–01 | −1.6 | +1.0 | −0.8 | +1.9 |
-| 2009 Emergency Programme | 2008–09 → 2011–12 | −4.0 | +1.9 | −6.0 | −3.8 |
-| 2015 Strategic Vision | 2015 → 2018 | +0.2 | Gap | −9.9 | Gap |
-| 2019 Framework Law | 2018–19 → 2019–20 | −3.6 | −17.9 | −0.8 | −0.9 |
-| 2022 Education Roadmap | 2021–22 → 2022–23 | −2.5 | −6.3 | +1.3 | +3.4 |
+| Reform | Before → after | Years | Grade 9 dropout | Grade 9 repetition | Bac year 2 dropout | Bac year 2 repetition |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1999 National Charter | 1999–00 → 2000–01 | 1 | −1.60 | +1.00 | −0.80 | +1.90 |
+| 2009 Emergency Programme | 2008–09 → 2011–12 | 3 | −1.33 | +0.63 | −2.00 | −1.27 |
+| 2015 Strategic Vision | 2015 → 2018 | 3 | +0.07 | Gap | −3.30 | Gap |
+| 2019 Framework Law | 2018–19 → 2019–20 | 1 | −3.60 | −17.90 | −0.80 | −0.90 |
+| 2022 Education Roadmap | 2021–22 → 2022–23 | 1 | −2.50 | −6.30 | +1.30 | +3.40 |
+
+The Emergency Programme had the largest total grade 9 dropout decline across the selected windows (4.0 points). On an annual basis, the Framework Law window had the steepest decline (3.60 points per year), including the COVID-19 year, followed by the first Roadmap year (2.50). Bac year 2 dropout declined fastest around the Strategic Vision (3.30 points per year). The Roadmap window still shows declining dropout and repetition in grade 9 alongside increases in both at bac year 2.
+
+For the Emergency Programme, the grade 9 dropout rate fell by 1.57 points per year for boys and 1.03 for girls. Bac year 2 dropout fell by 2.33 points per year for boys and 1.70 for girls. The workbook applies the same calculation to all available sex-specific rates.
+
+## Findings by reform
+
+The figures in the following notes are total changes across each observation window.
 
 - **National Charter.** Dropout fell modestly at both grades while repetition rose. The CSEFRS public-school series uses the school year of adoption as the baseline and the first implementation year as the endpoint. Its grade tables give totals only. [Graphic atlas, tables 16 and 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=36)
 - **Emergency Programme.** Grade 9 dropout declined for boys (−4.7 points) and girls (−3.1), while repetition rose for boys (+2.5) and girls (+1.0). Bac year 2 dropout and repetition both fell for each sex. The dropout decline was 7.0 points for boys and 5.1 for girls. The endpoint is the final programme year. Bac year 2 dropout in 2008–09 is 25.3% in the Ministry monograph and 28.1% in the graphic atlas. Both endpoints here use the monograph. [Ministry monograph, printed pp. 24–25 and 36–37](https://www.scribd.com/document/847942401/Monog2008-13-Partie1) · [Graphic atlas, table 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=37)
@@ -24,12 +32,12 @@ Changes are in percentage points. Each pair comes from the same publication and 
 
 The Oriental regional yearbooks give a matched pair of AREF dropout rates for 2021–22 and 2022–23. The lower-secondary tables specify place of residence. The upper-secondary tables label the split urban or rural without specifying residence or school location.
 
-| Cycle | Urban before → after | Urban change | Rural before → after | Rural change |
+| Cycle | Urban before → after | Urban pp/year | Rural before → after | Rural pp/year |
 | --- | ---: | ---: | ---: | ---: |
 | Lower secondary | 3.74% → 3.44% | −0.30 pp | 4.69% → 4.18% | −0.51 pp |
 | Upper secondary | 2.83% → 3.04% | +0.21 pp | 4.29% → 3.08% | −1.21 pp |
 
-These are cycle rates for one region. The matched tables have no sex split and give dropout only. The national 2012 repetition and 2018 dropout tables are individual public-school benchmarks. Matched grade pairs by setting or by the intersection of sex and setting remain missing. [HCP Oriental 2022, lower secondary](https://www.hcp.ma/file/243280/#page=133) · [HCP Oriental 2022, upper secondary](https://www.hcp.ma/file/243280/#page=142) · [HCP Oriental 2023, lower secondary](https://www.hcp.ma/region-oriental/docs/ASR2020/Annuaire%20Statitistique%20regional_ASR2023%20%282%29.pdf#page=146) · [HCP Oriental 2023, upper secondary](https://www.hcp.ma/region-oriental/docs/ASR2020/Annuaire%20Statitistique%20regional_ASR2023%20%282%29.pdf#page=158)
+The window spans one school year, so the annualized and total changes have the same values. These are cycle rates for one region. The matched tables have no sex split and give dropout only. The national 2012 repetition and 2018 dropout tables are individual public-school benchmarks. Matched grade pairs by setting or by the intersection of sex and setting remain missing. [HCP Oriental 2022, lower secondary](https://www.hcp.ma/region-oriental/docs/AHMesfichiers/ASR2022.pdf#page=133) · [HCP Oriental 2022, upper secondary](https://www.hcp.ma/file/243280/#page=142) · [HCP Oriental 2023, lower secondary](https://www.hcp.ma/region-oriental/docs/ASR2020/Annuaire%20Statitistique%20regional_ASR2023%20%282%29.pdf#page=146) · [HCP Oriental 2023, upper secondary](https://www.hcp.ma/region-oriental/docs/ASR2020/Annuaire%20Statitistique%20regional_ASR2023%20%282%29.pdf#page=158)
 
 ## Coverage and interpretation
 
