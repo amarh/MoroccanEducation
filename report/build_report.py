@@ -229,6 +229,46 @@ def add_statistical_table_index(introduction, language, entries):
         add_index_entry(introduction.insert_paragraph_before(style='TOC 1'), label, anchor)
 
 
+def add_glossary(doc, language):
+    locale = {'en': 0, 'fr': 1, 'ar': 2}[language]
+    title, education, statistics, acronyms, guides = (
+        ('Glossary', 'Education terms', 'Statistical indicators and comparisons', 'Acronyms and institutions', 'Definition guides'),
+        ('Glossaire', 'Termes de l’éducation', 'Indicateurs statistiques et comparaisons', 'Sigles et institutions', 'Guides de référence'),
+        ('المسرد', 'مصطلحات التعليم', 'المؤشرات الإحصائية والمقارنات', 'الاختصارات والمؤسسات', 'مراجع التعريفات'),
+    )[locale]
+    headings = {'education': education, 'statistics': statistics, 'acronyms': acronyms}
+    heading = doc.add_paragraph(title, style='Heading 1')
+    heading.paragraph_format.page_break_before = True
+    group = None
+    for row in (CONTENT / 'glossary.txt').read_text(encoding='utf-8-sig').splitlines():
+        category, *entries = row.split(' | ')
+        assert len(entries) == 6
+        if category != group:
+            doc.add_paragraph(headings[category], style='Heading 2')
+            group = category
+        term, meaning = entries[2*locale:2*locale+2]
+        p = doc.add_paragraph(style='Glossary Entry')
+        run = p.add_run(term + '. ')
+        run.bold = True
+        if language == 'ar':
+            run._r.get_or_add_rPr().append(make_element('bCs'))
+        p.add_run(meaning)
+    references = [
+        (('Moroccan ministry indicator glossary', 'Glossaire des indicateurs du ministère marocain', 'معجم المؤشرات للوزارة المغربية'),
+         SOURCES['transition'][1][1]),
+        (('HCP social indicators', 'Indicateurs sociaux du HCP', 'المؤشرات الاجتماعية للمندوبية السامية للتخطيط'),
+         HCP + '#page=116'),
+        (('UNESCO Institute for Statistics glossary', 'Glossaire de l’Institut de statistique de l’UNESCO', 'مسرد معهد اليونسكو للإحصاء'),
+         'https://databrowser.uis.unesco.org/resources/glossary'),
+    ]
+    p = doc.add_paragraph(style='Glossary Entry')
+    p.add_run(guides + '. ')
+    for i, (labels, url) in enumerate(references):
+        if i:
+            p.add_run(' · ')
+        link(p._p, doc.part, labels[locale], url)
+
+
 def add_bibliography(doc, language):
     title, intro, register, archive, national, international = {
         'en': ('Bibliography', 'The publications below support the report’s historical series, indicators and reform analysis. Table locators and additional sources are available in the ',
@@ -276,7 +316,8 @@ def styles(doc, language):
     for name, size in [('Normal', 12), ('Title', 19), ('Subtitle', 12), ('Heading 1', 15),
                        ('Heading 2', 12), ('Caption', 10), ('Footer', 10), ('Footnote Text', 9),
                        ('TOC 1', 11), ('TOC 2', 11), ('Index Heading', 15), ('Bibliography Entry', 11),
-                       ('Appendix Table Title', 12), ('Appendix Note', 10), ('Appendix Cell', 10)]:
+                       ('Appendix Table Title', 12), ('Appendix Note', 10), ('Appendix Cell', 10),
+                       ('Glossary Entry', 10.5)]:
         if name not in doc.styles:
             doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style = doc.styles[name]
@@ -289,7 +330,7 @@ def styles(doc, language):
             rfonts.attrib.pop(qn('w:' + att), None)
         for att in ['ascii', 'hAnsi', 'eastAsia', 'cs']:
             rfonts.set(qn('w:' + att), 'Times New Roman')
-        rpr.append(make_element('szCs', val=size * 2))
+        rpr.append(make_element('szCs', val=int(size * 2)))
         rpr.append(make_element('lang', val={'fr':'fr-FR', 'en':'en-US', 'ar':'ar-MA'}[language], bidi='ar-MA'))
         if name in ('Title', 'Heading 1', 'Heading 2', 'Index Heading', 'Appendix Table Title'):
             style.font.bold = True
@@ -305,8 +346,8 @@ def styles(doc, language):
             fmt.keep_with_next = True
         if name in ('Title', 'Subtitle'):
             style.font.italic = False
-        if name == 'Bibliography Entry':
-            fmt.space_after = Pt(3)
+        if name in ('Bibliography Entry', 'Glossary Entry'):
+            fmt.space_after = Pt(2 if name == 'Glossary Entry' else 3)
             fmt.line_spacing = 1.0
             fmt.keep_together = True
         if name == 'Appendix Table Title':
@@ -404,6 +445,7 @@ def build(language):
     entries = add_statistical_appendix(doc, language, link, WEB + 'outputs/initial/MoroccanEducation.xlsx', len(numbers))
     assert introduction is not None
     add_statistical_table_index(introduction, language, entries)
+    add_glossary(doc, language)
     add_bibliography(doc, language)
     notes.finish()
     doc.save(OUTPUT / (STEMS[language] + '.docx'))
