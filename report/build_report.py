@@ -14,6 +14,7 @@ from docx.oxml.ns import nsmap, qn
 from docx.shared import Inches, Pt, RGBColor
 from lxml import etree
 from PIL import Image
+from statistical_appendix import add_statistical_appendix
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = 'https://github.com/amarh/MoroccanEducation/blob/main/'
@@ -260,7 +261,8 @@ def styles(doc, language):
     rtl = language == 'ar'
     for name, size in [('Normal', 12), ('Title', 19), ('Subtitle', 12), ('Heading 1', 15),
                        ('Heading 2', 12), ('Caption', 10), ('Footer', 10), ('Footnote Text', 9),
-                       ('TOC 1', 11), ('TOC 2', 11), ('Index Heading', 15), ('Bibliography Entry', 11)]:
+                       ('TOC 1', 11), ('TOC 2', 11), ('Index Heading', 15), ('Bibliography Entry', 11),
+                       ('Appendix Table Title', 12), ('Appendix Note', 10), ('Appendix Cell', 10)]:
         if name not in doc.styles:
             doc.styles.add_style(name, WD_STYLE_TYPE.PARAGRAPH)
         style = doc.styles[name]
@@ -275,7 +277,7 @@ def styles(doc, language):
             rfonts.set(qn('w:' + att), 'Times New Roman')
         rpr.append(make_element('szCs', val=size * 2))
         rpr.append(make_element('lang', val={'fr':'fr-FR', 'en':'en-US', 'ar':'ar-MA'}[language], bidi='ar-MA'))
-        if name in ('Title', 'Heading 1', 'Heading 2', 'Index Heading'):
+        if name in ('Title', 'Heading 1', 'Heading 2', 'Index Heading', 'Appendix Table Title'):
             style.font.bold = True
             rpr.append(make_element('bCs'))
         fmt = style.paragraph_format
@@ -285,7 +287,7 @@ def styles(doc, language):
         fmt.alignment = WD_ALIGN_PARAGRAPH.LEFT
         if rtl and name != 'Footnote Text':
             style.element.get_or_add_pPr().append(make_element('bidi'))
-        if name in ('Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Caption', 'Index Heading'):
+        if name in ('Title', 'Subtitle', 'Heading 1', 'Heading 2', 'Caption', 'Index Heading', 'Appendix Table Title'):
             fmt.keep_with_next = True
         if name in ('Title', 'Subtitle'):
             style.font.italic = False
@@ -293,6 +295,11 @@ def styles(doc, language):
             fmt.space_after = Pt(3)
             fmt.line_spacing = 1.0
             fmt.keep_together = True
+        if name == 'Appendix Table Title':
+            fmt.space_before = Pt(9)
+        if name == 'Appendix Cell':
+            fmt.space_after = Pt(2)
+            fmt.line_spacing = 1.0
         if name.startswith('TOC'):
             fmt.space_after = Pt(2)
             fmt.keep_together = True
@@ -377,6 +384,7 @@ def build(language):
             else:
                 notes.add(p, part)
     assert len(numbers) == len(set(numbers)) == len(FIGURE), numbers
+    add_statistical_appendix(doc, language, link, WEB + 'outputs/initial/MoroccanEducation.xlsx')
     add_bibliography(doc, language)
     notes.finish()
     doc.save(OUTPUT / (STEMS[language] + '.docx'))

@@ -4,7 +4,7 @@ This project tracks how Morocco’s education system, access to schooling and ed
 
 ## Report
 
-The report synthesizes the 1912–2025 study, with 23 figures on enrollment, school progression, dropout, repetition and reform comparisons. The executive summary is followed by a table of contents and a numbered list of figures. The conclusion and recommendations are followed by a linked bibliography of archival, Moroccan national and international sources.
+The report synthesizes the 1912–2025 study, with 23 figures on enrollment, school progression, dropout, repetition and reform comparisons. The executive summary is followed by a table of contents and a numbered list of figures. The conclusion and recommendations are followed by a statistical appendix and a linked bibliography of archival, Moroccan national and international sources.
 
 The French and Arabic editions include localized chart titles, axes, legends and coverage notes. The full-size charts are available in [French](outputs/report/charts/fr) and [Arabic](outputs/report/charts/ar).
 
@@ -88,7 +88,7 @@ Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The b
 
 Run `node export-enrollment-charts.mjs` to export the 1912–2025, 2000–2025 and secondary progression graphs from the saved workbook as PNG files.
 
-Run `python report/build_report.py` with `python-docx` and `Pillow` to rebuild the three Word editions from the report text and project charts.
+Run `python report/build_report.py` with `python-docx`, `Pillow` and `openpyxl` to rebuild the three Word editions from the report text, chart images and workbook values.
 After rebuilding, update the table of contents and the figure page-reference fields in Word. Repaginate, refresh the page numbers, then save the Word files and export the PDFs.
 
 Run `node report/localize_charts.mjs` with `@oai/artifact-tool`, Playwright and Chromium to regenerate the French and Arabic figures from the source workbook. Set `CHART_CHROMIUM` to the browser executable path if using a local Chromium-based browser.

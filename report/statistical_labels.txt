@@ -1,0 +1,159 @@
+Statistical appendix | Annexe statistique | الملحق الإحصائي
+Selected observations from the report’s charts. Full annual series, source IDs and definitions are in the | Observations sélectionnées dans les graphiques du rapport. Les séries annuelles complètes, les identifiants des sources et les définitions figurent dans le | مشاهدات مختارة من رسوم التقرير. ترد السلاسل السنوية الكاملة ومعرّفات المصادر والتعريفات في
+Excel workbook | classeur Excel | مصنف إكسل
+A dash (—) marks a missing observation or a change that could not be calculated. Read the status and coverage notes before comparing figures. Zero is a reported value. | Un tiret (—) signale une observation manquante ou une variation non calculée. Les indications de statut et de périmètre précisent les limites de comparaison. Le zéro est une valeur observée. | تشير الشرطة (—) إلى غياب مشاهدة أو تعذر حساب التغير. توضح حالة البيانات وملاحظات التغطية حدود المقارنة. ويشير الصفر إلى قيمة مرصودة.
+Workbook sheets | Feuilles du classeur | أوراق المصنف
+Figures | Figures | الأشكال
+Selected historical enrollment counts | Effectifs historiques sélectionnés | أعداد مختارة من السلاسل التاريخية
+Coverage of the historical points varies by territory, institution and sector. The 1990–91 transfer of grade 6 changed the primary and secondary counts. Its public totals are rounded. The two 2001 doctorate points have different definitions. | Les observations historiques varient par territoire, établissement et secteur. Le transfert de la sixième année en 1990–1991 modifie les effectifs du primaire et du secondaire. Les totaux publics de cette année sont arrondis. Les deux points doctoraux de 2001 ont des définitions différentes. | يختلف نطاق المشاهدات التاريخية بحسب المنطقة والمؤسسة والقطاع. وقد غيّر نقل السنة السادسة في 1990–1991 أعداد الابتدائي والثانوي. والأعداد العمومية لذلك الموسم مقربة. كما تختلف نقطتا الدكتوراه لسنة 2001 في التعريف.
+Years without points on the long-run comparison | Années sans point sur le graphique de longue période | السنوات التي تغيب فيها النقاط عن الرسم طويل المدى
+Years are plotted by school-year end where applicable. Combined secondary gives way to separate cycles from 1979. The comparison also marks 13 reforms. | Lorsqu’il s’agit d’une année scolaire, l’année de fin est retenue. Les deux cycles du secondaire sont représentés séparément à partir de 1979. Le graphique situe également 13 réformes. | تمثل السنة نهاية الموسم الدراسي حيث ينطبق ذلك. ومن 1979 يعرض الرسم سلكي الثانوي منفصلين. ويحدد أيضاً تواريخ 13 إصلاحاً.
+Modern enrollment by level and degree | Effectifs récents par niveau et diplôme | الأعداد الحديثة حسب المستوى والشهادة
+School counts cover public and private institutions. The university column covers public universities. The Licence diploma category and the master’s and doctoral cycles overlap the university total. Earlier degree observations in other series have different coverage. | Les effectifs scolaires couvrent le public et le privé. La colonne universitaire couvre les universités publiques. La licence, le master et le doctorat sont compris dans le total universitaire. Les observations antérieures de diplômes proviennent de séries de périmètres différents. | تشمل أعداد التلاميذ القطاعين العمومي والخصوصي. وتخص خانة الجامعة الجامعات العمومية. وتتداخل فئة الإجازة وسلكا الماستر والدكتوراه مع المجموع الجامعي. وتختلف تغطية المشاهدات الأقدم للشهادات في سلاسل أخرى.
+Transition into upper secondary by sex and setting | Transition vers le qualifiant selon le sexe et le milieu | الانتقال إلى الثانوي التأهيلي حسب الجنس والوسط
+Figures are percentages of the preceding year’s final lower-secondary grade. Revised rows follow the HCP release used in the chart. | Pourcentages rapportés aux inscrits de l’année précédente en dernière année du collégial. Les révisions suivent l’édition du HCP utilisée dans le graphique. | النسب من المسجلين في السنة الأخيرة من الإعدادي في الموسم السابق. تتبع القيم المراجعة إصدار المندوبية السامية للتخطيط المستخدم في الرسم.
+Net upper-secondary enrollment by sex and setting | Taux net au qualifiant selon le sexe et le milieu | معدل التمدرس الصافي في التأهيلي حسب الجنس والوسط
+Percentages use the corresponding official-age population. The geographic breakdown uses the source’s urban and rural classification. | Pourcentages rapportés à la population d’âge officiel du cycle. Le milieu suit la classification urbaine et rurale de la source. | النسب من السكان في السن الرسمية للسلك. ويتبع تصنيف الوسط الحضري والقروي تصنيف المصدر.
+Completion of secondary school by sex | Achèvement du secondaire selon le sexe | إتمام التعليم الثانوي حسب الجنس
+National cumulative completion rates in percent, allowing repetition. No urban–rural breakdown is available in this series. | Taux nationaux d’achèvement cumulé en pourcentage, avec redoublement. Cette série ne ventile pas les données par milieu. | نسب الإتمام التراكمي الوطنية مع احتساب التكرار. لا تتوفر بيانات حسب الوسط في هذه السلسلة.
+Modeled pathway to the baccalaureate | Parcours modélisé jusqu’au baccalauréat | المسار التقديري إلى البكالوريا
+Expected outcomes per 100 entrants to public primary. These are synthetic cohorts that allow repetition. The chart has no estimates from 2012–13 onward. | Résultats attendus pour 100 entrants dans le primaire public, à partir de cohortes simulées avec redoublement. Le graphique ne présente aucune estimation à partir de 2012–2013. | نتائج تقديرية لكل 100 ملتحق بالابتدائي العمومي، استناداً إلى أفواج افتراضية مع احتساب التكرار. لا يعرض الرسم تقديرات ابتداءً من 2012–2013.
+Baccalaureate pass rates among candidates | Taux de réussite des candidats au baccalauréat | معدلات نجاح المرشحين للبكالوريا
+Percent of examination candidates in all branches, by sex. The separate 2025 results by candidate status have different coverage. | Pourcentage des candidats à l’examen, toutes filières, par sexe. Les résultats de 2025 ventilés par statut du candidat ont un autre périmètre. | نسبة النجاح بين المرشحين للامتحان في جميع المسالك حسب الجنس. تختلف تغطية نتائج 2025 المفصلة حسب صفة المرشح.
+Dropout and repetition by secondary grade, 2022–23 | Abandon et redoublement par année d’études au secondaire, 2022–2023 | الانقطاع والتكرار حسب السنة الدراسية في الثانوي، 2022–2023
+National ministry flow rates (%). The grade tables have no matched 2023–24 or 2024–25 endpoint and no breakdown by school setting. | Taux de flux nationaux du ministère (%). Les tableaux par année d’études n’ont pas de point final comparable en 2023–2024 ou 2024–2025, ni de ventilation par milieu. | معدلات التدفق الوطنية للوزارة (%). لا تتوفر في الجداول حسب السنة الدراسية نقطة نهائية مماثلة في 2023–2024 أو 2024–2025، ولا تفصيل حسب الوسط.
+Public-school dropout by sex and setting, 2018 | Abandon dans le public selon le sexe et le milieu, 2018 | الانقطاع في التعليم العمومي حسب الجنس والوسط، 2018
+Public-school rates (%). Grade 9 has no published urban breakdown by sex in this extract. No matched breakdown is available for the final baccalaureate year. | Taux dans le public (%). Cet extrait ne ventile pas la troisième année du collège en milieu urbain par sexe. Aucune ventilation comparable n’est disponible pour la deuxième année du baccalauréat. | المعدلات في التعليم العمومي (%). لا يقدم المستخرج تفصيلاً حسب الجنس للثالثة إعدادي في الوسط الحضري. ولا يتوفر تفصيل مماثل للثانية بكالوريا.
+Recent dropout benchmarks and public repeater shares | Repères récents sur l’abandon et la part des redoublants dans le public | المعطيات الحديثة للانقطاع ونسبة المكررين في التعليم العمومي
+All values are percentages. The Council’s 2024 dropout benchmark has unverified alignment with the Ministry series. Repeater shares divide repeaters by enrolled pupils in the same year in public schools. The Ministry’s repetition flow has a different denominator. | Les valeurs sont exprimées en pourcentage. La correspondance entre le repère 2024 du Conseil et la série du ministère reste à vérifier. Dans le public, la part des redoublants rapporte les redoublants aux inscrits de la même année. Le taux de flux du ministère utilise un autre dénominateur. | القيم نسب مئوية. لم يتحقق تطابق مرجع المجلس لسنة 2024 مع سلسلة الوزارة. وتحسب نسبة المكررين من مجموع المسجلين في الموسم نفسه في التعليم العمومي. ويستخدم معدل تدفق التكرار للوزارة مقاماً مختلفاً.
+Public repeater shares in grade 9 by setting | Part des redoublants en troisième année du collège public selon le milieu | نسبة مكرري الثالثة إعدادي في التعليم العمومي حسب الوسط
+Percent of same-year public enrollment. The workbook has no comparable setting breakdown for the final baccalaureate year. | Pourcentage des inscrits du public de la même année. Le classeur ne contient pas de ventilation comparable par milieu pour la deuxième année du baccalauréat. | النسبة من مسجلي العمومي في الموسم نفسه. لا يقدم المصنف تفصيلاً مماثلاً حسب الوسط للثانية بكالوريا.
+Annualized enrollment comparisons around the 13 reforms | Comparaisons annualisées des effectifs autour des 13 réformes | المقارنات السنوية لأعداد المسجلين حول الإصلاحات الثلاثة عشر
+Growth is compound percent per year. Rank is within level and applies only to the workbook’s comparable rows. Qualified rates are shown as context and excluded from the ranking. A gap or coverage break suppresses the rate. | La variation est un taux annuel composé en pourcentage. Le rang est calculé par niveau pour les seules lignes comparables. Les taux assortis de réserves sont indiqués à titre de contexte et exclus du classement. Une lacune ou une rupture de périmètre empêche le calcul. | التغير معدل سنوي مركب بالنسبة المئوية. يحسب الترتيب داخل كل مستوى للمقارنات القابلة للمقارنة فقط. تعرض المعدلات المشروطة للاستئناس وتستبعد من الترتيب. ويتعذر حساب المعدل عند غياب بيانات أو تغير التغطية.
+Roadmap common-window changes and COVID endpoint sensitivity | Période commune de la Feuille de route et sensibilité au point final COVID | التغيرات في الفترة المشتركة لخارطة الطريق وحساسيتها لسنة النهاية المتأثرة بكوفيد
+Roadmap changes span 2021–22 to 2022–23. Ranks compare two reforms and show the original Framework Law endpoint and the later one (2021–22). Strictly excluding its window leaves no relative rank. The later HCP cycle series omits 2021–22, and there is no comparable 2023–24 endpoint by grade or matched urban–rural ranking. | Les variations de la Feuille de route couvrent 2021–2022 à 2022–2023. Les rangs comparent deux réformes avec le point final initial de la loi-cadre, puis avec celui de 2021–2022. L’exclusion stricte de la fenêtre de la loi-cadre supprime le rang relatif. La série HCP ultérieure par cycle omet 2021–2022. Il manque un point final comparable par année d’études en 2023–2024 et un classement comparable par milieu. | تغطي تغيرات خارطة الطريق الفترة من 2021–2022 إلى 2022–2023. يقارن الترتيب إصلاحين باستخدام نقطة النهاية الأولى للقانون الإطار ثم نقطة 2021–2022. وعند استبعاد نافذة القانون الإطار لا يبقى ترتيب نسبي. تغيب سنة 2021–2022 من سلسلة المندوبية اللاحقة حسب السلك، ولا تتوفر نقطة نهائية مماثلة حسب السنة الدراسية في 2023–2024 أو مقارنة قابلة للترتيب حسب الوسط.
+Period | Période | الفترة
+Level and coverage | Niveau et périmètre | المستوى والتغطية
+Enrolled | Inscrits | المسجلون
+Source ID | Identifiant source | معرّف المصدر
+Level | Niveau | المستوى
+Years with no plotted count | Années sans effectif dans le graphique | سنوات بلا أعداد ممثلة
+Primary | Primaire | الابتدائي
+Secondary (combined) | Secondaire (deux cycles) | الثانوي بسلكيه
+Lower secondary | Collégial | الإعدادي
+Upper secondary | Qualifiant | التأهيلي
+Public universities | Universités publiques | الجامعات العمومية
+University | Université | الجامعة
+Licence | Licence | الإجازة
+Master | Master | الماستر
+Doctorate | Doctorat | الدكتوراه
+School network in bulletin, grades unspecified | Réseau du bulletin, années d’études non précisées | شبكة النشرة، السنوات الدراسية غير محددة
+French zone, primary | Zone française, primaire | المنطقة الفرنسية، الابتدائي
+Tangier, primary | Tanger, primaire | طنجة، الابتدائي
+French zone, Muslim primary | Zone française, primaire musulman | المنطقة الفرنسية، الابتدائي للمسلمين
+Spanish zone, Muslim public primary | Zone espagnole, primaire public musulman | المنطقة الإسبانية، الابتدائي العمومي للمسلمين
+Primary, public | Primaire public | الابتدائي العمومي
+Primary, public and private | Primaire public et privé | الابتدائي العمومي والخصوصي
+Secondary, both cycles, public and private | Secondaire public et privé, deux cycles | الثانوي العمومي والخصوصي بسلكيه
+Primary, public grades 1–5 | Primaire public, années 1 à 5 | الابتدائي العمومي، السنوات 1 إلى 5
+Primary, public grades 1–6, rounded | Primaire public, années 1 à 6, arrondi | الابتدائي العمومي، السنوات 1 إلى 6، أعداد مقربة
+Secondary, public grades 6–12 | Secondaire public, années 6 à 12 | الثانوي العمومي، السنوات 6 إلى 12
+Secondary, public grades 7–12, rounded | Secondaire public, années 7 à 12, arrondi | الثانوي العمومي، السنوات 7 إلى 12، أعداد مقربة
+Six listed universities | Six universités recensées | الجامعات الست المشمولة بالإحصاء
+Annual university register | Annuaire universitaire | الحولية الجامعية
+Doctorate, six listed institutions | Doctorat, six établissements recensés | الدكتوراه، ست مؤسسات مشمولة بالإحصاء
+Doctorate and state doctorate | Doctorat et doctorat d’État | الدكتوراه ودكتوراه الدولة
+Historical doctorate count | Effectif doctoral historique | العدد التاريخي للمسجلين في الدكتوراه
+Early-school missing plot years: | Années sans point pour les premiers effectifs scolaires : | السنوات الغائبة من رسم أعداد المتمدرسين الأوائل:
+Notes / status | Statut / notes | الحالة والملاحظات
+Reported | Publié | منشور
+Revised | Révisé | مراجع
+Gap | Lacune | فجوة
+Partial gap | Lacune partielle | فجوة جزئية
+Gap by sex | Lacune par sexe | فجوة حسب الجنس
+Coverage gap | Périmètre incompatible | تغطية غير متطابقة
+Data gap | Lacune de données | نقص البيانات
+Coverage break | Rupture de périmètre | تغير التغطية
+Qualified | Avec réserves | بتحفظات
+Comparable | Comparable | قابل للمقارنة
+Urban girls | Filles urb. | فتيات حضر
+Urban boys | Garçons urb. | فتيان حضر
+Urban total | Total urb. | مجموع حضر
+Rural girls | Filles rur. | فتيات قرى
+Rural boys | Garçons rur. | فتيان قرى
+Rural total | Total rur. | مجموع قرى
+Girls | Filles | الفتيات
+Boys | Garçons | الفتيان
+Total | Ensemble | المجموع
+Lower boys | Collège garçons | إعدادي فتيان
+Lower girls | Collège filles | إعدادي فتيات
+Lower total | Collège ensemble | إعدادي المجموع
+Upper boys | Qualifiant garçons | تأهيلي فتيان
+Upper girls | Qualifiant filles | تأهيلي فتيات
+Upper total | Qualifiant ensemble | تأهيلي المجموع
+Finish lower secondary | Achèvent le collégial | يتمون الإعدادي
+Finish upper secondary | Achèvent le qualifiant | يتمون التأهيلي
+Obtain baccalaureate | Obtiennent le bac | ينالون البكالوريا
+Stage | Niveau scolaire | السنة أو السلك
+Grade 7 | 1ʳᵉ année collégiale | الأولى إعدادي
+Grade 8 | 2ᵉ année collégiale | الثانية إعدادي
+Grade 9 | 3ᵉ année collégiale | الثالثة إعدادي
+Common core | Tronc commun | الجذع المشترك
+Bac year 1 | 1ʳᵉ année du bac | الأولى بكالوريا
+Bac year 2 | 2ᵉ année du bac | الثانية بكالوريا
+Dropout | Abandon | الانقطاع
+Repetition | Redoublement | التكرار
+Repeater share | Part des redoublants | نسبة المكررين
+Ministry | Ministère | الوزارة
+Council | Conseil supérieur | المجلس الأعلى
+Public only | Public seul | العمومي فقط
+Urban | Urbain | حضري
+Rural | Rural | قروي
+Reform | Réforme | الإصلاح
+Measure | Indicateur | المؤشر
+Before | Avant | قبل
+After | Après | بعد
+% / year | % par an | % سنوياً
+Rank | Rang | الترتيب
+Muslim general primary (census) | Primaire général musulman (recensement) | الابتدائي العام للمسلمين (إحصاء)
+Muslim secondary (census) | Secondaire musulman (recensement) | الثانوي للمسلمين (إحصاء)
+Public primary | Primaire public | الابتدائي العمومي
+Public secondary (combined) | Secondaire public (deux cycles) | الثانوي العمومي بسلكيه
+Public primary (grades 1–5) | Primaire public (années 1 à 5) | الابتدائي العمومي (1 إلى 5)
+Public upper basic (grades 6–9) | 2ᵉ cycle fondamental public (années 6 à 9) | السلك الثاني الأساسي العمومي (6 إلى 9)
+Public upper secondary (grades 10–12) | Qualifiant public (années 10 à 12) | التأهيلي العمومي (10 إلى 12)
+Public upper basic / lower secondary | 2ᵉ cycle fondamental ou collégial public | السلك الثاني الأساسي أو الإعدادي العمومي
+Public basic education (grades 1–9) | Fondamental public (années 1 à 9) | التعليم الأساسي العمومي (1 إلى 9)
+Doctorat + Doctorat d’État | Doctorat et doctorat d’État | الدكتوراه ودكتوراه الدولة
+University total (context) | Total universitaire (contexte) | مجموع الجامعات (للسياق)
+University total | Total universitaire | مجموع الجامعات
+Public university total | Total universitaire public | مجموع الجامعات العمومية
+Licence and Master | Licence et master | الإجازة والماستر
+Doctoral enrollment | Effectif doctoral | أعداد المسجلين في الدكتوراه
+Doctoral enrollment (two years into rollout) | Effectif doctoral (deux ans après le lancement) | أعداد الدكتوراه (بعد سنتين من الإطلاق)
+Master cycle | Cycle master | سلك الماستر
+Doctorat cycle | Cycle doctorat | سلك الدكتوراه
+Public university total (context) | Total universitaire public (contexte) | مجموع الجامعات العمومية (للسياق)
+year-end | fin d’année | نهاية السنة
+December | Décembre | دجنبر
+Group | Groupe | الفئة
+Grade pp/yr | Classe, pts/an | السنة، نقطة/سنة
+Cycle pp/yr | Cycle, pts/an | السلك، نقطة/سنة
+Grade rank first / later | Rang classe initial / ultérieur | ترتيب السنة أولي / لاحق
+Cycle rank first / later | Rang cycle initial / ultérieur | ترتيب السلك أولي / لاحق
+Later grade data | Données ultérieures par classe | بيانات السنة اللاحقة
+Dropout girls | Abandon filles | انقطاع الفتيات
+Dropout boys | Abandon garçons | انقطاع الفتيان
+Dropout total | Abandon ensemble | الانقطاع الكلي
+Repetition girls | Redoublement filles | تكرار الفتيات
+Repetition boys | Redoublement garçons | تكرار الفتيان
+Repetition total | Redoublement ensemble | التكرار الكلي
+Grade 9 girls | 3ᵉ coll. filles | ثالثة إعدادي فتيات
+Grade 9 boys | 3ᵉ coll. garçons | ثالثة إعدادي فتيان
+Grade 9 total | 3ᵉ coll. ensemble | ثالثة إعدادي المجموع
+Bac 2 girls | 2ᵉ bac filles | ثانية باك فتيات
+Bac 2 boys | 2ᵉ bac garçons | ثانية باك فتيان
+Bac 2 total | 2ᵉ bac ensemble | ثانية باك المجموع
+Council benchmark / gap by sex | Repère du Conseil / lacune par sexe | مرجع المجلس / فجوة حسب الجنس
+Setting | Milieu | الوسط
+The 1957 census incorporates the former Northern zone in service counts. The 1990–91 series move grade 6 into primary. Around 2003, Licence and master’s counts are missing and the doctoral counts have different coverage. | Le recensement de 1957 intègre l’ancienne zone Nord dans les relevés des services. Les séries de 1990–1991 rattachent la sixième année au primaire. Autour de 2003, les effectifs de licence et de master sont manquants et les effectifs du doctorat ont des périmètres différents. | يضم إحصاء 1957 المنطقة الشمالية السابقة إلى كشوف المصالح. وتنقل سلاسل 1990–1991 السنة السادسة إلى الابتدائي. وتغيب أعداد الإجازة والماستر حول 2003، فيما تتباين تغطية أعداد الدكتوراه.
