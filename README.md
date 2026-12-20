@@ -22,6 +22,8 @@ The [all-level comparison graph](outputs/charts/1912-2025/enrollment-all-levels.
 
 The [1912–2025 enrollment analysis](context/enrollment-analysis-1912-2025.md) explains the main turning points, the reforms that shaped education at each level, and the breaks in comparability.
 
+The [before-and-after reform comparisons](context/reform-comparisons-1912-2025.md) give counts, changes and coverage flags for all 13 marked reforms. The workbook's **Reform comparisons** worksheet links the counts to their source cells.
+
 Open the **Long run** worksheets in the [Excel workbook](outputs/initial/MoroccanEducation.xlsx) for the editable graphs and the source rows behind each series. Grey marks and the year ranges below each graph identify gaps.
 
 - [Selected Protectorate school enrollment, 1912–1956](outputs/charts/1912-2025/early-school-enrollment.png)
@@ -56,6 +58,6 @@ Use the [UNESCO UIS Morocco mapping](https://download.uis.unesco.org/SDG4/SDG4-P
 
 ## Rebuild
 
-Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The builder reads the source data and chronology, writes the long-format CSV, and recreates the Excel workbook and its charts.
+Run `node build-workbook.mjs` with `@oai/artifact-tool` available to Node. The builder reads the source data and chronology, writes the long-format CSV and reform comparison tables, and recreates the Excel workbook and its charts.
 
 Run `node export-enrollment-charts.mjs` to export both the 1912–2025 and 2000–2025 enrollment graphs from the saved workbook as PNG files.

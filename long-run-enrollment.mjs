@@ -97,7 +97,7 @@ export const comparisonRange = 'A1:Q56';
 const firstYear = 1912;
 const lastYear = 2025;
 const font = 'Helvetica Neue';
-const reforms = [
+export const reforms = [
   { year: 1957, label: '1957', name: 'Royal Commission on education' },
   { year: 1963, label: '1963', name: 'Compulsory schooling introduced' },
   { year: 1985, label: '1985', name: 'Nine-year basic education reform' },
