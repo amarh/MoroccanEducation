@@ -6,6 +6,8 @@ Each colored point represents an observed count or an explicitly labeled sum of 
 
 The [comparison graph](../outputs/charts/1912-2025/enrollment-all-levels.png) uses a logarithmic vertical scale so small doctoral and historical school counts remain visible alongside modern primary totals. The table below the plot lists gaps separately by level. Combined secondary figures appear through 1978 to extend coverage before lower and upper secondary become available separately. The 1912–13 counts are shown as early schools of unspecified level. Primary coverage includes selected networks and census populations through 1957, then public and later all-sector series. The university total overlaps with the Licence, Master and Doctorat series. The Licence series covers the reported diploma category, and the Master and Doctorat series keep their reported program coverage.
 
+The [enrollment analysis](enrollment-analysis-1912-2025.md) connects the graph’s main turning points to education reforms.
+
 ## Schools
 
 The 1912 and 1913 bulletin counts sum its two pupil categories and cover the schools named in the report. The source does not establish a grade range. The Protectorate detail also shows the sums of the listed primary school categories from the 1916 survey, with separate points for the French zone and Tangier. The main primary graph uses selected French- and Spanish-zone networks, together with a November 1955 southern-zone snapshot covering rural schools and ten cities. Spanish public primary includes Tangier for 1940–41 through 1944–45. The secondary graph uses sums of the listed European and Muslim schools in the French zone and Spanish public and private schools in the Spanish zone. [Protectorate coverage and sources](protectorate-enrollment.md)

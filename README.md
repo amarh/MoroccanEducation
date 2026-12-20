@@ -20,6 +20,8 @@ The [2000–2025 enrollment extracts](data/raw/enrollment-2000-2025.json) add an
 
 The [all-level comparison graph](outputs/charts/1912-2025/enrollment-all-levels.png) shows enrollment from primary through doctorate on one logarithmic scale, with missing years listed by level. The editable version is on the **Enrollment comparison** worksheet.
 
+The [1912–2025 enrollment analysis](context/enrollment-analysis-1912-2025.md) explains the main turning points, the reforms that shaped education at each level, and the breaks in comparability.
+
 Open the **Long run** worksheets in the [Excel workbook](outputs/initial/MoroccanEducation.xlsx) for the editable graphs and the source rows behind each series. Grey marks and the year ranges below each graph identify gaps.
 
 - [Selected Protectorate school enrollment, 1912–1956](outputs/charts/1912-2025/early-school-enrollment.png)
