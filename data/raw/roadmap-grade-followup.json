@@ -1,0 +1,34 @@
+[
+  {
+    "id": "recent-cse-dropout-grades", "tab": "CSEFRS dropout benchmarks", "title": "CSEFRS dropout benchmarks at the end of each secondary cycle",
+    "unit": "%", "source": "CSE2026-END-GRADE-DROPOUT", "tableOnly": true,
+    "note": "Years as printed. The end-grade comparison gives totals only. The report shows sex rates separately for whole cycles.",
+    "series": [["Grade 9 dropout","3e année du collège"],["Bac year 2 dropout","2e année du baccalauréat"]],
+    "rows": [[2015,19.1,27.0],[2024,8.6,5.5]]
+  },
+  {
+    "id": "recent-hcp-repeaters", "tab": "Public repeater source counts", "title": "Public school enrollment and repeater counts",
+    "unit": "Students", "source": ["HCP-YEARBOOK-2023-REPEATERS","HCP-YEARBOOK-2024-REPEATERS","HCP-YEARBOOK-2025-REPEATERS"],
+    "tableOnly": true,
+    "note": "The yearbooks report totals and girls. Repeaters include pupils taking the same grade for a third time.",
+    "series": [
+      ["Grade 9 enrolled","3ème Année / Urbain + Rural / Total / Total"],
+      ["Grade 9 repeaters","3ème Année / Urbain + Rural / Total / Doublants"],
+      ["Grade 9 girls enrolled","3ème Année / Urbain + Rural / Féminin / Total"],
+      ["Grade 9 girl repeaters","3ème Année / Urbain + Rural / Féminin / Doublants"],
+      ["Bac year 2 enrolled","2ème Année Bac / Total élèves / Total"],
+      ["Bac year 2 repeaters","2ème Année Bac / Redoublants / Total"],
+      ["Bac year 2 girls enrolled","2ème Année Bac / Total élèves / Féminin"],
+      ["Bac year 2 girl repeaters","2ème Année Bac / Redoublants / Féminin"],
+      ["Rural grade 9 enrolled","3ème Année / Milieu rural / Total / Total"],
+      ["Rural grade 9 repeaters","3ème Année / Milieu rural / Total / Doublants"],
+      ["Rural grade 9 girls enrolled","3ème Année / Milieu rural / Féminin / Total"],
+      ["Rural grade 9 girl repeaters","3ème Année / Milieu rural / Féminin / Doublants"]
+    ],
+    "rows": [
+      ["2022–23",558073,147702,282068,66555,386361,52091,209641,23676,212897,57194,105089,24157],
+      ["2023–24",566145,119810,288777,53291,333157,74894,183446,36102,223796,49284,112858,20836],
+      ["2024–25",603250,90046,304439,38122,335857,33305,185606,15831,246684,39188,122294,15433]
+    ]
+  }
+]

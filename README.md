@@ -45,6 +45,8 @@ The [secondary dropout and repetition study](context/secondary-dropout-repetitio
 
 The [secondary dropout and repetition reform comparison](context/secondary-dropout-reforms.md) gives total and annualized changes for grade 9 and bac year 2, includes an urban–rural comparison for Oriental, and records coverage gaps for all 13 reform markers. The workbook includes rankings within matched source series and two graphs testing how those rankings change without the 2019–20 endpoint.
 
+The [Roadmap grade follow-up](context/roadmap-grade-followup.md) adds a 2024 grade dropout benchmark and public-school repeater shares by sex through 2024–25. The workbook marks gaps in the original Ministry grade series.
+
 - [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
 - [Public university enrollment](outputs/charts/2000-2025/public-university-enrollment.png) and [first-time entrants](outputs/charts/2000-2025/public-university-enrollment-and-entrants.png)
 - [Higher education across sectors, selected years](outputs/charts/2000-2025/higher-education-benchmarks.png)

@@ -2,6 +2,8 @@
 
 The comparison follows grade 9 (third year of collège) and bac year 2 (the final year of upper secondary). Five of the 13 reform markers have a pair of grade observations for at least one outcome. The workbook’s **Secondary reform comparisons** sheet gives both rates, elapsed school years, total and annualized changes, source IDs and timing flags. **Secondary reform coverage** records the gaps for all 13 markers.
 
+The [Roadmap grade follow-up](roadmap-grade-followup.md) covers the Council’s 2024 dropout benchmark and the HCP yearbook counts through 2024–25. The sources use different coverage or measures from the Ministry grade-flow series.
+
 ## National grade totals
 
 Annualized changes are in percentage points per school year. Subtract the before rate from the after rate, then divide by the elapsed years. For example, 2008–09 to 2011–12 spans three years, so a 4.0-point drop equals 1.33 points per year. These averages describe the pace between the endpoints. Each pair comes from the same publication and statistical series.

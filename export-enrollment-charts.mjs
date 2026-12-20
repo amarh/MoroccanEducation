@@ -8,6 +8,7 @@ import { progressionExports, progressionChartRange } from './secondary-progressi
 import { flowReformExports, flowReformRange } from './secondary-reform-comparisons.mjs';
 import { secondaryRankingExports, secondaryRankingRange } from './secondary-reform-rankings.mjs';
 import { covidSensitivityExports, covidSensitivityRange } from './secondary-reform-covid-sensitivity.mjs';
+import { roadmapFollowupExports, roadmapFollowupRange } from './roadmap-grade-followup.mjs';
 
 const workbookPath = new URL('outputs/initial/MoroccanEducation.xlsx', import.meta.url);
 const workbook = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(workbookPath)));
@@ -39,4 +40,5 @@ await exportCharts('secondary-progression', progressionExports, progressionChart
 await exportCharts('secondary-progression', flowReformExports, flowReformRange, 1.25);
 await exportCharts('secondary-progression', secondaryRankingExports, secondaryRankingRange, 1.25);
 await exportCharts('secondary-progression', covidSensitivityExports, covidSensitivityRange, 1.25);
-console.log(`Exported ${sheets.length + longRunExports.length + progressionExports.length + flowReformExports.length + secondaryRankingExports.length + covidSensitivityExports.length + 2} education charts.`);
+await exportCharts('secondary-progression', roadmapFollowupExports, roadmapFollowupRange, 1.25);
+console.log(`Exported ${sheets.length + longRunExports.length + progressionExports.length + flowReformExports.length + secondaryRankingExports.length + covidSensitivityExports.length + roadmapFollowupExports.length + 2} education charts.`);
