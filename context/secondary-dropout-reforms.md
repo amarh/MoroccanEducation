@@ -39,6 +39,25 @@ In the Ministry grade tables, the 2019 window ranks first in all four grade and 
 
 [Dropout ranking graph](../outputs/charts/secondary-progression/dropout-reform-rankings.png) · [Repetition ranking graph](../outputs/charts/secondary-progression/repetition-reform-rankings.png)
 
+## Sensitivity to the 2019–20 endpoint
+
+**Removing the Framework Law window leaves too few reforms to rank in the Ministry series.** The Roadmap is the only remaining eligible reform for either grade, outcome, or sex. The workbook leaves the strict ranks blank and flags the missing comparison. The earlier CSEFRS atlas rankings are unchanged.
+
+**Using 2021–22 as the Framework Law endpoint reverses the grade 9 order.** The alternative uses the same Ministry grade and sex tables and keeps the 2018–19 baseline. It skips the 2019–20 and 2020–21 observations and ends in 2021–22, which is also the Roadmap baseline. The three-year change still spans the pandemic. This tests sensitivity to the endpoint, and the two windows share an observation. [Ministry grade rates](../data/raw/secondary-dropout-repetition.json)
+
+| National total | Law original pp/year | Law later pp/year | Roadmap pp/year | Rank 1 with later endpoint |
+| --- | ---: | ---: | ---: | --- |
+| Grade 9 dropout | −3.60 | −0.13 | −2.50 | Roadmap |
+| Grade 9 repetition | −17.90 | +1.00 | −6.30 | Roadmap |
+| Bac year 2 dropout | −0.80 | −0.37 | +1.30 | Framework Law |
+| Bac year 2 repetition | −0.90 | +0.43 | +3.40 | Framework Law |
+
+The same pattern appears for girls and boys. For example, grade 9 repetition around the Framework Law changes from −16.70 to +1.03 points per year for girls and from −19.00 to +1.00 for boys. Bac year 2 repetition shifts from a decline to an increase for the total and for boys, even as the Framework Law window stays first. The two grades therefore differ in the stability of their ranks and in the direction of some changes.
+
+The Strategic Vision and the Emergency Programme monograph retain their original ranking exclusions. National grade pairs by urban or rural area remain unavailable. The workbook’s **COVID ranking sensitivity** sheet has the original and later annualized rates, ranks, and strict-exclusion flags for totals, girls and boys.
+
+[Dropout sensitivity graph](../outputs/charts/secondary-progression/dropout-ranking-covid-sensitivity.png) · [Repetition sensitivity graph](../outputs/charts/secondary-progression/repetition-ranking-covid-sensitivity.png)
+
 ## Findings by reform
 
 The figures in the following notes are total changes across each observation window.

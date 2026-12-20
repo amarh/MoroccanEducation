@@ -40,7 +40,7 @@ const getRow = (sheet, row, column, width) => sheet.getRangeByIndexes(row - 1, c
 const ref = (tab, cell) => "'" + tab.replaceAll("'", "''") + "'!" + cell;
 const letter = index => String.fromCharCode(65 + index);
 
-export function prepareSecondaryReformComparisons(datasets) {
+export function prepareSecondaryReformComparisons(datasets, { laterFrameworkEndpoint = false } = {}) {
   const byId = new Map(datasets.map(dataset => [dataset.id, dataset]));
   const rows = [];
   function add(year, outcome, level, group, scope, datasetId, col, periods, note, flag = 'Matched series') {
@@ -67,11 +67,14 @@ export function prepareSecondaryReformComparisons(datasets) {
         add(2009, outcome, grade, group, 'National grades', 'emergency-grade-flows', 6 * oi + 3 * gi + si,
           ['2008–09', '2011–12'], windowNotes[2009]);
         for (const [year, periods, flag] of [
-          [2019, ['2018–19', '2019–20'], 'COVID-19 overlap'],
+          [2019, laterFrameworkEndpoint ? ['2018–19', '2021–22'] : ['2018–19', '2019–20'],
+            laterFrameworkEndpoint ? 'Interval spans COVID-19' : 'COVID-19 overlap'],
           [2022, ['2021–22', '2022–23'], 'Early rollout'],
         ]) {
           add(year, outcome, grade, group, 'National grades', oi ? 'secondary-repetition-grade' : 'secondary-dropout-grade',
-            (gi ? 15 : 6) + si, periods, windowNotes[year], flag);
+            (gi ? 15 : 6) + si, periods, year === 2019 && laterFrameworkEndpoint ?
+              'Later endpoint from the same series. The interval spans COVID-19 and ends at the Roadmap baseline.' :
+              windowNotes[year], flag);
         }
       }
       if (oi === 0) {

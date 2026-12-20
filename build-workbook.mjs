@@ -16,6 +16,9 @@ import {
 import {
   secondaryRankingExports, secondaryRankingSheet, verifySecondaryRankings, writeSecondaryRankings,
 } from './secondary-reform-rankings.mjs';
+import {
+  covidSensitivityExports, covidSensitivitySheet, verifyCovidSensitivity, writeCovidSensitivity,
+} from './secondary-reform-covid-sensitivity.mjs';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
 const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, progressionDatasets, dropoutDatasets, flowDatasets, sources, timeline] = await Promise.all([
@@ -41,6 +44,7 @@ const reformSheet = workbook.worksheets.add(reformComparisonSheet);
 const reformChartSheet = workbook.worksheets.add(reformChartExport[0]);
 const history = workbook.worksheets.add('Timeline');
 const flowSheetNames = [secondaryRankingSheet, ...secondaryRankingExports.map(([name]) => name),
+  covidSensitivitySheet, ...covidSensitivityExports.map(([name]) => name),
   flowComparisonSheet, flowCoverageSheet, ...flowReformExports.map(([name]) => name)];
 flowSheetNames.forEach(name => workbook.worksheets.add(name));
 const sheets = new Map([...progressionDatasets, ...dropoutDatasets, ...flowDatasets, ...enrollmentDatasets].map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
@@ -83,8 +87,8 @@ header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'M
 write(overview, 8, 2, datasets.map(({ tab, rows, unit }) => [tab, rows[0][0], rows.at(-1)[0], unit,
   rows.flatMap(row => row.slice(1)).filter(value => value !== null).length]));
 const overviewNotes = datasets.length + 9;
-write(overview, overviewNotes, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.'], ['Open Secondary reform rankings to compare annualized dropout and repetition changes within each source series.']]);
-overview.getRange(`B${overviewNotes}:B${overviewNotes + 3}`).format.rowHeight = 19;
+write(overview, overviewNotes, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.'], ['Open Secondary reform rankings to compare annualized dropout and repetition changes within each source series.'], ['Open COVID ranking sensitivity to see whether the rankings hold without the 2019–20 endpoint.']]);
+overview.getRange(`B${overviewNotes}:B${overviewNotes + 4}`).format.rowHeight = 19;
 
 columns(history, [2, 12, 38, 94, 24]);
 title(history, 'Education milestones since 1912', 'E');
@@ -200,6 +204,8 @@ const { seriesCount, pointCount, rankedCount, unmeasuredCount } = writeReformCha
 const flowRows = prepareSecondaryReformComparisons(datasets);
 const flowCharts = writeSecondaryReformComparisons(workbook, flowRows);
 const secondaryRankings = writeSecondaryRankings(workbook, flowRows);
+const covidSensitivity = writeCovidSensitivity(workbook, secondaryRankings,
+  prepareSecondaryReformComparisons(datasets, { laterFrameworkEndpoint: true }));
 const csv = (value) => typeof value === 'number' ? String(value) : `"${String(value).replaceAll('"', '""')}"`;
 await fs.writeFile(new URL('data/observations.csv', import.meta.url), [fieldNames, ...records].map(row => row.map(csv).join(',')).join('\n') + '\n');
 const outputDirectory = new URL('outputs/initial/', import.meta.url);
@@ -213,6 +219,7 @@ assert.equal(reopened.worksheets.items.length, 6 + datasets.length + longRunChar
 verifyReformComparisons(reopened.worksheets.getItem(reformComparisonSheet), comparisonRows);
 verifySecondaryReformComparisons(reopened, flowRows, flowCharts);
 verifySecondaryRankings(reopened, secondaryRankings);
+verifyCovidSensitivity(reopened, covidSensitivity);
 assert.equal(pointCount, comparisonRows.length);
 assert.equal(rankedCount, comparisonRows.filter(row => row.flag === 'Comparable').length);
 assert.equal(unmeasuredCount, comparisonRows.filter(row => row.change === null).length);

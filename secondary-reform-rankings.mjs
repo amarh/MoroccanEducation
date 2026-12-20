@@ -94,6 +94,7 @@ function writeRankingTable(sheet, ranked, excluded) {
       gap ? 'Missing matched grade rates' : 'No second reform in this series');
   });
   line(sheet, n + 1, 'Secondary reform coverage lists all 13 markers. National grade pairs by urban or rural area are missing.', text, 'L');
+  line(sheet, n + 2, 'See COVID ranking sensitivity for results after excluding or replacing the 2019–20 endpoint.', text, 'L');
   sheet.freezePanes.freezeRows(7);
   return n - excluded.length;
 }
