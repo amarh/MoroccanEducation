@@ -1,0 +1,42 @@
+[
+  {
+    "id": "charter-grade-flows", "tab": "Charter grade rates", "title": "Public school grade rates around the National Charter",
+    "unit": "%", "source": "CSE-ATLAS-GRADE-FLOWS", "tableOnly": true,
+    "note": "The atlas labels the years 2000 and 2001. Years shown here are the corresponding school years.",
+    "series": [["Grade 9 dropout","Abandon / 3e année collège"],["Bac year 2 dropout","Abandon / 2e année bac"],["Grade 9 repetition","Redoublement / 3e année collège"],["Bac year 2 repetition","Redoublement / 2e année bac"]],
+    "rows": [["1999–00",19.7,13.7,33.4,17.3],["2000–01",18.1,12.9,34.4,19.2]]
+  },
+  {
+    "id": "emergency-grade-flows", "tab": "Emergency grade rates", "title": "Grade rates around the Emergency Programme",
+    "unit": "%", "source": "MEN-MONOGRAPHIE-FLOWS", "tableOnly": true,
+    "note": "National Ministry monograph tables. Keep these rates within the monograph series for comparisons.",
+    "series": [
+      ["Grade 9 dropout · boys","Abandon / 3ème année / Garçons"],["Grade 9 dropout · girls","Abandon / 3ème année / Filles"],["Grade 9 dropout · total","Abandon / 3ème année / Total"],
+      ["Bac year 2 dropout · boys","Abandon / 2ème année du Baccalauréat / Garçons"],["Bac year 2 dropout · girls","Abandon / 2ème année du Baccalauréat / Filles"],["Bac year 2 dropout · total","Abandon / 2ème année du Baccalauréat / Total"],
+      ["Grade 9 repetition · boys","Redoublement / 3ème année / Garçons"],["Grade 9 repetition · girls","Redoublement / 3ème année / Filles"],["Grade 9 repetition · total","Redoublement / 3ème année / Total"],
+      ["Bac year 2 repetition · boys","Redoublement / 2ème année du Baccalauréat / Garçons"],["Bac year 2 repetition · girls","Redoublement / 2ème année du Baccalauréat / Filles"],["Bac year 2 repetition · total","Redoublement / 2ème année du Baccalauréat / Total"]
+    ],
+    "rows": [
+      ["2007–08",21.4,18.5,20.1,25.9,29.0,27.4,33.9,27.3,30.8,33.2,27.3,30.3],
+      ["2008–09",21.1,18.2,19.8,24.9,25.8,25.3,31.8,24.4,28.4,36.9,31.5,34.3],
+      ["2009–10",19.8,17.1,18.6,22.5,23.6,23.1,34.0,25.8,30.3,37.3,32.3,34.8],
+      ["2010–11",17.4,15.7,16.6,12.9,17.8,15.4,35.0,26.2,31.1,36.3,29.8,33.0],
+      ["2011–12",16.4,15.1,15.8,17.9,20.7,19.3,34.3,25.4,30.3,33.0,28.0,30.5],
+      ["2012–13",16.1,12.9,14.7,15.6,15.9,15.7,34.3,25.4,30.7,30.7,26.0,28.3]
+    ]
+  },
+  {
+    "id": "vision-grade-dropout", "tab": "Vision grade dropout rates", "title": "Public school grade dropout around the Strategic Vision",
+    "unit": "%", "source": "CSE2019-DROPOUT-GRADES", "tableOnly": true,
+    "note": "National grade rates from the Massar-based territorial atlas. Years follow the source headings.",
+    "series": [["Grade 9 dropout","3e année collégiale"],["Bac year 2 dropout","2e année baccalauréat"]],
+    "rows": [[2015,19.1,27.0],[2016,18.1,17.9],[2017,18.8,19.2],[2018,19.3,17.1]]
+  },
+  {
+    "id": "oriental-cycle-dropout", "tab": "Oriental dropout rates", "title": "Secondary dropout in Oriental by cycle and urban or rural area",
+    "unit": "%", "source": ["HCP-ORIENTAL-2022","HCP-ORIENTAL-2023"], "tableOnly": true, "decimals": 2,
+    "note": "HCP regional yearbooks, source AREF. Lower secondary specifies residence. Upper secondary is labelled milieu.",
+    "series": [["Lower secondary · urban","Collégial / Urbain"],["Lower secondary · rural","Collégial / Rural"],["Lower secondary · total","Collégial / Ensemble"],["Upper secondary · urban","Qualifiant / Urbain"],["Upper secondary · rural","Qualifiant / Rural"],["Upper secondary · total","Qualifiant / Ensemble"]],
+    "rows": [["2021–22",3.74,4.69,3.97,2.83,4.29,3.01],["2022–23",3.44,4.18,3.63,3.04,3.08,3.04]]
+  }
+]

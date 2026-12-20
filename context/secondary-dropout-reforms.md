@@ -1,0 +1,40 @@
+# Secondary dropout and repetition around education reforms
+
+The comparison follows grade 9 (third year of collège) and bac year 2 (the final year of upper secondary). Five of the 13 reform markers have a pair of grade observations for at least one outcome. The workbook’s **Secondary reform comparisons** sheet gives both rates, the change, source IDs and timing flags. **Secondary reform coverage** records the gaps for all 13 markers.
+
+## National grade totals
+
+Changes are in percentage points. Each pair comes from the same publication and statistical series. Chart positions show reform dates, and the table gives the observation windows.
+
+| Reform | Before → after | Grade 9 dropout | Grade 9 repetition | Bac year 2 dropout | Bac year 2 repetition |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1999 National Charter | 1999–00 → 2000–01 | −1.6 | +1.0 | −0.8 | +1.9 |
+| 2009 Emergency Programme | 2008–09 → 2011–12 | −4.0 | +1.9 | −6.0 | −3.8 |
+| 2015 Strategic Vision | 2015 → 2018 | +0.2 | Gap | −9.9 | Gap |
+| 2019 Framework Law | 2018–19 → 2019–20 | −3.6 | −17.9 | −0.8 | −0.9 |
+| 2022 Education Roadmap | 2021–22 → 2022–23 | −2.5 | −6.3 | +1.3 | +3.4 |
+
+- **National Charter.** Dropout fell modestly at both grades while repetition rose. The CSEFRS public-school series uses the school year of adoption as the baseline and the first implementation year as the endpoint. Its grade tables give totals only. [Graphic atlas, tables 16 and 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=36)
+- **Emergency Programme.** Grade 9 dropout declined for boys (−4.7 points) and girls (−3.1), while repetition rose for boys (+2.5) and girls (+1.0). Bac year 2 dropout and repetition both fell for each sex. The dropout decline was 7.0 points for boys and 5.1 for girls. The endpoint is the final programme year. Bac year 2 dropout in 2008–09 is 25.3% in the Ministry monograph and 28.1% in the graphic atlas. Both endpoints here use the monograph. [Ministry monograph, printed pp. 24–25 and 36–37](https://www.scribd.com/document/847942401/Monog2008-13-Partie1) · [Graphic atlas, table 17](https://www.csefrs.ma/wp-content/uploads/2017/10/ATLAS_Graphique.pdf#page=37)
+- **Strategic Vision.** Public-school bac year 2 dropout fell from 27.0% to 17.1%, the largest observed national bac dropout decline among the selected windows. Grade 9 dropout changed little, from 19.1% to 19.3%. The Massar-based grade series starts in the adoption year and the paired table gives totals only. The separate HCP cycle series shows lower-secondary repetition rising for boys (+6.2 points) and girls (+5.1), while upper-secondary repetition fell for boys (−4.9) and girls (−3.6), from 2014–15 to the revised 2017–18 observation. A comparable grade-level repetition pair is missing. [Territorial atlas, table 2](https://www.csefrs.ma/wp-content/uploads/2019/12/ATLAS-TERRITORIAL-DE-LABANDON-SCOLAIRE-18-12-web.pdf#page=18) · [Project source register for HCP tables 3.9 and 3.10](../data/sources.json)
+- **Framework Law.** Grade 9 repetition fell from 25.3% to 7.4% during a school year that overlapped with COVID-19. The decline was 19.0 points for boys and 16.7 for girls. Total grade 9 repetition rose to 32.7% in 2020–21. Bac year 2 repetition rose 0.1 point for girls and fell 1.9 for boys. [Ministry grade rates and source IDs](../data/raw/secondary-dropout-repetition.json)
+- **Education Roadmap.** During the first observed year, grade 9 dropout and repetition fell for both sexes. Bac year 2 dropout rose 1.5 points for boys and 1.1 for girls, while repetition rose 3.2 points for boys and 3.6 for girls. The grade-level source ends in 2022–23. [Ministry grade rates and source IDs](../data/raw/secondary-dropout-repetition.json)
+
+## Urban and rural comparisons
+
+The Oriental regional yearbooks give a matched pair of AREF dropout rates for 2021–22 and 2022–23. The lower-secondary tables specify place of residence. The upper-secondary tables label the split urban or rural without specifying residence or school location.
+
+| Cycle | Urban before → after | Urban change | Rural before → after | Rural change |
+| --- | ---: | ---: | ---: | ---: |
+| Lower secondary | 3.74% → 3.44% | −0.30 pp | 4.69% → 4.18% | −0.51 pp |
+| Upper secondary | 2.83% → 3.04% | +0.21 pp | 4.29% → 3.08% | −1.21 pp |
+
+These are cycle rates for one region. The matched tables have no sex split and give dropout only. The national 2012 repetition and 2018 dropout tables are individual public-school benchmarks. Matched grade pairs by setting or by the intersection of sex and setting remain missing. [HCP Oriental 2022, lower secondary](https://www.hcp.ma/file/243280/#page=133) · [HCP Oriental 2022, upper secondary](https://www.hcp.ma/file/243280/#page=142) · [HCP Oriental 2023, lower secondary](https://www.hcp.ma/region-oriental/docs/ASR2020/Annuaire%20Statitistique%20regional_ASR2023%20%282%29.pdf#page=146) · [HCP Oriental 2023, upper secondary](https://www.hcp.ma/region-oriental/docs/ASR2020/Annuaire%20Statitistique%20regional_ASR2023%20%282%29.pdf#page=158)
+
+## Coverage and interpretation
+
+- Matched grade rates were unavailable for the 1957, 1963, 1985 and 1990–91 reforms. The 1997, 2000, 2003 and 2008 markers concern higher education.
+- The source populations and methods vary across the reform windows. The Charter and Vision observations cover public school grades, and the Vision atlas uses Massar administrative records. Keep national cycle averages, Oriental cycle rates and national grade rates in their respective series.
+- Changes describe timing around each reform. The windows differ in length, overlap other events, and do not track the same pupils or estimate the effect of a reform. The 2019 and 2022 endpoints warrant particular care because of pandemic disruption and partial rollout, respectively. Blank bars represent data gaps.
+
+[Workbook](../outputs/initial/MoroccanEducation.xlsx) · [Grade dropout graph](../outputs/charts/secondary-progression/dropout-before-after-reforms.png) · [Grade repetition graph](../outputs/charts/secondary-progression/repetition-before-after-reforms.png) · [Oriental urban–rural graph](../outputs/charts/secondary-progression/oriental-dropout-before-after-roadmap.png)

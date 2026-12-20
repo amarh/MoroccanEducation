@@ -9,18 +9,23 @@ import {
 } from './reform-comparisons.mjs';
 import { reformChartExport, writeReformChangeChart } from './reform-change-chart.mjs';
 import { addProgressionChart, hasProgressionChart } from './secondary-progression.mjs';
+import {
+  flowComparisonSheet, flowCoverageSheet, flowReformExports, prepareSecondaryReformComparisons,
+  verifySecondaryReformComparisons, writeSecondaryReformComparisons,
+} from './secondary-reform-comparisons.mjs';
 
 const readJson = async (path) => JSON.parse(await fs.readFile(new URL(path, import.meta.url), 'utf8'));
-const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, progressionDatasets, dropoutDatasets, sources, timeline] = await Promise.all([
+const [initialDatasets, protectorateDatasets, independenceDatasets, reformDatasets, modernDatasets, progressionDatasets, dropoutDatasets, flowDatasets, sources, timeline] = await Promise.all([
   readJson('data/raw/observations.json'), readJson('data/raw/protectorate-enrollment.json'),
   readJson('data/raw/independence-enrollment.json'), readJson('data/raw/enrollment-1980-2000.json'),
   readJson('data/raw/enrollment-2000-2025.json'),
   readJson('data/raw/secondary-progression.json'),
   readJson('data/raw/secondary-dropout-repetition.json'),
+  readJson('data/raw/dropout-reform-benchmarks.json'),
   readJson('data/sources.json'), readJson('context/timeline.json'),
 ]);
 const enrollmentDatasets = [initialDatasets[0], ...protectorateDatasets, ...independenceDatasets, ...reformDatasets, ...modernDatasets, ...initialDatasets.slice(1)];
-const datasets = [...enrollmentDatasets, ...progressionDatasets, ...dropoutDatasets];
+const datasets = [...enrollmentDatasets, ...progressionDatasets, ...dropoutDatasets, ...flowDatasets];
 const workbook = Workbook.create({ defaultFont: 'Helvetica Neue' });
 const font = 'Helvetica Neue';
 const ink = '#173443';
@@ -32,7 +37,9 @@ const longRunCharts = addLongRunCharts(workbook, datasets);
 const reformSheet = workbook.worksheets.add(reformComparisonSheet);
 const reformChartSheet = workbook.worksheets.add(reformChartExport[0]);
 const history = workbook.worksheets.add('Timeline');
-const sheets = new Map([...progressionDatasets, ...dropoutDatasets, ...enrollmentDatasets].map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
+const flowSheetNames = [flowComparisonSheet, flowCoverageSheet, ...flowReformExports.map(([name]) => name)];
+flowSheetNames.forEach(name => workbook.worksheets.add(name));
+const sheets = new Map([...progressionDatasets, ...dropoutDatasets, ...flowDatasets, ...enrollmentDatasets].map((dataset) => [dataset.id, workbook.worksheets.add(dataset.tab)]));
 const observations = workbook.worksheets.add('Observations');
 const register = workbook.worksheets.add('Sources');
 
@@ -72,8 +79,8 @@ header(overview, 7, 2, ['Worksheet', 'First observation', 'Last observation', 'M
 write(overview, 8, 2, datasets.map(({ tab, rows, unit }) => [tab, rows[0][0], rows.at(-1)[0], unit,
   rows.flatMap(row => row.slice(1)).filter(value => value !== null).length]));
 const overviewNotes = datasets.length + 9;
-write(overview, overviewNotes, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.']]);
-overview.getRange(`B${overviewNotes}:B${overviewNotes + 2}`).format.rowHeight = 19;
+write(overview, overviewNotes, 2, [['Read the Timeline for selected policy and institutional changes.'], ['See Sources for links to the publications and their coverage notes.'], ['Published time series cover selected periods. The historical record has gaps.'], ['Open Secondary reform comparisons and Secondary reform coverage for dropout and repetition around policy changes.']]);
+overview.getRange(`B${overviewNotes}:B${overviewNotes + 3}`).format.rowHeight = 19;
 
 columns(history, [2, 12, 38, 94, 24]);
 title(history, 'Education milestones since 1912', 'E');
@@ -114,7 +121,7 @@ for (const dataset of datasets) {
     continue;
   }
   columns(sheet, [2, 16, 23, 36, 22, 4, 13, 13, 13, 13, 13, 13, 13]);
-  if (rows.length === 1 && series.length > 3) {
+  if ((rows.length === 1 || dataset.tableOnly) && series.length > 3) {
     series.forEach(([label], index) => { sheet.getCell(0, index + 2).format.columnWidth = Math.max(17, Math.min(34, label.length + 2)); });
   }
   title(sheet, heading, 'M');
@@ -123,8 +130,8 @@ for (const dataset of datasets) {
   sheet.getRange('B5:B6').format.font = { name: font, size: 10, italic: true, color: '#425766' };
   header(sheet, 7, 2, ['Period', ...series.map(([label]) => label)]);
   write(sheet, start, 2, rows);
-  sheet.getRange(`C${start}:${lastColumn}${end}`).setNumberFormat(unit === '%' ? '0.0"%"' : '#,##0');
-  if (rows.length < 2) continue;
+  sheet.getRange(`C${start}:${lastColumn}${end}`).setNumberFormat(unit === '%' ? `0.${'0'.repeat(dataset.decimals ?? 1)}"%"` : '#,##0');
+  if (rows.length < 2 || dataset.tableOnly) continue;
   const axisColumn = yearAxis && !numericPeriods ? 'P' : 'B';
   if (axisColumn === 'P') {
     header(sheet, 7, 16, ['Start year']);
@@ -186,6 +193,8 @@ register.freezePanes.freezeRows(5);
 const reformComparisons = prepareReformComparisons(datasets, sources);
 const comparisonRows = writeReformComparisons(reformSheet, reformComparisons);
 const { seriesCount, pointCount, rankedCount, unmeasuredCount } = writeReformChangeChart(reformChartSheet, reformComparisons);
+const flowRows = prepareSecondaryReformComparisons(datasets);
+const flowCharts = writeSecondaryReformComparisons(workbook, flowRows);
 const csv = (value) => typeof value === 'number' ? String(value) : `"${String(value).replaceAll('"', '""')}"`;
 await fs.writeFile(new URL('data/observations.csv', import.meta.url), [fieldNames, ...records].map(row => row.map(csv).join(',')).join('\n') + '\n');
 const outputDirectory = new URL('outputs/initial/', import.meta.url);
@@ -195,8 +204,9 @@ workbook.recalculate();
 const file = await SpreadsheetFile.exportXlsx(workbook);
 await file.save(fileURLToPath(outputPath));
 const reopened = await SpreadsheetFile.importXlsx(await FileBlob.load(fileURLToPath(outputPath)));
-assert.equal(reopened.worksheets.items.length, 6 + datasets.length + longRunCharts.length);
+assert.equal(reopened.worksheets.items.length, 6 + datasets.length + longRunCharts.length + flowSheetNames.length);
 verifyReformComparisons(reopened.worksheets.getItem(reformComparisonSheet), comparisonRows);
+verifySecondaryReformComparisons(reopened, flowRows, flowCharts);
 assert.equal(pointCount, comparisonRows.length);
 assert.equal(rankedCount, comparisonRows.filter(row => row.flag === 'Comparable').length);
 assert.equal(unmeasuredCount, comparisonRows.filter(row => row.change === null).length);
@@ -218,7 +228,7 @@ for (const { name, pointRows, chartSeries, gapRows, gapStartRow, reformLabels } 
     assert.deepEqual(markers.dataLabelOverrides.items.map(item => item.text), reformLabels, name);
   }
 }
-for (const { id, tab, rows, series } of datasets) {
+for (const { id, tab, rows, series, tableOnly } of datasets) {
   const sheet = reopened.worksheets.getItem(tab);
   const progression = progressionCharts.get(id);
   if (progression) {
@@ -230,7 +240,7 @@ for (const { id, tab, rows, series } of datasets) {
     continue;
   }
   assert.deepEqual(sheet.getRangeByIndexes(7, 1, rows.length, series.length + 1).values, rows, tab);
-  assert.equal(sheet.charts.items.length, rows.length > 1 ? 1 : 0, tab);
+  assert.equal(sheet.charts.items.length, rows.length > 1 && !tableOnly ? 1 : 0, tab);
 }
 assert.equal(reopened.worksheets.getItem('Observations').getUsedRange(true).values.length, records.length + 1);
 await fs.writeFile(new URL('context/reform-comparisons-1912-2025.md', import.meta.url), renderReformComparisonNotes(reformComparisons));

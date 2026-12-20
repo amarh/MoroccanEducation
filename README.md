@@ -43,6 +43,8 @@ The [secondary progression study](context/secondary-progression.md) compares tra
 
 The [secondary dropout and repetition study](context/secondary-dropout-repetition.md) shows where students leave or repeat grades, including national series by sex and historical urban–rural comparisons.
 
+The [secondary dropout and repetition reform comparison](context/secondary-dropout-reforms.md) compares grade 9 and bac year 2 before and after reforms, includes an urban–rural comparison for Oriental, and records coverage gaps for all 13 reform markers. The workbook contains three editable charts and the comparison tables.
+
 - [Primary, lower-secondary and upper-secondary enrollment](outputs/charts/2000-2025/school-enrollment.png)
 - [Public university enrollment](outputs/charts/2000-2025/public-university-enrollment.png) and [first-time entrants](outputs/charts/2000-2025/public-university-enrollment-and-entrants.png)
 - [Higher education across sectors, selected years](outputs/charts/2000-2025/higher-education-benchmarks.png)

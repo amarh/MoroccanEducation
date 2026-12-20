@@ -43,3 +43,5 @@ The [Excel workbook](../outputs/initial/MoroccanEducation.xlsx) contains source-
 - [Dropout by grade](../outputs/charts/secondary-progression/dropout-by-grade.png) and [repetition by grade](../outputs/charts/secondary-progression/repetition-by-grade.png)
 - [Dropout by cycle and sex](../outputs/charts/secondary-progression/dropout-by-cycle-and-sex.png) and [repetition by cycle and sex](../outputs/charts/secondary-progression/repetition-by-cycle-and-sex.png)
 - [2018 dropout by sex and setting](../outputs/charts/secondary-progression/dropout-by-sex-and-setting-2018.png) and [2012 repetition by setting](../outputs/charts/secondary-progression/repetition-by-setting-2012.png)
+
+The [reform comparison](secondary-dropout-reforms.md) uses matched grade rates around five reforms and a separate urban–rural comparison for Oriental during early Roadmap rollout.
